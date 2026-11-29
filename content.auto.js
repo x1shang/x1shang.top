@@ -21,7 +21,7 @@ window.AUTO = {
   "本网站源码由MIT协议开源哦",
   "世界很大，生活更大，我们这不是又相见了嘛"
  ],
- "generated": "2026-11-25T12:58:00.486Z",
+ "generated": "2026-11-29T04:03:29.302Z",
  "recent": "2026-11-09",
  "site": {
   "name": "x1shang",
@@ -2707,6 +2707,18 @@ window.AUTO = {
  ],
  "friends": [
   {
+   "id": "mudong-gradient",
+   "date": "2026-11-29",
+   "name": "木东东东 渐变色觉实验室",
+   "url": "https://mudong-gradient.pages.dev",
+   "description": "选定起止色彩，直观对比不同色彩空间与过渡路径，避开脏灰区、提取中间色或导出渐变图。",
+   "avatar": "",
+   "status": "approved",
+   "source": "file",
+   "test": false,
+   "tags": []
+  },
+  {
    "id": "shenboring",
    "date": "2026-11-06",
    "name": "沈枯燥在搞教育-b站主页",
@@ -2836,6 +2848,6 @@ window.AUTO = {
   "notes": 1,
   "photos": 37,
   "tracks": 85,
-  "friends": 10
+  "friends": 11
  }
 };

@@ -21,8 +21,8 @@ window.AUTO = {
   "本网站源码由MIT协议开源哦",
   "世界很大，生活更大，我们这不是又相见了嘛"
  ],
- "generated": "2026-11-30T14:34:23.445Z",
- "recent": "2026-11-09",
+ "generated": "2026-11-30T14:57:53.049Z",
+ "recent": "2026-11-30",
  "site": {
   "name": "x1shang",
   "url": "https://x1shang.top",
@@ -35,6 +35,22 @@ window.AUTO = {
   "updated": "2026-11-23"
  },
  "articles": [
+  {
+   "id": "november-report",
+   "date": "2026-11-30",
+   "format": "md",
+   "title": "x1shang-11月份月报",
+   "tags": [
+    "月报",
+    "项目",
+    "生活"
+   ],
+   "test": false,
+   "heat": 0,
+   "body": "> 在北京，季节除了春花秋叶非夏即冬；而在上海，我第一次感受到季节的连续性。\n\n从小学到中学，再到大学，换过城区，换过省份，身边的人换了一批又一批，自己做的事情也换了一件又一件：低音提琴、滑雪、冲浪、写诗、小说、作曲，还有物理。可，丰富不等于深厚，广泛不等于扎根。高中时，我没能成为一名合格的物理竞赛生。上了大学，如果只是把物理换成计算机，我又如何能说，我在这新的一件事上一定能做好？\n\n因而，11月，我重新参加了物理竞赛（UPC）。\n\n## UPC：从两个点到球门\n\n一个很有意思的问题：已知足球被踢出后两个时刻的位置，能不能预测它最后会从球门的什么地方穿过？\n\n如果只考虑重力，这并不是一个特别困难的问题。但足球还受到空气阻力和旋转带来的马格努斯效应，两次观测也不足以完全确定足球的运动状态。\n\n所以我们选择了很离经叛道的办法：混合密度神经网络。用 122.5 万次仿真发射构建数据集，让神经网络给出落点的概率分布。\n\n在假设观测误差标准差为 5 mm 的条件下，模型在留出的仿真测试集上取得了 0.266 m 的中位预测误差。不过，仿真终究不同于实测，模型在真实点球中的表现也还有待进一步验证。\n\n论文和相关实验资料已经放在了 GitHub 上。我还将落点预测做成了一个网页，可以直接修改观测坐标，看看球门上的概率热力图会发生怎样的变化。\n\n- [论文全文](https://x1shang.top/academic/two-points-to-the-goal/)\n- [在线体验](https://navi.x1shang.top/learning/penalty/?p1=1.5%2C0.45%2C0.44&p2=2.96%2C0.86%2C0.74&sigma=5&seed=11)\n- [GitHub 仓库](https://github.com/x1shang/MDN-soccer-prediction)\n\n特别鸣谢：环太平洋大学、筑波大学 浅井 武 教授\n\n## 人格模型\n\n在打完UPC之后，我突然意识到自己的设备允许我训练一些特化的小模型。又一次受到[wyc](https://github.com/wangyuanchuan2022) [Humanizer](https://github.com/wangyuanchuan2022/humanizer-zh)把\"人格/技能\"做成数据文件，而不是写死在代码里的启发，我前后通过炼丹训练了三十余个人格模型/工具模型。\n\n## Pre: 线性代数在机器学习-梯度下降中的应用。\n\n## FL作曲：系ぎて 「联结」\n\n这个月，我和一些老朋友重新取得了联系，也在白绘-Palland作品的基础上改编了一首自己很喜欢的曲子——[《系ぎて》](https://x1shang.top/assets/music/%E7%B3%BB%E3%81%8E%E3%81%A6-%E9%92%A2%E7%90%B4%E6%94%B9%E7%BC%96.mp3)，意为「联结」。\n\n喜欢自己小学的辉煌，初中的癫狂，高中为热爱念念如狂，他们都是我，我很希望可以找回那些我自己，而不是归档、封存。\n\n> ps.11月我经历了11场考试，6篇paper/报告/文章，1场比赛，1个报告，极大地训练了承压能力和时间管理能力。",
+   "summary": "上海的十一月，重回物理竞赛，训练人格模型，在《系ぎて》的改编里回望过去的自己。",
+   "visits": 0
+  },
   {
    "id": "october-report",
    "date": "2026-10-30",
@@ -2857,7 +2873,7 @@ window.AUTO = {
  "about": "*一个安静的个人空间，用来记录研究、创作和生活。*\n\n很简约的一座小站：没有留言、点赞、在线申请，也没有后端；页面底部那条命令行检索在浏览器里跑；就连上传文章也简化到只用往仓库里丢一个文件——比如这个文件就是「关于」页的正文：编辑 `content/about.md` 即可，支持 Markdown 与 $\\LaTeX$。\n\n网站源码已在GitHub上以MIT协议开源，试试建设你的博客吧！\n\n### 关于我\n\n**2014-2020** 北京第二实验小学，学生。历任数学课代表，学习委员，班长，大队长，在乐团里拉低音提琴，一路做到了首席。很多路的起点都在那里，学习中对于科学的喜好、练琴时渐渐激发的感性、先后七次进藏旅行、两番赴美、尝试滑雪冲浪、在学校建立诗社萌发的诗心，这些事情已经很久远，但是直到现在都依然是不变的个人底色。\n\n**2020-2023** 人大附中分校，学生。任语文课代表、宣传委员。疫情和我的初中生活牢牢交织。没有大风大浪，但居家学习、在随笔本上写下无数文字，在线上第一次领略AI的神力，生活既是平凡的，也是数字的。\n\n**2023-2026** 人大附中，第二届基础科学实验班，学生。任卫生委员。从分校升入本部，震撼是毋庸置疑的。社团活动、班级活动、竞赛、挑战赛、研究性学习、游学突如其来并一下充满了我的高中生活；身边的同学，每一个人都保持着鲜明的个人特色，在自己的领域坚持热爱、绽放异彩。在和他们的交往中、在挑战物理竞赛的过程中、在参加电影节并写作片尾曲歌词的晚上，我必须常常突破自我的极限。在这里我留下了许多遗憾，也逐渐看清了自己想做的事。\n\n**2026-今** 上海交通大学，学生。计算机科学专业，志于 AI + 物理方面研究。\n\n**联系方式**：[ciallo@x1shang.top](mailto:ciallo@x1shang.top)。\n\n**学术联系**：[zhu_jiahe2008@sjtu.edu.cn](mailto:zhu_jiahe2008@sjtu.edu.cn)。\n\n### 荣誉墙\n\n- *2025.11 & 2026.4* 海淀区高三期中&一模 记叙文标杆文 一类中标杆\n- *2025.5* 人大附中研究性学习成果《一种通过湿球融化层面积判断降水相态的研究》获得一等奖\n- *2025.4* 人大附中国家安全知识竞赛冠军\n- *2024.11* 获41st全国中学生物理竞赛（CPhO）省级二等奖（北京赛区）\n- *2024.7* 全国青少年劳动技能与智能设计大赛（AILD） 创意结构 普高组铜牌\n\n### 快速开始\n\n试试页面底部的搜索框，或许能找到同频电波——\n\n- 摄影佬？看看我的[相片墙](https://x1shang.top/#photography)✅\n- 自驾玩家？可以看看[大北线游记](https://x1shang.top/#articles/%E5%A4%A7%E5%8C%97%E7%BA%BF%E8%87%AA%E9%A9%BE)哦\n- 气象爱好者？这里有我手搓的[湿球计算器](https://navi.x1shang.top/wetbulb/)，在[友链](https://x1shang.top/#friends)中还可以找到[RDFZ气象社官网](https://rmc.beijingxuemi.top/)！\n\n或许，点开一首音乐慢慢浏览，会多几许惬意。\n\n也可以试试点击搜索框左侧的“>”，猜猜看会发生什么。",
  "aboutEn": "*A quiet personal space for research, creative work, and everyday life.*\n\nThis is a simple little site: no comments, likes, submission forms, or backend. The command-line search at the bottom runs entirely in your browser. Even publishing a post is as simple as dropping a file into the repository. This page, for instance, lives in `content/about.en.md`; edit that file to update it. Markdown and $\\LaTeX$ are both supported.\n\nThe site's source code is on GitHub under the MIT license. Why not try building a blog of your own?\n\n### About me\n\n**2014–2020 · Beijing No. 2 Experimental Primary School.** I served as math class representative, class committee member for studies, class monitor, and head of the school's Young Pioneers. I also played double bass in the orchestra, eventually becoming principal bassist. So many things began there: a love of science in the classroom, a growing sensitivity to music through hours of practice, seven trips to Tibet and two to the United States, my first attempts at skiing and surfing, and a taste for poetry that led me to start a poetry club at school. Those years feel distant now, but they still shape who I am.\n\n**2020–2023 · Branch of RDFZ.** I was the Chinese class representative and helped with class publicity. The pandemic was woven into my middle-school years. There were no great upheavals in my own life, just studying from home, filling notebook after notebook with thoughts, and discovering online, for the first time, what AI could do. Life was ordinary, and increasingly digital.\n\n**2023–2026 · The High School Affiliated to Renmin University of China (RDFZ).** I was the member of the second cohort of the Basic Science Experimental Class. Moving from the branch school to the main school was an eye-opening experience. Clubs, class events, competitions, challenges, research projects, and study trips suddenly filled my days. My classmates each had a distinct character and pursued their own interests with dedication. Getting to know them, taking on physics competitions, and spending evenings writing lyrics for a closing-credits song for the school film festival often pushed me beyond what I thought I could do. I left with plenty of regrets, but also a clearer sense of what I wanted to pursue.\n\n**2026–present · Shanghai Jiao Tong University.** I'm studying computer science, with the aim of doing research at the intersection of AI and physics.\n\n**Get in touch:** [ciallo@x1shang.top](mailto:ciallo@x1shang.top).\n\n**Academic contact:** [zhu_jiahe2008@sjtu.edu.cn](mailto:zhu_jiahe2008@sjtu.edu.cn).\n\n### Honors & Awards\n\n- *Nov 2025 & Apr 2026* — Benchmark Essay (Category I, Middle Band), Narrative Writing, Haidian District Senior Year 3 Midterm Examination and First Mock Examination\n- *May 2025* — First Prize, Research-Based Learning Project, RDFZ — \"A Study on Determining Precipitation Type from the Area of the Wet-Bulb Melting Layer\"\n- *Apr 2025* — Champion, National Security Knowledge Competition, The High School Affiliated to Renmin University of China (RDFZ)\n- *Nov 2024* — Provincial Second Prize (Beijing Division), 41st Chinese Physics Olympiad (CPhO)\n- *Jul 2024* — Bronze Award, Creative Structure Event, Regular Senior High School Division, National Youth Labor Skills and Intelligent Design Competition (AILD)\n\n### Take a look around\n\nTry the search box at the bottom of the page. You might find something on your wavelength.\n\n- Into photography? Have a look at my [photo wall](#photography).\n- Love a road trip? Come along on my [journey along Tibet's Great Northern Route](#articles/%E5%A4%A7%E5%8C%97%E7%BA%BF%E8%87%AA%E9%A9%BE).\n- Interested in weather? Try the [Wetbulb Calculator](https://navi.x1shang.top/wetbulb/) I built. You'll also find the [RDFZ Meteorology Club](https://rmc.beijingxuemi.top/) among my [friends' sites](#friends).\n\nPut on a song and take your time browsing. It's a nice way to spend a moment here.\n\nOr try clicking the “>” to the left of the search box. See what happens.",
  "stats": {
-  "articles": 17,
+  "articles": 18,
   "assertions": 5,
   "papers": 4,
   "notes": 1,

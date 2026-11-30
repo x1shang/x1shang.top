@@ -21,7 +21,7 @@ window.AUTO = {
   "本网站源码由MIT协议开源哦",
   "世界很大，生活更大，我们这不是又相见了嘛"
  ],
- "generated": "2026-11-30T13:43:21.294Z",
+ "generated": "2026-11-30T14:34:23.445Z",
  "recent": "2026-11-09",
  "site": {
   "name": "x1shang",
@@ -1092,6 +1092,21 @@ window.AUTO = {
   }
  ],
  "tracks": [
+  {
+   "id": "系ぎて-钢琴改编",
+   "src": "assets/music/系ぎて-钢琴改编.mp3",
+   "title": "系ぎて（钢琴改编）",
+   "artist": "rintaro sama / 白绘 / x1shang",
+   "date": "2026-11-30",
+   "lyrics": "",
+   "tags": [
+    "音乐"
+   ],
+   "test": false,
+   "heat": 0,
+   "netease": "",
+   "bytes": 4026750
+  },
   {
    "id": "march-green-forest",
    "src": "assets/music/March Green Forest.mp3",
@@ -2847,7 +2862,7 @@ window.AUTO = {
   "papers": 4,
   "notes": 1,
   "photos": 37,
-  "tracks": 85,
+  "tracks": 86,
   "friends": 11
  }
 };

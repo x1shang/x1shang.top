@@ -48,4 +48,4 @@
 2026-12-01	gc_total=222	sh_total=286	gc_allTime=585	sh_allTime=468	gc_days=30	sh_days=30	sh_zero_since=0	gc_pages=33/33	sh_pages=28/28	sh_metric=visits	sh_since=2026-10-18	gc_comparable=222	sh_comparable=286
 2026-12-02	gc_total=183	sh_total=248	gc_allTime=587	sh_allTime=470	gc_days=30	sh_days=30	sh_zero_since=0	gc_pages=33/33	sh_pages=28/28	sh_metric=visits	sh_since=2026-10-18	gc_comparable=183	sh_comparable=248
 2026-12-03	gc_total=163	sh_total=227	gc_allTime=588	sh_allTime=472	gc_days=30	sh_days=30	sh_zero_since=0	gc_pages=33/33	sh_pages=28/28	sh_metric=visits	sh_since=2026-10-18	gc_comparable=163	sh_comparable=227
-2026-12-04	gc_total=153	sh_total=217	gc_allTime=590	sh_allTime=474	gc_days=30	sh_days=30	sh_zero_since=0	gc_pages=33/33	sh_pages=28/28	sh_metric=visits	sh_since=2026-10-18	gc_comparable=153	sh_comparable=217
+2026-12-04	gc_total=154	sh_total=218	gc_allTime=591	sh_allTime=475	gc_days=30	sh_days=30	sh_zero_since=0	gc_pages=33/33	sh_pages=28/28	sh_metric=visits	sh_since=2026-10-18	gc_comparable=154	sh_comparable=218

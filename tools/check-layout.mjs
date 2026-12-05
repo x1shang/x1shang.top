@@ -1,7 +1,7 @@
 // 校验磁贴排版：把 headless 导出的 DOM 解析成格子坐标，检查①无重叠②不越界③正好铺满网格
 import fs from 'node:fs';
 
-const html = fs.readFileSync(process.argv[2], 'utf8');
+const html = fs.readFileSync(process.argv[2] ?? 0, 'utf8');
 const G = html.match(/data-grid="(\d+)x(\d+)@(\d+(?:\.\d+)?)\+(\d+(?:\.\d+)?)"/);
 if (!G) { console.log('❌ 页面没有写出 data-grid（JS 可能没跑）'); process.exit(1); }
 const [, cols, rows, U, GAP] = [G[0], +G[1], +G[2], +G[3], +G[4]];
@@ -37,6 +37,7 @@ for (const t of items) {
   const ints = [t.x, t.y, t.w, t.h].every((n) => Math.abs(n - Math.round(n)) < 1e-6);
   console.log(`  ${t.id.padEnd(10)} x=${t.x} y=${t.y} w=${t.w} h=${t.h}${ints ? '' : '  ⚠️ 非整数格'}`);
   if (!ints) bad.push(t.id + ': 坐标不是整数格');
+  if (t.x < 0 || t.y < 0 || t.x + t.w > cols || t.y + t.h > rows) bad.push(t.id + ': 超出网格范围');
   for (let i = 0; i < Math.round(t.w); i++) for (let j = 0; j < Math.round(t.h); j++) {
     const k = (Math.round(t.x) + i) + ',' + (Math.round(t.y) + j);
     if (occ.has(k)) bad.push('重叠: ' + k + ' (' + occ.get(k) + ' 与 ' + t.id + ')');

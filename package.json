@@ -16,6 +16,7 @@
     "memorial": "node tools/memorial.mjs",
     "check:site": "node tools/check-site.mjs",
     "layout": "node tools/check-layout.mjs",
+    "shot": "node tools/shot.mjs",
     "https": "node tools/enable-https.cjs",
     "deploy": "pwsh -File tools/deploy-x1shang.ps1"
   }

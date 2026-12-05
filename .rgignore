@@ -1,0 +1,18 @@
+# 生成文本、缓存和统计导出
+/content.auto.js
+/articles/
+/assertions/
+/academic/
+/notes/
+/tools/netease-cache.json
+/tools/stat-export.json
+/tools/stat-dual-run.log
+
+# 媒体只按需定位，保留清单、歌词与曲目元数据
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.mp3
+*.pdf
+*.zip

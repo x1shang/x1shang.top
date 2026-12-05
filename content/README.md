@@ -34,7 +34,6 @@ draft: true       # 写了这行就完全不显示
 - 扩展名决定渲染方式：`.md` → Markdown（可混 HTML 与 `$公式$`）、`.html` → 原始 HTML、
   `.tex` → LaTeX（自动剥掉导言区）、`.txt` → 等宽纯文本。
 
-## 本目录里的测试样例
+## 临时测试样例
 
-`articles/` 四篇、`assertions/` 两则、`papers/` 一篇、`friends/` 一条都标了 `test: true`，
-页面上带「测试样例」角标。检查完直接删文件即可，不影响其它内容。
+旧样例已清理。添加临时样例时设 `test: true`，验收后删除自己新增的样例并重建。

@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Atom" href="../../atom.xml">
-<link rel="stylesheet" href="../../style.css?v=247508e5">
+<link rel="stylesheet" href="../../style.css?v=92f2ecae">
 <script src="../../translations.js?v=c9d67c33"></script>
 <script src="../../language.js?v=3ac7922e"></script>
 <script src="../../theme.js?v=d1776925"></script>
@@ -96,9 +96,9 @@
 </table>
 <h2>1.0 损失、泛化</h2>
 <p><strong>Loss&amp;Generalization</strong></p>
-<div class="math-block">$
+<div class="math-block">$$
 \text{损失：}J(\theta)=\frac1n\sum_{i=1}^n\ell\bigl(y_i,f_\theta(x_i)\bigr).
-$</div>
+$$</div>
 <p><span class="math-inline">$\ell$</span> 就是损失函数，常见以下几种：</p>
 <table>
 <thead>
@@ -111,9 +111,9 @@ $</div>
 <tr><td>对数损失</td><td><span class="math-inline">$-\log p_y$</span></td><td><span class="math-inline">$p_y$</span> 是模型给正确类别的概率；给正确答案的概率越小，惩罚越大</td></tr>
 </tbody>
 </table>
-<div class="math-block">$
+<div class="math-block">$$
 \text{泛化：}R(\theta)=\mathbb E_{(X,Y)\sim P}\bigl[\ell(Y,f_\theta(X))\bigr].
-$</div>
+$$</div>
 <p>显然泛化指模型在没见过的新数据上，<strong>仍然能做好任务的能力</strong>。</p>
 <p>可能出现的问题：</p>
 <ul>
@@ -177,9 +177,9 @@ $</div>
 </ul></li>
 </ul>
 <h2>2.1 K-means</h2>
-<div class="math-block">$
+<div class="math-block">$$
 \phi(\{x_i\},\{a_i\},\{c_k\}) = \sum_i \operatorname{dist}(x_i,c_{a_i})
-$</div>
+$$</div>
 <p>它的意思是：<strong>把每个数据点到它所属类别中心的距离加起来，K-means 尝试让这个总和尽可能小。</strong></p>
 <h3>公式里的符号</h3>
 <p>假设我们有一堆数据点，想把它们分成 <span class="math-inline">$K$</span> 类：</p>
@@ -193,31 +193,31 @@ $</div>
 <li><span class="math-inline">$\phi$</span>：衡量当前聚类结果的一个数，越小说明各点总体上越靠近各自的中心。</li>
 </ul>
 <p><span class="math-inline">$\operatorname{dist}$</span> 表示距离，标准 K-means 通常采用<strong>欧氏距离的平方</strong>：</p>
-<div class="math-block">$
+<div class="math-block">$$
 \boxed{ \min_{\{a_i\},\{c_k\}} \phi = \min_{\{a_i\},\{c_k\}} \sum_{i=1}^{n} \left\|x_i-c_{a_i}\right\|_2^2 }
-$</div>
+$$</div>
 <p>其中 <span class="math-inline">$n$</span> 是数据点的数量，<span class="math-inline">$\min$</span> 表示寻找使目标值尽可能小的分类方式和中心位置。</p>
 <p>如果 <span class="math-inline">$x_i=(x_{i1},x_{i2})$</span>，中心 <span class="math-inline">$c_{a_i}=(c_1,c_2)$</span>，那么平方欧氏距离是：</p>
-<div class="math-block">$
+<div class="math-block">$$
 \left\|x_i-c_{a_i}\right\|_2^2 = (x_{i1}-c_1)^2+(x_{i2}-c_2)^2
-$</div>
+$$</div>
 <p>例如点 <span class="math-inline">$(2,3)$</span> 到中心 <span class="math-inline">$(1,1)$</span> 的平方距离是：</p>
-<div class="math-block">$
+<div class="math-block">$$
 (2-1)^2+(3-1)^2=5
-$</div>
+$$</div>
 <h3>这个公式怎么用？</h3>
 <p>通过反复交替执行两步，来降低上面的目标值：</p>
 <p><strong>第一步：固定中心，重新分组。</strong></p>
 <p>每个点被分给离它最近的中心：</p>
-<div class="math-block">$
+<div class="math-block">$$
 a_i=\underset{k\in\{1,\ldots,K\}}{\arg\min} \left\|x_i-c_k\right\|_2^2
-$</div>
+$$</div>
 <p>这里的 <span class="math-inline">$\arg\min$</span> 表示“使距离最小的那个 <span class="math-inline">$k$</span>”。例如，一个点离第 2 个中心最近，就令 <span class="math-inline">$a_i=2$</span>。</p>
 <p><strong>第二步：固定分组，重新计算中心。</strong></p>
 <p>对每个类别，把分到这一类的所有点取平均：</p>
-<div class="math-block">$
+<div class="math-block">$$
 c_k= \frac{1}{|C_k|} \sum_{i\in C_k}x_i, \qquad C_k=\{i:a_i=k\}
-$</div>
+$$</div>
 <p>然后重复“<strong>分给最近的中心 → 重新计算平均值</strong>”，直到点的类别不再变化。 这两步各自都不会让平方距离总和变大：第一步让每个点选择最近的中心，第二步让每类的中心移动到该类点的平均位置。不过，最终结果<strong>不一定是全局最优</strong>；初始中心选得不同，结果也可能不同。</p>
 <pre><code class="lang-python">import random
 def kmeans(points, k, max_iter=300, random_state=None):
@@ -276,29 +276,29 @@ def kmeans(points, k, max_iter=300, random_state=None):
 <h2>2.2 线性回归与最小二乘法</h2>
 <p><strong>Regression</strong></p>
 <p>模型学习到一个拟合函数，设计奖惩函数，根据近似程度做出反馈。 假设模型得到函数：</p>
-<div class="math-block">$
+<div class="math-block">$$
 \hat y=\theta_1x+\theta_2
-$</div>
+$$</div>
 <p>假设我们有 <span class="math-inline">$n$</span> 组历史数据：</p>
-<div class="math-block">$
+<div class="math-block">$$
 (x_1,y_1),(x_2,y_2),\ldots,(x_n,y_n)
-$</div>
+$$</div>
 <p>对于第 <span class="math-inline">$i$</span> 组数据，预测误差是：</p>
-<div class="math-block">$
+<div class="math-block">$$
 \hat y_i-y_i
-$</div>
+$$</div>
 <p>损失：</p>
-<div class="math-block">$
+<div class="math-block">$$
 L(\theta_1,\theta_2) = \sum_{i=1}^{n} (\theta_1x_i+\theta_2-y_i)^2
-$</div>
+$$</div>
 <p>使得损失最小的过程就是<em>最小二乘法</em>：</p>
-<div class="math-block">$
+<div class="math-block">$$
 \boxed{ \min_{\theta} L(\theta) = \min_{\theta} \sum_{i=1}^{n}(f_i^{T}\theta-y_i)^2 }
-$</div>
+$$</div>
 <p>求最小二乘解： 对原函数求导：<span class="math-inline">$\nabla L(\theta)=0$</span> 矩阵可逆的情况下：一种闭式解</p>
-<div class="math-block">$
+<div class="math-block">$$
 \boxed{\theta=(X^TX)^{-1}X^Ty}
-$</div>
+$$</div>
 <h2>2.3 分类与线性分类器</h2>
 <p><strong>Classification&amp;LinearClassifiers</strong></p>
 <p>训练数据可以写成<span class="math-inline">$(f_1,y_1),(f_2,y_2),\ldots,(f_n,y_n)$</span> 这里：</p>
@@ -309,21 +309,21 @@ $</div>
 </ul>
 <p>学习算法利用这些带标签的数据，得到一个分类模型。将来遇到一封<strong>没有见过的新邮件</strong>时，模型根据它的特征预测标签。</p>
 <p>对于最简单的二分类情况（正常邮件/垃圾邮件），标签显然可以简记为<span class="math-inline">$\{-1,1\}$</span>,此时使用<strong>线性分类器</strong> （<span class="math-inline">$\theta$</span>是权重向量，f是输入的特征向量）</p>
-<div class="math-block">$
+<div class="math-block">$$
 h(f)=\theta^Tf+\underset{\text{偏置}}{b}
-$</div>
+$$</div>
 <p><span class="math-inline">$h(f)$</span>的正负就代表了数据点的类别。 同样的，任务就是通过机器学习找到最佳的<span class="math-inline">$\theta$</span>和<span class="math-inline">$b$</span></p>
 <h2>2.4 神经网络</h2>
 <p><strong>NeuralNetwork</strong></p>
 <p>可是我们会遇到线性分类器无法处理的情况 <img src="../../assets/notes/modern-ai-introduction/linear-separability.webp" alt="线性可分与线性不可分的示例" loading="lazy"></p>
 <p>对于后两个图的情况，我们就需要应用非线性变换去解决。神经网络通过多层计算和非线性激活函数，适合学习非线性的复杂模型。</p>
 <p>仍然以这个分类举例，一个神经元可以是：</p>
-<div class="math-block">$
+<div class="math-block">$$
 \begin{aligned}
 \text{output}=&amp;\underset{\text{激活函数}}{g}\left(\underset{\text{预激活值}}{h(f)}\right)\\
 \text{其中，预激活值可以表达为 }z=&amp;h(f)=Wx+b
 \end{aligned}
-$</div>
+$$</div>
 <ul>
 <li>g是激活函数，例如正负值做区分。但是它更经常用来引入非线性，例如它还有以下这些种类 <img src="../../assets/notes/modern-ai-introduction/activation-functions.webp" alt="常见激活函数及其图像" loading="lazy"></li>
 <li>进一步，神经网络由输入层、隐藏层、输出层组成。</li>
@@ -343,9 +343,9 @@ $</div>
 <p>例如句子“我昨天去图书馆借了一本书。”被RNN视为一个序列，要理解后面的“书”，前面的“图书馆”“借”都可能有帮助。处理时间序列时也是一样：预测下一个时刻，可能需要参考之前发生过什么。</p>
 <p>RNN 的思路是：每处理一个新输入，同时参考前一步留下的<strong>隐藏状态</strong>。</p>
 <p>一个简化公式是：</p>
-<div class="math-block">$
+<div class="math-block">$$
 \boxed{h_t=g(W_xx_t+W_hh_{t-1}+b)}
-$</div>
+$$</div>
 <p>其中：</p>
 <ul>
 <li><span class="math-inline">$x_t$</span>：第 <span class="math-inline">$t$</span> 步的新输入，例如当前的词。</li>
@@ -367,25 +367,25 @@ $</div>
 </ul>
 <h2>3.5 梯度下降</h2>
 <p><strong>Gradient Descent</strong></p>
-<div class="math-block">$
+<div class="math-block">$$
 \boxed{\theta_{t+1}=\theta_t-\eta\nabla_\theta J(\theta_t)}
-$</div>
+$$</div>
 <p><strong>学习率<span class="math-inline">$\eta$</span>的作用：</strong> 太小可能下降得很慢；太大可能跨过低点，在两侧反复震荡，甚至越走越远。负梯度反映的是<strong>当前位置附近</strong>的下降方向，不能保证走很大一步后损失仍然减小。</p>
 <h2>3.6 随机梯度下降与小批量</h2>
 <p><strong>Stochastic Gradient Descent, SGD</strong></p>
 <p>def convex:</p>
-<div class="math-block">$
+<div class="math-block">$$
 J(\lambda u+(1-\lambda)v)\leq\lambda J(u)+(1-\lambda)J(v),\qquad 0\leq\lambda\leq1
-$</div>
+$$</div>
 <p>在适当的光滑性和学习率等条件下，梯度下降对凸优化问题有收敛保证；具体保证和收敛速度还依赖这些条件，并不是任意凸函数、任意学习率都可以。</p>
 <p>神经网络的损失函数通常是<strong>非凸的</strong>，可能有多个局部低点或其他使优化变慢的位置。梯度下降及其变体在实际中仍然常常有效，但一般不能保证找到全局最优解。</p>
 <p>如果训练集非常大，每更新一次都用全部样本计算梯度，计算成本会很高。SGD 的思路是：每次随机取一条或一小批样本，用这部分数据计算梯度，作为整体梯度的近似。</p>
 <p>设当前选中的小批量为 <span class="math-inline">$B$</span>，包含 <span class="math-inline">$|B|$</span> 条样本：</p>
-<div class="math-block">$
+<div class="math-block">$$
 g_B=\frac{1}{|B|}\sum_{i\in B}\nabla_\theta\ell\bigl(y_i,f_\theta(x_i)\bigr),
 \qquad
 \boxed{\theta\leftarrow\theta-\eta g_B}
-$</div>
+$$</div>
 <p>这里 <span class="math-inline">$g_B$</span> 是<strong>当前批次的平均梯度</strong>；<span class="math-inline">$\ell$</span> 是单条样本的损失。每次换一批数据，再计算并更新。</p>
 <table>
 <thead>
@@ -408,12 +408,12 @@ $</div>
 <h2>3.7 反向传播与梯度流</h2>
 <p><strong>Backpropagation &amp; Gradient Flow</strong></p>
 <p>训练模型需要计算损失，计算损失需要知道所有参数的比重，反向传播就是计算比重的过程，本质上就是求解梯度。在真实计算中，往往使用链式法则<strong>分拆</strong>与<strong>合并</strong>以简便计算过程。</p>
-<div class="math-block">$
+<div class="math-block">$$
 \frac{\partial f}{\partial x}
 =\underbrace{\frac{\partial f}{\partial q}}_{\text{上游梯度}}
 \times
 \underbrace{\frac{\partial q}{\partial x}}_{\text{局部梯度}}
-$</div>
+$$</div>
 <ul>
 <li><strong>局部梯度</strong>：当前这个小运算的输出对输入的变化率。</li>
 <li><strong>上游梯度</strong>：最终结果对当前运算输出的变化率，从后面的计算传回来。</li>
@@ -433,11 +433,11 @@ $</div>
 </tbody>
 </table>
 <p>最大值相等时可能不可微，此时需要特别约定； 上面的例子算的是 <span class="math-inline">$f$</span> 对 <span class="math-inline">$x,y,z$</span> 的梯度。实际训练需要的是<strong>损失 <span class="math-inline">$J$</span> 对参数的梯度</strong>，因此还要把损失函数作为计算图的最后一部分。：</p>
-<div class="math-block">$
+<div class="math-block">$$
 \text{例如 }J=(f-y_{\text{target}})^2,\qquad
 \frac{\partial J}{\partial w}
 =2(f-y_{\text{target}})\frac{\partial f}{\partial w}
-$</div>
+$$</div>
 <p><span class="math-inline">$w$</span> 是模型中的某个参数。前一部分体现预测误差，后一部分体现参数对预测的影响，两者相乘得到参数对损失的影响。</p>
 <h3>训练过程</h3>
 <p>每一次小批量训练，可以按下面的顺序理解：</p>
@@ -553,18 +553,18 @@ for t in range(2000):
 </ul>
 <p>一步交互记为 <span class="math-inline">$(s_t,a_t,r_{t+1},s_{t+1})$</span>，其中 <span class="math-inline">$r_{t+1}=R(s_t,a_t,s_{t+1})$</span>。</p>
 <p><strong>马尔可夫性</strong>。给定当前状态和动作后，更早的历史不影响下一状态的概率分布。</p>
-<div class="math-block">$
+<div class="math-block">$$
 P(S_{t+1}=s&#39;\mid S_0,A_0,\ldots,S_t,A_t)
 =P(S_{t+1}=s&#39;\mid S_t,A_t)
-$</div>
+$$</div>
 <h3>策略（Policy）</h3>
 <p>确定性策略 <span class="math-inline">$\pi:S\to A$</span> 为每个可行动的状态指定动作。最优策略 <span class="math-inline">$\pi^*$</span> 最大化期望折扣回报。</p>
 <h3>搜索树视角与折扣回报</h3>
 <p>搜索树中，<span class="math-inline">$s$</span> 是状态节点，<span class="math-inline">$(s,a)$</span> 是选定动作后的节点（q-state），<span class="math-inline">$(s,a,s&#39;)$</span> 是标有转移概率和即时奖励的分支。</p>
 <p>从时刻 <span class="math-inline">$t$</span> 开始的<strong>折扣回报</strong>为</p>
-<div class="math-block">$
+<div class="math-block">$$
 G_t=\sum_{k=0}^{\infty}\gamma^k r_{t+k+1}.
-$</div>
+$$</div>
 <p>无限视野下，若 <span class="math-inline">$0\le\gamma&lt;1$</span> 且每步奖励满足 <span class="math-inline">$\lvert r_t\rvert\le R_{\max}$</span>，则 <span class="math-inline">$\lvert G_t\rvert\le R_{\max}/(1-\gamma)$</span>。</p>
 <h2>4.9 价值函数与 Bellman 方程</h2>
 <p><span class="math-inline">$V(s)$</span> 和 <span class="math-inline">$Q(s,a)$</span> 分别表示状态价值和状态–动作价值。下表中每个值都是<strong>期望折扣回报</strong>。</p>
@@ -580,27 +580,27 @@ $</div>
 </tbody>
 </table>
 <p>因此 <span class="math-inline">$V^\pi(s)=Q^\pi(s,\pi(s))$</span>。最优价值满足 <strong>Bellman 最优性方程</strong>。</p>
-<div class="math-block">$
+<div class="math-block">$$
 \begin{aligned}
 Q^*(s,a)&amp;=\sum_{s&#39;}P(s&#39;\mid s,a)\bigl[R(s,a,s&#39;)+\gamma V^*(s&#39;)\bigr],\\
 V^*(s)&amp;=\max_a Q^*(s,a)\\
       &amp;=\max_a\sum_{s&#39;}P(s&#39;\mid s,a)\bigl[R(s,a,s&#39;)+\gamma V^*(s&#39;)\bigr].
 \end{aligned}
-$</div>
+$$</div>
 <h2>4.10 值迭代</h2>
 <p>从 <span class="math-inline">$V_0(s)=0$</span> 开始，用上一轮的值同步更新各非终止状态，直到变化量小于设定阈值。终止状态的值为 <span class="math-inline">$0$</span>。</p>
-<div class="math-block">$
+<div class="math-block">$$
 V_{k+1}(s)\leftarrow
 \max_a\sum_{s&#39;}P(s&#39;\mid s,a)\bigl[R(s,a,s&#39;)+\gamma V_k(s&#39;)\bigr]
-$</div>
+$$</div>
 <p>有限 MDP 中，每轮复杂度为 <span class="math-inline">$O(\lvert S\rvert^2\lvert A\rvert)$</span>。当 <span class="math-inline">$\gamma&lt;1$</span> 时，<span class="math-inline">$V_k$</span> 收敛到唯一的 <span class="math-inline">$V^*$</span>。</p>
 <p><strong>网格世界的值迭代</strong>。第 <span class="math-inline">$k$</span> 轮格子里的数字是 <span class="math-inline">$V_k(s)$</span>，即只考虑接下来 <span class="math-inline">$k$</span> 步的最优状态价值。箭头是根据当前估计选出的动作。比较 <span class="math-inline">$k=12$</span> 和 <span class="math-inline">$k=100$</span> 两轮，箭头相同，部分格子的数值仍有变化。（课件第 28–41 页）</p>
 <h2>4.11 策略评估、策略抽取与策略迭代</h2>
 <h3>策略评估（Policy Evaluation）</h3>
 <p>给定策略 <span class="math-inline">$\pi$</span>，求它的状态价值 <span class="math-inline">$V^\pi$</span>。</p>
-<div class="math-block">$
+<div class="math-block">$$
 V^\pi(s)=\sum_{s&#39;}P(s&#39;\mid s,\pi(s))\bigl[R(s,\pi(s),s&#39;)+\gamma V^\pi(s&#39;)\bigr]
-$</div>
+$$</div>
 <p>可用上式迭代更新，每轮 <span class="math-inline">$O(\lvert S\rvert^2)$</span>，也可直接解线性方程组 <span class="math-inline">$(I-\gamma P_\pi)V^\pi=b_\pi$</span>，其中 <span class="math-inline">$P_\pi$</span> 是按策略行动时的转移矩阵，<span class="math-inline">$b_\pi$</span> 是各状态的期望即时奖励。</p>
 <p><strong>走廊例子</strong>。上方出口为 <span class="math-inline">$+100$</span>，两侧出口为 <span class="math-inline">$-10$</span>。噪声为 <span class="math-inline">$0.2$</span>，<span class="math-inline">$\gamma=0.9$</span>，每步奖励为 <span class="math-inline">$0$</span>。（课件第 51–52 页）</p>
 <table>
@@ -614,16 +614,16 @@ $</div>
 </table>
 <h3>策略抽取（Policy Extraction）</h3>
 <p>已知 <span class="math-inline">$V^*$</span> 时，用模型做<strong>一步前瞻</strong>。已有 <span class="math-inline">$Q^*$</span> 时，可直接比较动作的价值。</p>
-<div class="math-block">$
+<div class="math-block">$$
 \pi^*(s)\in\arg\max_a Q^*(s,a)
 =\arg\max_a\sum_{s&#39;}P(s&#39;\mid s,a)\bigl[R(s,a,s&#39;)+\gamma V^*(s&#39;)\bigr]
-$</div>
+$$</div>
 <h3>策略迭代（Policy Iteration, PI）</h3>
 <p>先评估当前策略 <span class="math-inline">$\pi_i$</span> 得到 <span class="math-inline">$V^{\pi_i}$</span>，再做一步前瞻改进策略。</p>
-<div class="math-block">$
+<div class="math-block">$$
 \pi_{i+1}(s)\in\arg\max_a\sum_{s&#39;}P(s&#39;\mid s,a)
 \bigl[R(s,a,s&#39;)+\gamma V^{\pi_i}(s&#39;)\bigr]
-$</div>
+$$</div>
 <p>并列时优先保留原动作。若改进后策略不变，<span class="math-inline">$V^{\pi_i}$</span> 就满足 Bellman 最优性方程，因此 <span class="math-inline">$\pi_i$</span> 已最优。走廊例子中，从“一直向右”出发，改进一次便得到“一直向上”。（课件第 60–61 页）</p>
 <table>
 <thead>
@@ -722,7 +722,7 @@ V_star, pi_star = value_iteration(racing_mdp, gamma=0.9)
 </form>
 
 <script src="../../content.js?v=ebb77046"></script>
-<script src="../../content.auto.js?v=fd6c376b"></script>
+<script src="../../content.auto.js?v=0a845812"></script>
 <script src="../../render.js?v=3638a688"></script>
 <script src="../../terminal.js?v=958556a3"></script>
 <script src="../../app.js?v=703ca6f1"></script>

@@ -523,9 +523,10 @@ async function writeShell(kindKey, it) {
     ? `<p class="byline">投稿：${xml(it.nickname)}${it.owner ? ' · <span class="badge owner" title="站长发布">站长</span>' : ''}${it.updated ? ` · 更新于 ${xml(it.updated)}` : ''}${it.ext ? ` · ${xml(String(it.ext).toUpperCase())}` : ''}</p>`
     : '';
   const main = `<article class="prose" data-prerendered="${xml(urlPath)}">${it.title ? `<h1>${xml(it.title)}</h1>` : ''}${byline}${bodyHtml}</article>`;
-  let html = template.replace(HEAD_BLOCK, head);
+  // 内容可能包含 $& 等字符，让 replace 按字面插入生成的 HTML。
+  let html = template.replace(HEAD_BLOCK, () => head);
   html = html.replace('<body>', '<body class="reading">');
-  html = html.replace('<main id="main" tabindex="-1"></main>', `<main id="main" tabindex="-1">${main}</main>`);
+  html = html.replace('<main id="main" tabindex="-1"></main>', () => `<main id="main" tabindex="-1">${main}</main>`);
   // 子目录页面：相对引用补上 ../../，这样 http 与 file:// 都能找到站点根目录的资源
   // `[^"<>]` 是防呆：正文里被转义成文本的 `&lt;iframe src="…"&gt;` 不能让这条正则跨过标签边界去改写
   html = html.replace(/(\s(?:src|href)=")(?!https?:|data:|mailto:|tel:|javascript:|#|\/\/|\/)([^"<>]*)(")/g, '$1../../$2$3');

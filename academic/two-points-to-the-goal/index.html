@@ -27,11 +27,11 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Atom" href="../../atom.xml">
-<link rel="stylesheet" href="../../style.css?v=0e5ed270">
-<script src="../../translations.js?v=9181c8f5"></script>
+<link rel="stylesheet" href="../../style.css?v=92f2ecae">
+<script src="../../translations.js?v=c9d67c33"></script>
 <script src="../../language.js?v=3ac7922e"></script>
-<script src="../../theme.js?v=4bb1d898"></script>
-<script src="../../img-fallback.js?v=8fca9e46"></script>
+<script src="../../theme.js?v=d1776925"></script>
+<script src="../../img-fallback.js?v=5a50b503"></script>
 </head>
 <body class="reading">
 <a class="skip" href="#content">跳到正文</a><div class="pointer-light" aria-hidden="true"></div>
@@ -75,10 +75,10 @@
 <h2>1 Introduction</h2>
 <h3>1.1 Problem Restatement</h3>
 <p>Take the penalty spot as the origin and the goal as the rectangle <span class="math-inline">$|Y|&lt;3.66\,\mathrm{m}$</span>, <span class="math-inline">$0&lt;Z&lt;2.44\,\mathrm{m}$</span> in the plane <span class="math-inline">$x=11\,\mathrm{m}$</span> [1]. From <span class="math-inline">$\mathbf r(0)=(0,0,0.11)\,\mathrm{m}$</span> and two later observations, the problem asks for the most likely crossing point and its uncertainty. The stated case gives [2]</p>
-<div class="math-block">$
+<div class="math-block">$$
 \mathbf r(0.05)=(1.50,0.45,0.44)\,\mathrm{m},\qquad
   \mathbf r(0.10)=(2.96,0.86,0.74)\,\mathrm{m}.
-$</div>
+$$</div>
 <p>Unknown spin and aerodynamic forces make extrapolation from two points ambiguous. With a fixed start, <span class="math-inline">$5\,\mathrm{mm}$</span> independent coordinate errors give a second-difference acceleration uncertainty of <span class="math-inline">$4.47\,\mathrm{m\,s^{-2}}$</span>. For the stated kick, the same noise gives a median radial deviation of about <span class="math-inline">$0.34\,\mathrm{m}$</span> under quadratic extrapolation (Appendix&nbsp;A).</p>
 <h3>1.2 Background and Approach</h3>
 <p>Wind-tunnel tests of non-spinning balls found drag coefficients near <span class="math-inline">$0.43$</span> and <span class="math-inline">$0.15$</span> on either side of the drag crisis, at Reynolds numbers around <span class="math-inline">$2.2$</span>–<span class="math-inline">$3.0\times10^5$</span> [3]. A later ball comparison reached <span class="math-inline">$3.3\times10^5$</span> [4]. Free-kick fits give <span class="math-inline">$C_D=0.25$</span>–<span class="math-inline">$0.30$</span>. In the same study ten free kicks had speeds of <span class="math-inline">$23.0$</span>–<span class="math-inline">$28.3\,\mathrm{m\,s^{-1}}$</span> at <span class="math-inline">$0.1\,\mathrm{s}$</span> [8]. Trajectory studies find lift coefficients of order <span class="math-inline">$0.2$</span>–<span class="math-inline">$0.3$</span> under some conditions and estimate aerodynamic curves from tracked flights [6, 7]. These results inform our choices of prior bounds and lift law.</p>
@@ -101,20 +101,20 @@ $</div>
 </figure>
 <h3>2.2 Physical Model</h3>
 <p>Let <span class="math-inline">$\mathbf u=\mathbf v-\mathbf w$</span> be the velocity relative to air, <span class="math-inline">$\mathbf g=-g\hat{\mathbf z}$</span> with <span class="math-inline">$g=9.81\,\mathrm{m\,s^{-2}}$</span>, and <span class="math-inline">$V=4\pi R^3/3$</span>. The force balance combines weight, quadratic drag, transverse lift and Archimedean buoyancy [10, 11, 12, 13].</p>
-<div class="math-block">$
+<div class="math-block">$$
 m\dot{\mathbf v}=m\mathbf g-\tfrac12\rho_{\mathrm{air}} A_{\mathrm{ball}} C_D|\mathbf u|\mathbf u
   +\tfrac12\rho_{\mathrm{air}} A_{\mathrm{ball}} C_L|\mathbf u|^2\hat{\mathbf n}-\rho_{\mathrm{air}} V\mathbf g.
-$</div>
+$$</div>
 <p>Buoyancy is <span class="math-inline">$0.066\,\mathrm{N}$</span> upward, or <span class="math-inline">$1.6\%$</span> of the ball&#39;s weight. Omitting it gives</p>
-<div class="math-block">$
+<div class="math-block">$$
 \begin{aligned}
 \dot{\mathbf r}&amp;=\mathbf v,\\
   \dot{\mathbf v}&amp;=\mathbf g-\frac{\rho_{\mathrm{air}} A_{\mathrm{ball}} C_D}{2m}|\mathbf u|\mathbf u
     +\frac{\rho_{\mathrm{air}} A_{\mathrm{ball}} C_L}{2m}|\mathbf u|^2\hat{\mathbf n}.
 \end{aligned}
-$</div>
+$$</div>
 <p>We use a three-dimensional spin vector <span class="math-inline">$\boldsymbol\omega$</span> and define</p>
-<div class="math-block">$
+<div class="math-block">$$
 \hat{\mathbf{n}}=
   \begin{cases}
     \dfrac{\boldsymbol{\omega}\times\mathbf{u}}{|\boldsymbol{\omega}\times\mathbf{u}|}, &amp; |\boldsymbol{\omega}\times\mathbf{u}|&gt;0,\\[2mm]
@@ -122,17 +122,17 @@ $</div>
   \end{cases}
   \qquad
   C_L=\min\!\left(1.4\,\frac{R\,|\boldsymbol{\omega}\times\mathbf{u}|}{|\mathbf{u}|^2},\,0.30\right).
-$</div>
+$$</div>
 <p>Spin about <span class="math-inline">$+\hat{\mathbf z}$</span> gives the special case <span class="math-inline">$\hat{\mathbf n}\propto\hat{\mathbf z}\times\mathbf u$</span>. Lift vanishes when the cross product is zero. Bray and Kerwin give a related vector model for free kicks [8].</p>
 <h3>2.3 Numerical Solution and Event Detection</h3>
 <p>The synthetic flight simulator uses fourth-order Runge–Kutta (RK4), a <span class="math-inline">$2\,\mathrm{ms}$</span> step and a <span class="math-inline">$1.5\,\mathrm{s}$</span> horizon. Linear interpolation locates <span class="math-inline">$x=11\,\mathrm{m}$</span> and <span class="math-inline">$z=R$</span>, retaining goal-plane crossings before contact. Reintegrating <span class="math-inline">$1{,}024$</span> sampled launches per million-scale dataset at <span class="math-inline">$1\,\mathrm{ms}$</span> leaves the crossing status unchanged and changes the recorded endpoints by at most about <span class="math-inline">$0.012\,\mathrm{mm}$</span>. The ISSIA model-form check uses <code>solve_ivp</code>. Tracked-flight prefix forecasts use RK4 with a maximum <span class="math-inline">$5\,\mathrm{ms}$</span> step.</p>
 <h3>2.4 Bayesian Inference of Launch Conditions</h3>
 <p>Let <span class="math-inline">$\boldsymbol{\theta}=(\mathbf{v}_0,\boldsymbol{\omega},C_D)$</span> and let <span class="math-inline">$\mathbf{y}_1,\mathbf{y}_2$</span> be the two observed positions. With the start fixed and independent Gaussian errors,</p>
-<div class="math-block">$
+<div class="math-block">$$
 p(\mathbf{y}_1,\mathbf{y}_2\mid\boldsymbol{\theta})
   =\prod_{i=1}^{2}\frac{1}{(2\pi\sigma^2)^{3/2}}
    \exp\!\left[-\frac{\|\mathbf{y}_i-\mathbf{r}(t_i;\boldsymbol{\theta})\|^2}{2\sigma^2}\right].
-$</div>
+$$</div>
 <p>Four-stage adaptive importance sampling combines a <span class="math-inline">$20\%$</span> prior component with a Gaussian proposal. The first three stages use possibly widened likelihoods to adapt the proposal by weighted moments. The fourth stage alone supplies the posterior at the specified <span class="math-inline">$\sigma$</span>, with weights proportional to likelihood times <span class="math-inline">$p(\boldsymbol\theta)/q(\boldsymbol\theta)$</span>. We use <span class="math-inline">$40{,}000$</span> draws per stage for the stated kick and report the conditional effective sample size (ESS). A weighted Gaussian kernel estimate on a <span class="math-inline">$160\times160$</span> grid gives the mode and joint highest-density regions (HDRs) [24].</p>
 <h3>2.5 Million-Scale Simulation Dataset</h3>
 <p>We generate <span class="math-inline">$1{,}225{,}000$</span> launches per sampling strategy. Before flight integration, the full mixture assigns <span class="math-inline">$40\%$</span> to independent uniform draws, <span class="math-inline">$24\%$</span> to two DFL penalty anchors, <span class="math-inline">$12\%$</span> to three Asai curve-kick anchors and <span class="math-inline">$24\%$</span> to aerodynamic anchors from eleven other DFL segments, three ISSIA arcs and one digitised Barber–Carr&#39;e trajectory. The frozen anchor records store the fitted seven-parameter vector, the number of frames used and the trajectory fit RMSE for each arc; the fitted vectors are listed in Table&nbsp;16 (Appendix&nbsp;C). The five penalty and curve-kick anchors supply both launch and aerodynamic parameters. Their perturbations are independent zero-mean Gaussians with standard deviations <span class="math-inline">$(1.8,2.4,1.5,7.5,7.5,7.5,0.025)$</span> in the parameter order and units of Table&nbsp;1. We use <span class="math-inline">$(3.0,3.8,2.5,12,12,12,0.035)$</span> for <span class="math-inline">$30\%$</span> of these draws. For the other fifteen anchors, half the forward speeds are uniform and half use a truncated normal with mean <span class="math-inline">$28.5$</span> and standard deviation <span class="math-inline">$3.2\,\mathrm{m\,s^{-1}}$</span>. Lateral and vertical speeds use truncated normals with means <span class="math-inline">$0$</span> and <span class="math-inline">$5.5$</span> and standard deviations <span class="math-inline">$6.5$</span> and <span class="math-inline">$2.8\,\mathrm{m\,s^{-1}}$</span>, respectively. We rotate fitted spin into the sampled horizontal heading, then add Gaussian noise with standard deviation <span class="math-inline">$6\,\mathrm{rad\,s^{-1}}$</span> per spin component and <span class="math-inline">$0.025$</span> in <span class="math-inline">$C_D$</span>. We clip to the bounds in Table&nbsp;1. For a lateral reflection, we reverse the signs of <span class="math-inline">$v_y$</span>, <span class="math-inline">$\omega_x$</span> and <span class="math-inline">$\omega_z$</span>.</p>
@@ -145,21 +145,21 @@ $</div>
 <p>Our first models used SiLU on smaller simulations [23]. We call the later frozen model developed on <span class="math-inline">$50{,}000$</span> uniform-prior simulated trajectories v1: it uses 11 inputs, three 128-unit GELU layers and three Gaussian components to predict <span class="math-inline">$(Y,Z)$</span> directly. We subsequently rebuilt the dataset and predictor using tracked-flight anchors, including Asai&#39;s measurements. The earlier datasets and model results are archived.</p>
 <h3>2.6 Wiener Residual Mixture Density Network</h3>
 <p>Let <span class="math-inline">$\mathbf b_{\mathrm{lin}}$</span> be a gravity-only crossing estimate based on midpoint velocity and let <span class="math-inline">$\mathbf b_{\mathrm{quad}}$</span> be a regularised quadratic estimate from the two observed positions and the known start. The feature extractor limits extrapolation times and uses the linear time estimate when the quadratic time is invalid. We blend the endpoints using a Wiener shrinkage weight,</p>
-<div class="math-block">$
+<div class="math-block">$$
 \mathbf b_\sigma=\mathbf b_{\mathrm{lin}}+w_\sigma
      (\mathbf b_{\mathrm{quad}}-\mathbf b_{\mathrm{lin}}),\qquad
   w_\sigma=\frac{s_*^2}{s_*^2+5\sigma^2/\Delta t^4},\qquad
   s_*=7.5\,\mathrm{m\,s^{-2}} .
-$</div>
+$$</div>
 <p>The denominator incorporates the second-difference acceleration variance (Appendix&nbsp;A). The fixed scale <span class="math-inline">$s_*$</span> sets the strength of shrinkage. The 22 features are the three midpoint velocity and three second-difference acceleration components, midpoint speed, the parallel component and three perpendicular components of gravity-corrected acceleration, its perpendicular magnitude, apparent drag and lift, two extrapolation times, four baseline endpoint coordinates, <span class="math-inline">$w_\sigma$</span> and <span class="math-inline">$\sigma$</span>. Apparent drag and lift divide the negative parallel component and the perpendicular magnitude by <span class="math-inline">$\rho_{\mathrm{air}} A_{\mathrm{ball}}|\mathbf v_{\rm mid}|^2/(2m)$</span>, with clips of <span class="math-inline">$[-2,3]$</span> and <span class="math-inline">$[0,2]$</span>, respectively. The extrapolators floor forward speed at <span class="math-inline">$6\,\mathrm{m\,s^{-1}}$</span>. The gravity-only time is clipped to <span class="math-inline">$[0.20,1.20]\,\mathrm{s}$</span>. The quadratic time must lie in <span class="math-inline">$(0.18,1.15)\,\mathrm{s}$</span>, with discriminant above <span class="math-inline">$4\,\mathrm{m^2\,s^{-2}}$</span> and <span class="math-inline">$|a_x|&gt;10^{-4}\,\mathrm{m\,s^{-2}}$</span>. Otherwise we evaluate the quadratic at the gravity-only time. Quadratic endpoints are clipped to <span class="math-inline">$[-8,8]\,\mathrm{m}$</span> in <span class="math-inline">$Y$</span> and <span class="math-inline">$[-3,8]\,\mathrm{m}$</span> in <span class="math-inline">$Z$</span>. The features are standardised using training data.</p>
 <p>A <span class="math-inline">$192$</span>-unit input projection and two <span class="math-inline">$192$</span>-unit residual blocks use LayerNorm and GELU [21, 22]. The head produces five correlated bivariate Gaussian components,</p>
-<div class="math-block">$
+<div class="math-block">$$
 p(\mathbf q\mid\mathbf y_1,\mathbf y_2,\sigma,\mathcal E)
     = \sum_{k=1}^{5} \pi_k
        \mathcal N\bigl(\mathbf q;\mathbf b_\sigma+\boldsymbol\delta_k,
                         \boldsymbol\Sigma_k\bigr),\qquad
        \mathbf q=(Y,Z).
-$</div>
+$$</div>
 <p>The six outputs per component give a softmax weight logit, a two-dimensional residual <span class="math-inline">$\boldsymbol\delta_k$</span>, two positive scales <span class="math-inline">$s_{kj}=\operatorname{softplus}(r_{kj})+10^{-3}$</span> and correlation <span class="math-inline">$\rho_k=0.98\tanh(r_{k\rho})$</span>. The diagonal of <span class="math-inline">$\boldsymbol\Sigma_k$</span> is <span class="math-inline">$(s_{k1}^2,s_{k2}^2)$</span> and its off-diagonal entry is <span class="math-inline">$\rho_k s_{k1}s_{k2}$</span>.</p>
 <p>Each dataset uses three runs (seeds 11, 42 and 155), AdamW with initial learning rate <span class="math-inline">$0.002$</span> and cosine decay, batch size 512 and 100 epochs [14]. Each epoch draws a new <span class="math-inline">$\sigma\sim U[1,18]\,\mathrm{mm}$</span> per trajectory and adds independent Gaussian noise to the six coordinates. We choose the checkpoint by selection-set negative log-likelihood (NLL). On the independent calibration fold, separately at each test noise level, we fit a common scale multiplier by NLL and adjust the nominal <span class="math-inline">$50\%$</span> and <span class="math-inline">$95\%$</span> highest-density region (HDR) thresholds using ranks from 256 predictive draws per flight [24, 26]. For each calibration example, the rank is the fraction of the 256 draws with density at or below the observed endpoint&#39;s density. For target coverage <span class="math-inline">$c$</span>, we use one minus the empirical <span class="math-inline">$(1-c)$</span> quantile of these ranks as the adjusted mass, clipped to <span class="math-inline">$[0.35,0.65]$</span> for <span class="math-inline">$c=0.50$</span> and <span class="math-inline">$[0.85,0.985]$</span> for <span class="math-inline">$c=0.95$</span>. The prediction region is the upper density level set enclosing the adjusted mass. We score physical-coordinate NLL, Euclidean errors of the predictive mean, and empirical coverage on the held-out test split. The data manifests record source and simulator hashes, split counts and dataset hashes. Computations use NumPy, SciPy, PyTorch and Matplotlib [27, 28, 29, 30].</p>
 <h3>2.7 Comparison Protocol</h3>
@@ -176,7 +176,7 @@ $</div>
 </figure>
 <figure>
 <figcaption>Table 3. Calibrated seed-11 MDN for the stated kick, conditional on airborne crossing. Areas come from numerical integration on a two-dimensional density grid. In-frame probabilities integrate the Gaussian mixture over the inset rectangle.</figcaption>
-<div class="table-scroll"><table><thead><tr><th>Noise (mm)</th><th>Mode <span class="math-inline">$Y$</span> (m)</th><th>Mode <span class="math-inline">$Z$</span> (m)</th><th><span class="math-inline">$50\%$</span> area (m<span class="math-inline">$^2$</span>)</th><th><span class="math-inline">$95\%$</span> area (m<span class="math-inline">$^2$</span>)</th><th>In-frame</th></tr></thead><tbody><tr><td>2</td><td>2.65</td><td>1.91</td><td>0.030</td><td>0.137</td><td><span class="math-inline"><main id="main" tabindex="-1"></main>gt;99.9\%$</span></td></tr><tr><td>5</td><td>2.67</td><td>1.79</td><td>0.106</td><td>0.619</td><td><span class="math-inline">$97.7\%$</span></td></tr><tr><td>10</td><td>2.66</td><td>1.68</td><td>0.334</td><td>1.585</td><td><span class="math-inline">$84.1\%$</span></td></tr><tr><td>15</td><td>2.65</td><td>1.66</td><td>0.532</td><td>1.940</td><td><span class="math-inline">$69.7\%$</span></td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Noise (mm)</th><th>Mode <span class="math-inline">$Y$</span> (m)</th><th>Mode <span class="math-inline">$Z$</span> (m)</th><th><span class="math-inline">$50\%$</span> area (m<span class="math-inline">$^2$</span>)</th><th><span class="math-inline">$95\%$</span> area (m<span class="math-inline">$^2$</span>)</th><th>In-frame</th></tr></thead><tbody><tr><td>2</td><td>2.65</td><td>1.91</td><td>0.030</td><td>0.137</td><td><span class="math-inline">$&gt;99.9\%$</span></td></tr><tr><td>5</td><td>2.67</td><td>1.79</td><td>0.106</td><td>0.619</td><td><span class="math-inline">$97.7\%$</span></td></tr><tr><td>10</td><td>2.66</td><td>1.68</td><td>0.334</td><td>1.585</td><td><span class="math-inline">$84.1\%$</span></td></tr><tr><td>15</td><td>2.65</td><td>1.66</td><td>0.532</td><td>1.940</td><td><span class="math-inline">$69.7\%$</span></td></tr></tbody></table></div>
 </figure>
 <p>For the stated kick, the seed-11 MDN&#39;s <span class="math-inline">$95\%$</span> region area increases from <span class="math-inline">$0.137$</span> to <span class="math-inline">$1.940\,\mathrm{m^2}$</span> as the assumed noise increases from <span class="math-inline">$2$</span> to <span class="math-inline">$15\,\mathrm{mm}$</span> (Table&nbsp;3). At <span class="math-inline">$5\,\mathrm{mm}$</span>, the seed-11 MDN&#39;s 5th-to-95th percentile widths are <span class="math-inline">$0.555\,\mathrm{m}$</span> in <span class="math-inline">$Y$</span> and <span class="math-inline">$0.682\,\mathrm{m}$</span> in <span class="math-inline">$Z$</span>, compared with <span class="math-inline">$0.601$</span> and <span class="math-inline">$0.830\,\mathrm{m}$</span> for the physics posterior. The respective masses above the inset crossbar height are <span class="math-inline">$2.31\%$</span> and <span class="math-inline">$8.90\%$</span>. Lateral misses account for less than <span class="math-inline">$0.03\%$</span> in either model.</p>
 <p>The physics sample shows how similar prefixes can lead to different crossings (Fig.&nbsp;2). Draws A and B fit the six coordinates within <span class="math-inline">$4\,\mathrm{mm}$</span> RMSE and cross at nearly the same <span class="math-inline">$Y$</span>, but differ by <span class="math-inline">$0.29\,\mathrm{m}$</span> in height and have opposite vertical Magnus accelerations. Draw C has weaker leftward lift and crosses farther right. The component responsibilities in Table&nbsp;4 describe how the seed-11 mixture represents these endpoints.</p>
@@ -309,29 +309,29 @@ $</div>
 <h2>Appendix A · Constant-Acceleration Baseline and Noise Propagation</h2>
 <h3>A.1 Baseline from the Three Given Positions</h3>
 <p>For the three given positions and <span class="math-inline">$\Delta t=0.05\,\mathrm{s}$</span>, the midpoint velocity and acceleration are</p>
-<div class="math-block">$
+<div class="math-block">$$
 \begin{aligned}
 \mathbf v(\Delta t)&amp;=\frac{\mathbf r_2-\mathbf r_0}{2\Delta t}=(29.6,8.6,6.3)\,\mathrm{m\,s^{-1}},\\
   \mathbf a&amp;=\frac{\mathbf r_2-2\mathbf r_1+\mathbf r_0}{\Delta t^2}=(-16,-16,-12)\,\mathrm{m\,s^{-2}}.
 \end{aligned}
-$</div>
+$$</div>
 <p>Writing <span class="math-inline">$\tau=T-\Delta t$</span>, solve <span class="math-inline">$-8\tau^2+29.6\tau-9.5=0$</span> and take the earlier forward root, <span class="math-inline">$\tau=0.355\,\mathrm{s}$</span>. Substitution gives <span class="math-inline">$T=0.405\,\mathrm{s}$</span> and</p>
-<div class="math-block">$
+<div class="math-block">$$
 (Y,Z)=(0.45+8.6\tau-8\tau^2,\;0.44+6.3\tau-6\tau^2)=(2.495,1.920)\,\mathrm{m}.
-$</div>
+$$</div>
 <p>The benchmark baseline selects the earliest finite quadratic root after <span class="math-inline">$0.10\,\mathrm{s}$</span>, with a linear branch when <span class="math-inline">$a_x$</span> is near zero.</p>
 <h3>A.2 Propagation of Position Noise to the Endpoint</h3>
 <p>With an exact start and two independent coordinate errors of variance <span class="math-inline">$\sigma^2$</span>, the second difference has error <span class="math-inline">$\boldsymbol\varepsilon_2-2\boldsymbol\varepsilon_1$</span> and component variance <span class="math-inline">$5\sigma^2$</span> [20]. Thus</p>
-<div class="math-block">$
+<div class="math-block">$$
 \sigma_a=\frac{\sqrt{5}\,\sigma}{\Delta t^2}=4.47\,\mathrm{m\,s^{-2}}
   \quad\text{at }\sigma=5\,\mathrm{mm}.
-$</div>
+$$</div>
 <p>An independently noisy start would raise the component variance to <span class="math-inline">$6\sigma^2$</span>.</p>
 <p>For a fixed crossing time <span class="math-inline">$T$</span>, let <span class="math-inline">$n=T/\Delta t$</span>. In the quadratic interpolant through the exact start and the two observations, the noisy positions have Lagrange weights <span class="math-inline">$L_1=-n(n-2)$</span> and <span class="math-inline">$L_2=n(n-1)/2$</span>. The per-axis standard deviation at fixed <span class="math-inline">$T$</span> is <span class="math-inline">$\Lambda(n)\sigma$</span>, where</p>
-<div class="math-block">$
+<div class="math-block">$$
 \Lambda(n)=\sqrt{L_1^2+L_2^2},\qquad
   e_{50}^{\mathrm{fixed}}=\sqrt{2\ln 2}\,\Lambda(n)\sigma .
-$</div>
+$$</div>
 <p>Here <span class="math-inline">$e_{50}^{\mathrm{fixed}}$</span> is the median radial deviation in <span class="math-inline">$(Y,Z)$</span> for isotropic Gaussian errors. The stated kick has <span class="math-inline">$n=8.10$</span> and <span class="math-inline">$\Lambda=57.2$</span>, giving <span class="math-inline">$0.337\,\mathrm{m}$</span> at <span class="math-inline">$5\,\mathrm{mm}$</span>.</p>
 <p>We also propagate the observations through <span class="math-inline">$150{,}000$</span> quadratic fits per noise level, solving for the crossing time in each draw. This diagnostic requires a positive midpoint-relative root, <span class="math-inline">$T\le1.5\,\mathrm{s}$</span> and <span class="math-inline">$Z&gt;R$</span> at the plane. At <span class="math-inline">$5\,\mathrm{mm}$</span> its median radial deviation from the unperturbed quadratic crossing is <span class="math-inline">$0.339\,\mathrm{m}$</span>.</p>
 <figure>
@@ -341,11 +341,11 @@ $</div>
 <p>The spreads in Table&nbsp;13 describe perturbations of the stated case. Table&nbsp;6 reports Euclidean prediction errors across simulated flights.</p>
 <h3>A.3 Measurement Design and Local Crossing Spread</h3>
 <p>We sample <span class="math-inline">$4{,}000$</span> airborne launches without replacement from the full-mixture v3 test split (seed 155107). Let <span class="math-inline">$\mathbf h(\boldsymbol\theta)$</span> be the observed positions and <span class="math-inline">$\mathbf q(\boldsymbol\theta)=(Y,Z)$</span> the crossing. We compute their Jacobians <span class="math-inline">$J_h$</span> and <span class="math-inline">$J_q$</span> by centred differences about each simulated launch. With a diagonal Gaussian reference covariance <span class="math-inline">$\Sigma_\theta$</span> whose variances match the uniform ranges, the local crossing covariance is</p>
-<div class="math-block">$
+<div class="math-block">$$
 \Sigma_q=J_q
   \bigl(\sigma^{-2}J_h^\top J_h+\Sigma_\theta^{-1}\bigr)^{-1}
   J_q^\top ,
-$</div>
+$$</div>
 <p>Each prior variance is <span class="math-inline">$(\theta_{\max}-\theta_{\min})^2/12$</span>. We estimate each flight&#39;s median radial spread from <span class="math-inline">$64$</span> draws of <span class="math-inline">$\mathcal N(\mathbf 0,\Sigma_q)$</span> and report the median across flights in Table&nbsp;14. The third-position variant adds a reading at <span class="math-inline">$0.15\,\mathrm{s}$</span> with independent noise of the same standard deviation. These are local uncertainty estimates under the simulated dynamics and the Gaussian reference prior, which differs from the mixture used for training.</p>
 <figure>
 <figcaption>Table 14. Local median radial crossing spread (m) over <span class="math-inline">$4{,}000$</span> v3 test launches.</figcaption>
@@ -404,10 +404,10 @@ $</div>
 </form>
 
 <script src="../../content.js?v=ebb77046"></script>
-<script src="../../content.auto.js?v=b6bf43d8"></script>
-<script src="../../render.js?v=afe0b053"></script>
-<script src="../../terminal.js?v=a6b3cbaf"></script>
-<script src="../../app.js?v=48c3954e"></script>
+<script src="../../content.auto.js?v=0a845812"></script>
+<script src="../../render.js?v=3638a688"></script>
+<script src="../../terminal.js?v=958556a3"></script>
+<script src="../../app.js?v=703ca6f1"></script>
 <!-- GoatCounter：文章 / 断言 / 论文的「热度」= 访客总量，就是靠它按真实路径记账的。
      去 goatcounter.com 注册一个免费站点，把短代码填到下面；不填的话热度恒为 0（排序退化成按时间）。
      注意脚本地址用的是 static.goatcounter.com 而不是官方文档里的 gc.zgo.at：

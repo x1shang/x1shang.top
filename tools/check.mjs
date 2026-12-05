@@ -11,8 +11,10 @@
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { htmlTags } from './html-tags.mjs';
 
-const ROOT = path.resolve(path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..'));
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 let bad = 0;
 const ok = (m) => console.log(`  ✓ ${m}`);
 const no = (m) => { bad++; console.log(`  ✗ ${m}`); };
@@ -157,8 +159,24 @@ console.log('\n■ 预渲染与热度');
     for (const [key, dir] of [['articles', 'articles'], ['assertions', 'assertions'], ['papers', 'academic'], ['notes', 'notes']]) {
       for (const it of auto[key] || []) {
         const rel = `${dir}/${it.id}/index.html`;
-        if (existsSync(path.join(ROOT, rel))) shells++;
-        else { missing++; no(`预渲染页缺失：${rel}（跑一次 npm run build）`); }
+        const file = path.join(ROOT, rel);
+        if (existsSync(file)) {
+          shells++;
+          const html = readFileSync(file, 'utf8');
+          const ids = new Set();
+          for (const { attrs, index } of htmlTags(html)) {
+            const id = attrs.get('id');
+            if (!id) continue;
+            if (ids.has(id)) {
+              const line = html.slice(0, index).split('\n').length;
+              no(rel + ':' + line + ' id 重复：' + id);
+            }
+            ids.add(id);
+          }
+        } else {
+          missing++;
+          no('预渲染页缺失：' + rel + '（跑一次 npm run build）');
+        }
         if (!sitemap.includes(`/${dir}/${encodeURIComponent(it.id)}/`)) { absent++; no(`sitemap.xml 里没有 /${dir}/${it.id}/`); }
       }
     }

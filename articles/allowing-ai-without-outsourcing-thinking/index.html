@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f4f6">
+<!-- build:head:start（由 tools/build-content.mjs 为预渲染页生成，勿手改） -->
+<meta name="description" content="SJTU GC should allow generative AI in engineering assignments under clear, task-specific guidelines that permit learning-oriented assistance, require disclosure">
+<title>Allowing AI Without Outsourcing Thinking: A Case for Conditional Use in Engineer · x1shang</title>
+<link rel="canonical" href="https://x1shang.top/articles/allowing-ai-without-outsourcing-thinking/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="x1shang">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Allowing AI Without Outsourcing Thinking: A Case for Conditional Use in Engineer">
+<meta property="og:description" content="SJTU GC should allow generative AI in engineering assignments under clear, task-specific guidelines that permit learning-oriented assistance, require disclosure">
+<meta property="og:url" content="https://x1shang.top/articles/allowing-ai-without-outsourcing-thinking/">
+<meta property="og:image" content="https://x1shang.top/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-10">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Allowing AI Without Outsourcing Thinking: A Case for Conditional Use in Engineer">
+<meta name="twitter:description" content="SJTU GC should allow generative AI in engineering assignments under clear, task-specific guidelines that permit learning-oriented assistance, require disclosure">
+<meta name="twitter:image" content="https://x1shang.top/assets/og-cover.jpg">
+<!-- build:head:end -->
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="../../feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Atom" href="../../atom.xml">
+<link rel="stylesheet" href="../../style.css?v=92f2ecae">
+<script src="../../translations.js?v=c9d67c33"></script>
+<script src="../../language.js?v=3ac7922e"></script>
+<script src="../../theme.js?v=d1776925"></script>
+<script src="../../img-fallback.js?v=5a50b503"></script>
+</head>
+<body class="reading">
+<a class="skip" href="#content">跳到正文</a><div class="pointer-light" aria-hidden="true"></div>
+
+<header class="hero" id="hero">
+ <div class="landscape"><img class="mountain" src="../../assets/mountain.jpg" alt="蓝天下的雪山与云海"><h1>x1shang</h1><img class="foreground" src="../../assets/mountain.jpg" alt="" aria-hidden="true"></div>
+ <div class="hero-top"><a href="#home" class="wordmark">x1 /</a><span>A PERSONAL SPACE</span><a href="#content" class="explore">向下探索 ↘</a></div>
+ <div class="hero-caption">山有轮廓，思绪没有。<span>THOUGHTS BEYOND THE HORIZON</span></div>
+ <aside class="identity glass">
+  <span class="card-label">HELLO, WORLD <span>↗</span></span>
+  <strong>x1shang<span class="status-dot"></span></strong>
+  <p class="bio">major in computer science at SJTU, passionate about AI + physics</p>
+  <p class="mail"><a href="mailto:ciallo@x1shang.top">ciallo@x1shang.top</a></p>
+  <div class="card-links">
+   <a class="card-icon" href="https://space.bilibili.com/695603904" target="_blank" rel="noopener noreferrer" title="b 站主页" aria-label="b 站主页">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="15" width="36" height="23" rx="4"/><path d="M17 15l-5-7"/><path d="M31 15l5-7"/><circle cx="18" cy="26" r="1.9" fill="currentColor" stroke="none"/><circle cx="30" cy="26" r="1.9" fill="currentColor" stroke="none"/></svg>
+    <span>b 站</span>
+   </a>
+   <a class="card-icon" id="profile-github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    <span>GitHub</span>
+   </a>
+   <a class="card-icon" href="https://navi.x1shang.top" target="_blank" rel="noopener noreferrer" title="导航页" aria-label="导航页">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 24l34-15-9 33-8-12z"/><path d="M24 30l17-21"/></svg>
+    <span>导航页</span>
+   </a>
+  </div>
+ </aside>
+ <a href="#content" class="scroll-cue" aria-label="向下进入正文">↓</a>
+ <span class="sky-credit">@STAR素材(CC0)</span>
+</header>
+
+<div class="site-layout" id="content">
+ <aside class="sidebar"><a class="site-name" href="#home">x1shang<span>个人索引 / PERSONAL INDEX</span></a><nav aria-label="主导航" id="navigation"></nav><div class="sidebar-bottom">因为山就在那里。<span id="local-clock"></span></div></aside>
+ <main id="main" tabindex="-1"><article class="prose" data-prerendered="/articles/allowing-ai-without-outsourcing-thinking/"><h1>Allowing AI Without Outsourcing Thinking: A Case for Conditional Use in Engineering Education</h1><p>Imagine two engineering students submitting equally correct solutions to the same assignment. One worked through the problem alone; the other had generative AI produce most of it. On paper the submissions are identical, but only one student has practiced what the assignment was designed to teach. Generative AI can explain concepts, suggest approaches, and debug code, yet it can just as easily complete the very tasks students are meant to learn to do themselves. For students at Shanghai Jiao Tong University Global College (SJTU GC), the question is therefore not whether AI is useful, but under what conditions it supports rather than replaces their thinking. SJTU GC should allow students to use generative AI in engineering assignments under clear, task-specific guidelines that permit learning-oriented assistance, require transparent use, and verify through independent assessment that students can still solve problems on their own.</p>
+<p>First, permitting generative AI prepares students for the technological environment in which they will practice engineering. Engineering has never been a matter of unaided mental effort alone; it involves choosing tools, using them well, and judging whether their results can be trusted. ABET's 2025–2026 criteria reflect this view: they list the abilities to solve complex engineering problems and to acquire and apply new knowledge among required student outcomes, and they expect engineering curricula to make use of modern engineering tools (Accreditation Board for Engineering and Technology [ABET], 2025). The criteria do not mention generative AI, and they do not determine SJTU GC's course policies, but they offer a reasonable benchmark: engineering education should produce graduates who can work competently with the technologies of their field. To the extent that generative AI is becoming one of those technologies, using it well is a skill to be learned, not a reflex. A student who can recognize a plausible but flawed derivation, test generated code against edge cases, or decide that a problem lies beyond the tool's reliability has learned something valuable. Such judgment is best developed where mistakes are cheap and instructors can give feedback—that is, in coursework. A complete ban would not keep AI out of students' lives; it would only ensure that they learn to use it without guidance.</p>
+<p>The case for permission, however, must confront a serious risk: AI can raise assignment scores without strengthening the skills those assignments are meant to build. Engineering assignments ask students to identify a problem, construct a model, select a method, test a solution, and explain why it works. When AI supplies a finished derivation or program, students can skip these steps entirely. This is cognitive offloading—handing mental work to an external tool instead of performing it oneself—and it is harmful precisely when the work being offloaded is the learning itself. Bastani et al. (2025) illustrate the danger. In a field experiment with nearly 1,000 high-school mathematics students, access to a standard GPT-4-based assistant improved performance on practice problems. Once access was removed, however, those students scored 17% lower on exams than peers who had never had AI access. A version of the tool designed to give hints rather than answers largely eliminated this harm. The participants were high-school students rather than engineering undergraduates, but the pattern is directly relevant: success with AI during practice does not guarantee the ability to solve problems without it.</p>
+<p>Evidence from university programming education points in the same direction. Bassner et al. (2026) randomly assigned 275 students at the Technical University of Munich to complete an exercise with a hint-based AI tutor, with unrestricted ChatGPT, or with no AI assistance. Both AI groups earned higher exercise scores than the control group, yet neither showed greater gains in conceptual knowledge or code comprehension. Because the study examined a single exercise in a single course, its findings cannot be generalized to every engineering discipline. Two lessons nonetheless follow. First, once AI is involved, assignment scores become an unreliable signal of learning: a student may submit a working program without being able to explain its logic, adapt it to a new problem, or locate an error. Second, even well-designed assistance did not by itself produce additional learning. Rules about how students use AI are therefore necessary but not sufficient; instructors also need ways to verify what students can do independently.</p>
+<p>These risks lead some to argue that generative AI should be banned from engineering assignments altogether. The strongest version of this argument holds that even permitted assistance can foster dependence, blur the line between a student's own work and machine-generated content, and make unauthorized use harder to detect, leaving instructors unable to tell whether a correct submission reflects genuine understanding. These concerns are legitimate, particularly in courses that assess foundational skills. A universal ban, however, treats every use of AI as equally harmful, and the evidence does not support that assumption. In Bastani et al.'s (2025) study, the harm came from unrestricted answer generation, while learning-oriented hints largely avoided it. In Bassner et al.'s (2026) study, neither form of AI reduced learning relative to the control group. In an IZA discussion paper, Fischer et al. (2025) found that 334 university students who prepared with an AI tutor performed better on an examination than those who studied with a textbook alone. That study examined one tutoring environment and one exam-preparation task, so it does not show that AI improves every kind of learning. Taken together, however, the findings suggest that AI's effect depends on the task, on how students use the tool, and on whether their understanding is checked. Moreover, a ban does not solve the detection problem it is meant to address: unauthorized use would remain difficult to identify, and honest students would simply be the only ones who complied. The risks justify clear boundaries and better assessment, not a blanket prohibition.</p>
+<p>SJTU GC's existing rules already provide a foundation for this approach. Its Honor Code permits students to use computer software and other automated methods by default, makes instructors responsible for setting course-specific policies on generative AI, and prohibits students from submitting work that is not the result of their own labor and thought (Shanghai Jiao Tong University Global College, n.d.). What the framework does not yet provide is a shared structure for those course policies. The college should supply one built on three measures. First, permissions should be task-specific: students could use AI to clarify concepts, obtain debugging hints, compare methods, or receive feedback, while instructors could prohibit AI-generated solutions on assignments that test independent reasoning. Second, students should disclose substantial AI assistance and take responsibility for verifying it; a brief statement naming the tool and describing its role would make clear how the work was produced. Third, and most importantly, courses should include selected independent assessments, such as short in-class problems, oral explanations, live demonstrations, or tasks that require students to adapt their own solutions. Because disclosure depends on honesty, these assessments are what ultimately answer the detection concern: they reveal whether students can do without AI what they submitted with it. This approach is consistent with UNESCO's guidance on generative AI in education, which calls for a human-centered approach in which the technology empowers learners rather than displacing human judgment and agency (Miao &amp; Holmes, 2023).</p>
+<p>Ultimately, the debate should not be framed as a choice between technological progress and independent thinking. Engineering students need both: the ability to work with powerful tools and the competence to judge those tools' outputs without depending on them. A complete ban would leave students to learn an important technology without guidance, while unrestricted answer generation would erode the very skills their education exists to develop. Conditional permission avoids both failures. By setting task-specific boundaries, requiring disclosure, and assessing independent understanding, SJTU GC can let students benefit from generative AI while keeping them accountable for their own learning. The goal of engineering education should be to graduate engineers who neither avoid AI nor depend on it—engineers who can harness its capabilities without surrendering their own judgment.</p>
+<h2>References</h2>
+<p>Accreditation Board for Engineering and Technology. (2025). <em>Criteria for accrediting engineering programs, 2025–2026</em>. <a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/" target="_blank" rel="noopener noreferrer">https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/</a></p>
+<p>Bassner, P., Lenk-Ostendorf, B., Beinstingel, R., Wasner, T., &amp; Krusche, S. (2026). Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education. <em>Computers and Education: Artificial Intelligence</em>, <em>10</em>, Article 100537. <a href="https://doi.org/10.1016/j.caeai.2025.100537" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.caeai.2025.100537</a></p>
+<p>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <em>Proceedings of the National Academy of Sciences</em>, <em>122</em>(26), Article e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener noreferrer">https://doi.org/10.1073/pnas.2422633122</a></p>
+<p>Fischer, M., Rau, H. A., &amp; Rilke, R. M. (2025). <em>AI tutoring enhances student learning without crowding out reading effort</em> (IZA Discussion Paper No. 18338). IZA Institute of Labor Economics. <a href="https://docs.iza.org/dp18338.pdf" target="_blank" rel="noopener noreferrer">https://docs.iza.org/dp18338.pdf</a></p>
+<p>Miao, F., &amp; Holmes, W. (2023). <em>Guidance for generative AI in education and research</em>. UNESCO. <a href="https://doi.org/10.54675/EWZM9535" target="_blank" rel="noopener noreferrer">https://doi.org/10.54675/EWZM9535</a></p>
+<p>Shanghai Jiao Tong University Global College. (n.d.). <em>Honor code</em>. <a href="https://gc.sjtu.edu.cn/academics/academic-integrity/honor-code/" target="_blank" rel="noopener noreferrer">https://gc.sjtu.edu.cn/academics/academic-integrity/honor-code/</a></p></article></main>
+</div>
+
+<footer><span>© <span id="year"></span> x1shang</span><span>文字、代码，与生活的切片。</span><a href="#home">回到山间 ↑</a></footer>
+
+<section id="player" class="player glass" aria-label="音乐播放器" hidden>
+ <img id="now-cover" class="now-cover" alt="" referrerpolicy="no-referrer" hidden>
+ <div class="player-transport" role="group" aria-label="播放控制">
+  <button type="button" id="prev-track" class="player-btn" aria-label="上一首" title="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5h2.4v13H6z"/><path d="M19 5.5v13L8.6 12z"/></svg></button>
+  <button type="button" id="play-toggle" class="player-play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z"/></svg></button>
+  <button type="button" id="next-track" class="player-btn" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5.5h2.4v13H16z"/><path d="M5 5.5v13L15.4 12z"/></svg></button>
+ </div>
+ <div class="player-copy"><strong id="now-title"></strong><span id="now-lyric">等待播放</span></div>
+ <span id="time">0:00 / 0:00</span>
+ <input id="seek" type="range" min="0" max="100" value="0" aria-label="播放进度">
+ <button type="button" id="play-mode" class="player-btn" aria-label="播放模式：顺序播放（点击切换）" title="播放模式：顺序播放（点击切换）"></button>
+ <span id="play-mode-tip" class="player-mode-tip" role="status" aria-live="polite"></span>
+ <button type="button" id="close-player" class="player-btn player-close" aria-label="停止并关闭" title="停止并关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button>
+</section>
+<audio id="audio" preload="metadata"></audio>
+
+<dialog id="photo-dialog"><button id="close-photo" aria-label="关闭照片">×</button><figure><img id="large-photo" alt=""><figcaption id="photo-caption"></figcaption></figure></dialog>
+
+<!-- 常驻底栏：命令行样式的全站检索 -->
+<form class="dock" id="dock" role="search" aria-label="全站检索">
+ <div class="dock-line">
+  <button type="button" class="dock-prompt" id="command-toggle" aria-label="进入命令模式" aria-pressed="false">&gt;</button>
+  <input id="dock-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="全站检索：标题 / 正文 / 标签 / 照片 / 音乐 / 友链…" aria-label="全站检索" aria-expanded="false" aria-controls="dock-results" role="combobox">
+  <span class="dock-hint" id="dock-hint" aria-label="Tips">/ 命令模式 · ↑↓ 选择 · Enter 打开</span>
+  <button type="button" id="theme-toggle" aria-label="切换暗色模式" aria-pressed="false" title="切换主题；命令 theme system 跟随系统">☾</button>
+  <button type="button" id="language-toggle" aria-label="Switch to English" title="Switch to English" lang="en">EN</button>
+ </div>
+ <div class="dock-results" id="dock-results" role="listbox" aria-label="检索结果" hidden></div>
+</form>
+
+<script src="../../content.js?v=ebb77046"></script>
+<script src="../../content.auto.js?v=2f757702"></script>
+<script src="../../render.js?v=3638a688"></script>
+<script src="../../terminal.js?v=958556a3"></script>
+<script src="../../app.js?v=703ca6f1"></script>
+<!-- GoatCounter：文章 / 断言 / 论文的「热度」= 访客总量，就是靠它按真实路径记账的。
+     去 goatcounter.com 注册一个免费站点，把短代码填到下面；不填的话热度恒为 0（排序退化成按时间）。
+     注意脚本地址用的是 static.goatcounter.com 而不是官方文档里的 gc.zgo.at：
+     实测 gc.zgo.at / static.zgo.at 在国内 DNS 不解析（连 GoatCounter 后台自己的 JS 都加载不出来），
+     而 static.goatcounter.com 是同一个 count.js 的可达镜像（2026-10-11 实测 200 / 9213 B）。 -->
+<script data-goatcounter="https://x1shang.goatcounter.com/count" async src="//static.goatcounter.com/count.js"></script>
+<!-- 自建统计（Phase 2，计划 §5.2 第 6 步）：beacon 由自己的 Worker 托管（stat.x1shang.top = Workers + D1），
+     精确计数、无采样、数据在自己库里。**与上面的 GoatCounter 双跑 2 周**（§6.1），退役前两者都留着。
+     口径是「页面浏览量（PV）」不是「访客数（UV）」，双跑期数值有差异是正常的。
+     这一行写在 index.html 就够：预渲染页（articles/*/index.html）是拿 index.html 当模板生成的（tools/build-content.mjs）。 -->
+<script defer src="https://stat.x1shang.top/s.js"></script>
+</body></html>

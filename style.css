@@ -203,7 +203,8 @@ img.is-broken-image{object-fit:contain;background:transparent}
 .prose a{border-bottom:1px solid var(--cloud-line)}
 .prose .math-block{margin:1.5em 0;text-align:center;overflow-x:auto}
 .prose .math-inline{white-space:normal;overflow-wrap:anywhere}
-.prose .math-inline:has(.katex){display:inline-block;max-width:100%;white-space:nowrap;overflow-x:auto;vertical-align:middle}
+.prose .math-inline:has(.katex){white-space:nowrap}
+@media(max-width:760px){.prose .math-inline:has(.katex){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:.15em;scrollbar-width:none;vertical-align:middle}.prose .math-inline:has(.katex)::-webkit-scrollbar{display:none}}
 .prose .math-fallback{font-family:var(--mono);font-size:13px;color:#434b52;background:var(--cloud-2);border:1px dashed var(--cloud-line);border-radius:8px;padding:2px 6px;display:inline-block;max-width:100%}
 .prose .katex{font-size:1.03em}
 .prose .katex-error{color:#b03a3a!important;background:#fdf1f1;border-radius:4px;padding:0 3px}

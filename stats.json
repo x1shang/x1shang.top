@@ -2,18 +2,14 @@
   "source": "goatcounter-api",
   "site": "https://x1shang.goatcounter.com/",
   "metric": "visits",
-  "updated": "2026-12-20T09:24:33.411Z",
+  "updated": "2026-12-21T10:37:19.601Z",
   "days": 30,
-  "total": 103,
+  "total": 98,
   "allTime": 635,
   "series": [
     {
-      "d": "2026-11-21",
-      "n": 4
-    },
-    {
       "d": "2026-11-22",
-      "n": 3
+      "n": 2
     },
     {
       "d": "2026-11-23",
@@ -126,6 +122,10 @@
     {
       "d": "2026-12-20",
       "n": 1
+    },
+    {
+      "d": "2026-12-21",
+      "n": 0
     }
   ],
   "pages": {

@@ -1,8 +1,8 @@
 {
   "source": "selfhosted",
-  "exported": "2026-12-14T21:05:04.108Z",
+  "exported": "2026-12-21T11:57:22.269Z",
   "schema": "hits(day TEXT, path TEXT, n INTEGER)",
-  "rows": 170,
+  "rows": 185,
   "data": [
     {
       "day": "2026-10-16",
@@ -853,6 +853,81 @@
       "day": "2026-12-14",
       "path": "/",
       "n": 2
+    },
+    {
+      "day": "2026-12-15",
+      "path": "/",
+      "n": 3
+    },
+    {
+      "day": "2026-12-16",
+      "path": "/",
+      "n": 3
+    },
+    {
+      "day": "2026-12-17",
+      "path": "/",
+      "n": 2
+    },
+    {
+      "day": "2026-12-18",
+      "path": "/",
+      "n": 9
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/",
+      "n": 8
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/%E6%9C%89%E8%8A%82%E7%9A%84%E7%AB%B9%E7%AC%9B",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/allowing-ai-without-outsourcing-thinking",
+      "n": 2
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/entering-my-college-life",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/last-pickup-217-am",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/one-more-push",
+      "n": 2
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/rising-costs-of-electronic-devices",
+      "n": 2
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/when-life-and-music-intersect",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/notes/calculus",
+      "n": 3
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/notes/linear-algebra",
+      "n": 3
+    },
+    {
+      "day": "2026-12-20",
+      "path": "/",
+      "n": 6
     }
   ],
   "metric": "pageviews",
@@ -1681,6 +1756,81 @@
       "day": "2026-12-14",
       "path": "/",
       "n": 2
+    },
+    {
+      "day": "2026-12-15",
+      "path": "/",
+      "n": 3
+    },
+    {
+      "day": "2026-12-16",
+      "path": "/",
+      "n": 3
+    },
+    {
+      "day": "2026-12-17",
+      "path": "/",
+      "n": 2
+    },
+    {
+      "day": "2026-12-18",
+      "path": "/",
+      "n": 5
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/",
+      "n": 5
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/%E6%9C%89%E8%8A%82%E7%9A%84%E7%AB%B9%E7%AC%9B",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/allowing-ai-without-outsourcing-thinking",
+      "n": 2
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/entering-my-college-life",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/last-pickup-217-am",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/one-more-push",
+      "n": 2
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/rising-costs-of-electronic-devices",
+      "n": 2
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/articles/when-life-and-music-intersect",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/notes/calculus",
+      "n": 1
+    },
+    {
+      "day": "2026-12-19",
+      "path": "/notes/linear-algebra",
+      "n": 1
+    },
+    {
+      "day": "2026-12-20",
+      "path": "/",
+      "n": 6
     }
   ],
   "visitsSince": "2026-10-18T08:28:39.294Z"

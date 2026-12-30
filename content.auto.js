@@ -422,7 +422,7 @@ window.AUTO = {
    "random": false
   }
  ],
- "generated": "2026-12-30T13:36:00.212Z",
+ "generated": "2026-12-30T14:43:31.300Z",
  "recent": "2026-12-10",
  "site": {
   "name": "x1shang",
@@ -3814,6 +3814,18 @@ window.AUTO = {
  ],
  "friends": [
   {
+   "id": "digital-oracle",
+   "date": "2026-12-30",
+   "name": "数字神谕",
+   "url": "https://oracle.komako.me/",
+   "description": "对照预测市场的赔率、利率与波动率，看看市场如何给未来定价。",
+   "avatar": "",
+   "status": "approved",
+   "source": "file",
+   "test": false,
+   "tags": []
+  },
+  {
    "id": "mudong-gradient",
    "date": "2026-11-29",
    "name": "木东东东 渐变色觉实验室",
@@ -3955,6 +3967,6 @@ window.AUTO = {
   "notes": 3,
   "photos": 71,
   "tracks": 86,
-  "friends": 11
+  "friends": 12
  }
 };

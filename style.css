@@ -334,17 +334,20 @@ footer{max-width:1330px;margin:0 auto;padding:25px 78px 70px 0;border-top:1px so
     height:calc(100svh - var(--dock-h) - 1px);
     height:calc(100dvh - var(--dock-h) - 1px);
   }
+  .landscape{bottom:clamp(-20%,90vw - 66%,0px)}
   .landscape h1{font-size:25vw;top:19%}
   .identity{
     inset:auto var(--card-gap) var(--card-gap);width:auto;padding:16px 5% 10px;
     display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:3vw;
-    grid-template-areas:"label label" "bio name" "mail mail" "links links";
+    grid-template-areas:"label label" "bio bio" "mail name" "links links";
   }
   .card-label{grid-area:label}
-  .identity strong{grid-area:name;align-self:center;gap:8px;font-size:clamp(22px,6.6vw,28px);line-height:1.25;margin:0 4px 0 0}
+  /* 给大字号的 g 留出下伸空间，让名字和邮箱的字形下缘对齐。 */
+  .identity strong{grid-area:name;align-self:end;gap:8px;font-size:clamp(22px,6.6vw,28px);line-height:1.35;margin:-.2em 4px 0 0}
   .identity .bio{grid-area:bio;line-height:1.5;margin:6px 0 2px;text-wrap:balance}
-  .identity .mail{grid-area:mail;margin-bottom:10px}
-  .card-links{grid-area:links;justify-content:space-between;gap:8px;padding-top:3px}
+  .identity .mail{grid-area:mail;align-self:end;font-size:11.5px;line-height:1;margin:0}
+  .identity .mail a{display:block;width:fit-content}
+  .card-links{grid-area:links;justify-content:space-between;gap:8px;margin-top:10px;padding-top:3px}
   .card-links a{min-height:36px}
   .scroll-cue{display:none}
   .hero .sky-credit{left:var(--card-gap);bottom:calc(var(--card-gap) / 2);transform:translateY(50%)}

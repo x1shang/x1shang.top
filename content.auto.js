@@ -338,47 +338,58 @@ window.AUTO = {
   },
   {
    "id": "black-cat",
-   "text": "涂黑疙瘩、画小猫。"
+   "text": "涂黑疙瘩、画小猫。",
+   "weight": 0.5
   },
   {
    "id": "first-cell",
-   "text": "人之初，受精卵。"
+   "text": "人之初，受精卵。",
+   "weight": 0.5
   },
   {
    "id": "from-the-start",
-   "text": "从开始到现在吗？嗯，对，从开始到现在。"
+   "text": "从开始到现在吗？嗯，对，从开始到现在。",
+   "weight": 0.5
   },
   {
    "id": "worried",
-   "text": "我很担忧啊！"
+   "text": "我很担忧啊！",
+   "weight": 0.5
   },
   {
    "id": "situation",
-   "text": "情况呢...就是这么个情况。"
+   "text": "情况呢...就是这么个情况。",
+   "weight": 0.5
   },
   {
    "id": "preferences",
-   "text": "非要挽尊的话，出题人就是有一些特殊的癖好"
+   "text": "非要挽尊的话，出题人就是有一些特殊的癖好",
+   "weight": 0.5
   },
   {
    "id": "no-hope",
-   "text": "就没这个希望......唉......"
+   "text": "就没这个希望......唉......",
+   "weight": 0.5
   },
   {
    "id": "no-worries",
-   "text": "大家也不必过于担心"
+   "text": "大家也不必过于担心",
+   "weight": 0.5
   },
   {
    "id": "doubao",
-   "text": "Lemme cook up some examples using Chinese Doubao"
+   "text": "Lemme cook up some examples using Chinese Doubao",
+   "weight": 0.5
   },
   {
    "id": "delicious",
-   "text": "绝对香掉你大牙！"
+   "text": "绝对香掉你大牙！",
+   "weight": 0.5
   },
   {
    "id": "eyes",
-   "text": "诶你那眼睛哟，少看点电脑吧"
+   "text": "诶你那眼睛哟，少看点电脑吧",
+   "weight": 0.5
   },
   {
    "id": "parentheses",
@@ -411,7 +422,7 @@ window.AUTO = {
    "random": false
   }
  ],
- "generated": "2026-12-30T13:08:08.481Z",
+ "generated": "2026-12-30T13:36:00.212Z",
  "recent": "2026-12-10",
  "site": {
   "name": "x1shang",

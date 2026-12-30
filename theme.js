@@ -23,9 +23,11 @@
   window.SiteTheme = {
     get: () => document.documentElement.dataset.theme,
     set(value) {
+      const previous = this.get();
       preference = value || (this.get() === 'dark' ? 'light' : 'dark');
       try { localStorage.setItem('x1-theme', preference); } catch {}
       apply();
+      if (this.get() !== previous) dispatchEvent(new Event('site-theme-change'));
       return this.get();
     },
   };

@@ -209,5 +209,6 @@ window.SITE_TRANSLATIONS = {
   "播放模式：单曲循环（点击切换）": "Play mode: repeat one (click to switch)",
   "关闭照片": "Close photo",
   "检索结果": "Search results",
+  "你确定你是站长吗？": "Are you sure you're the webmaster?",
   "用法：theme [light|dark|system]": "Usage: theme [light|dark|system]"
 };

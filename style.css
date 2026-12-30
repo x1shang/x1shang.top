@@ -200,7 +200,7 @@ img.is-broken-image{object-fit:contain;background:transparent}
 .prose table{border-collapse:collapse;width:100%;font-size:14px;margin:1.5em 0}
 .prose th,.prose td{border:1px solid var(--line);padding:7px 10px;text-align:left}
 .prose th{background:var(--cloud-2);font-weight:600}
-.prose a{border-bottom:1px solid var(--cloud-line)}
+.prose a{border-bottom:1px solid var(--cloud-line);overflow-wrap:anywhere}
 .prose .math-block{margin:1.5em 0;text-align:center;overflow-x:auto}
 .prose .math-inline{white-space:normal;overflow-wrap:anywhere}
 .prose .math-inline:has(.katex){white-space:nowrap}
@@ -299,7 +299,12 @@ dialog figcaption{text-align:center;font-size:12px;color:var(--muted);margin-top
 .dock-prompt{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--muted);border:0;background:none;padding:5px 7px;flex:0 0 auto}
 .dock input#dock-input{flex:1;min-width:0;border:0;background:none;outline:none;font-family:var(--mono);font-size:13px;color:var(--ink);caret-color:var(--muted);border:0;background:none;padding:5px 7px;flex:1 1 0}
 .dock input#dock-input::placeholder{color:#9fa6ac}
-.dock-hint{flex:0 1 auto;max-width:42%;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:var(--faint);font-family:var(--mono);white-space:nowrap}
+.dock-hint{flex:0 1 auto;max-width:48%;overflow:hidden;text-overflow:ellipsis;font:12px/1.6 var(--mono);color:#596674;white-space:nowrap}
+.dock-hint p{display:inline;margin:0}
+.dock-hint .katex{font-size:1.08em}
+.dock-hint .tip-letter{color:hsl(var(--hue) 85% 30%)}
+[data-theme="dark"] .dock-hint{color:var(--muted)}
+[data-theme="dark"] .dock-hint .tip-letter{color:hsl(var(--hue) 90% 74%)}
 .dock-results{max-height:min(56vh,520px);overflow:auto;border-top:1px solid var(--line);background:rgba(255,255,255,.82)}
 .dock-hits{max-width:1270px;margin:0 auto;padding:6px 0 10px}
 .dock-hit{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:6px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#3b434a}
@@ -322,10 +327,27 @@ footer{max-width:1330px;margin:0 auto;padding:25px 78px 70px 0;border-top:1px so
 @media(min-width:1600px){.hero{max-height:1000px}.landscape h1{top:2%}}
 
 @media(max-width:760px){
-  .hero{min-height:690px;height:94svh}
+  .hero{
+    --card-gap:max(6vw,50vw - 240px);
+    min-height:max(490px,80vw);
+    /* 底栏高度另加 1px 上边框 */
+    height:calc(100svh - var(--dock-h) - 1px);
+    height:calc(100dvh - var(--dock-h) - 1px);
+  }
   .landscape h1{font-size:25vw;top:19%}
-  .identity{right:6%;bottom:10%;width:280px;padding:20px 24px}
-  .identity strong{font-size:28px}
+  .identity{
+    inset:auto var(--card-gap) var(--card-gap);width:auto;padding:16px 5% 10px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:3vw;
+    grid-template-areas:"label label" "bio name" "mail mail" "links links";
+  }
+  .card-label{grid-area:label}
+  .identity strong{grid-area:name;align-self:center;gap:8px;font-size:clamp(22px,6.6vw,28px);line-height:1.25;margin:0 4px 0 0}
+  .identity .bio{grid-area:bio;line-height:1.5;margin:6px 0 2px;text-wrap:balance}
+  .identity .mail{grid-area:mail;margin-bottom:10px}
+  .card-links{grid-area:links;justify-content:space-between;gap:8px;padding-top:3px}
+  .card-links a{min-height:36px}
+  .scroll-cue{display:none}
+  .hero .sky-credit{left:var(--card-gap);bottom:calc(var(--card-gap) / 2);transform:translateY(50%)}
   .hero-caption{display:none}
   .hero-top{inset:20px 6% auto}
   .hero-top>span{font-size:7px}
@@ -342,7 +364,10 @@ footer{max-width:1330px;margin:0 auto;padding:25px 78px 70px 0;border-top:1px so
   .idx-item .sub{flex-basis:100%;white-space:normal}
   .idx-item .date{margin-left:0}
   .prose{font-size:15.5px}
-  .dock-hint{display:none}
+  :root{--dock-h:76px}
+  .dock-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:42px 30px;gap:0 6px;padding:0 10px}
+  .dock-hint{grid-area:2/1/3/-1;max-width:100%;text-align:center;white-space:normal;line-height:15px;overflow-wrap:anywhere}
+  .dock input#dock-input{width:100%}
   .player{gap:8px;padding:8px 12px;width:calc(100% - 20px);border-radius:16px}
   .now-cover{width:32px;height:32px;border-radius:8px}
   .player-transport{gap:0}

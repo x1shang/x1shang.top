@@ -211,7 +211,10 @@
     }
     return rows;
   }
+  const tips = window.createSiteTips(C.photos);
+  const siteDays = () => Math.max(1, Math.floor((Date.now() - new Date(`${S.since}T00:00:00+08:00`)) / 86400000) + 1);
   const dock = window.createSiteDock({
+    tips, siteDays,
     search, esc, markTerms, entries: commandEntries,
     path: () => {
       const raw = (location.hash.startsWith('#search/') ? dock.baseHash.slice(1) : location.hash.slice(1)) || routeFromPath() || 'home';
@@ -520,7 +523,7 @@
 
   function aboutPage() {
     const about = window.SiteLanguage.get() === 'en' ? (A.aboutEn || C.about) : C.about;
-    const days = Math.max(1, Math.floor((Date.now() - new Date(ui`${S.since}T00:00:00+08:00`)) / 86400000) + 1);
+    const days = siteDays();
     const repos = A.github && Number.isInteger(Number(A.github.publicRepos)) ? Number(A.github.publicRepos) : null;
     const stats = [[days, tr('建站天数')], [C.articles.length + C.assertions.length + C.papers.length, tr('文字记录')], [C.photos.length, tr('摄影作品')], [C.tracks.length, tr('音乐')], [C.friends.length, tr('友链')], [repos ?? '—', tr('GitHub 仓库数')]];
     return head('about', tr('关于'))
@@ -656,6 +659,7 @@
     else body = home();
 
     $('#main').innerHTML = body;
+    tips.observeGallery($('#main').querySelector('.photo-grid'));
     // 文章 / 论文详情页末尾挂一个"复制标题与链接"（预渲染页与站内 SPA 都会走到这里）
     if (reading && (currentPage === 'articles' || currentPage === 'academic' || currentPage === 'notes')) {
       $('#main').insertAdjacentHTML('beforeend', shareBar(currentPage, detail));
@@ -710,6 +714,7 @@
     $('#photo-caption').textContent = [p.title, p.location, fmt(p.date), p.caption].filter(Boolean).join(' · ');
     const dialog = $('#photo-dialog');
     if (!dialog.open) dialog.showModal();
+    tips.viewPhotos([id]);
   }
   $('#close-photo').onclick = () => $('#photo-dialog').close();
   $('#photo-dialog').addEventListener('click', (e) => { if (e.target === $('#photo-dialog')) e.target.close(); });

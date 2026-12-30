@@ -22,7 +22,7 @@ const warn = (m) => console.log(`  ! ${m}`);
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 
 console.log('\n■ 脚本语法');
-for (const f of ['app.js', 'language.js', 'translations.js', 'theme.js', 'terminal.js', 'render.js', 'content.js', 'content.auto.js', 'tools/build-content.mjs', 'tools/serve.mjs', 'tools/fetch-stats.mjs', 'tools/fetch-repos.mjs', 'tools/build-index.mjs', 'tools/check-site.mjs', 'tools/check-layout.mjs']) {
+for (const f of ['app.js', 'language.js', 'translations.js', 'theme.js', 'terminal.js', 'tips.js', 'render.js', 'content.js', 'content.auto.js', 'tools/build-content.mjs', 'tools/serve.mjs', 'tools/fetch-stats.mjs', 'tools/fetch-repos.mjs', 'tools/build-index.mjs', 'tools/check-site.mjs', 'tools/check-layout.mjs']) {
   const file = path.join(ROOT, f);
   if (!existsSync(file)) { no(`${f} 不存在`); continue; }
   const r = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
@@ -39,6 +39,9 @@ console.log('\n■ 内容包');
     try {
       const auto = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
       ok(`content.auto.js 可解析：文章 ${auto.articles.length} · 断言 ${auto.assertions.length} · 学术 ${auto.papers.length} · 笔记 ${(auto.notes || []).length} · 摄影 ${auto.photos.length} · 音乐 ${auto.tracks.length} · 友链 ${auto.friends.length}`);
+      if (JSON.stringify(auto.tips) !== JSON.stringify(JSON.parse(readFileSync(path.join(ROOT, 'tips.json'), 'utf8')))) {
+        no('Tips 与 tips.json 不一致，请先运行 npm run text');
+      } else ok(`Tips 已同步（${auto.tips.length} 条配置）`);
       for (const [k, v] of Object.entries(auto.stats || {})) if (typeof v !== 'number') no(`stats.${k} 不是数字`);
       if (!auto.github) warn('content.auto.js 没有 GitHub 仓库数（先跑 npm run repos）——关于页卡片会显示「—」');
       else if (!Number.isInteger(auto.github.publicRepos) || auto.github.publicRepos < 0) no(`github.publicRepos 不是非负整数：${auto.github.publicRepos}`);

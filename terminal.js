@@ -1,23 +1,11 @@
 /* 页面内的导航命令解释器；所有命令只操作本站 UI。 */
-window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate }) => {
+window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate, tips, siteDays }) => {
   const { t: tr, ui } = window.SiteLanguage;
   const form = document.querySelector('#dock');
   const toggle = document.querySelector('#command-toggle');
-  const hint = document.querySelector('#dock-hint');
-  const tips = (window.AUTO?.tips || []).filter(t => typeof t === 'string' && t.trim());
-  let tipIndex = -1;
-  function rotateTip() {
-    if (!hint) return;
-    if (!tips.length) { hint.textContent = ''; return; }
-    const choices = tips.map((_, i) => i).filter(i => tips.length === 1 || i !== tipIndex);
-    tipIndex = choices[Math.floor(Math.random() * choices.length)];
-    hint.textContent = tips[tipIndex]; hint.title = tips[tipIndex];
-  }
-  rotateTip();
-  if (tips.length > 1) setInterval(rotateTip, 30000);
   const searchPlaceholder = () => tr('全站检索：标题 / 正文 / 标签 / 照片 / 音乐 / 友链…');
   const aliases = { h: 'home', home: 'home', index: 'home', 主页: 'home', a: 'articles', articles: 'articles', 文章: 'articles', academic: 'academic', papers: 'academic', 学术: 'academic', t: 'assertions', thoughts: 'assertions', assertions: 'assertions', 断言: 'assertions', p: 'photography', photos: 'photography', photography: 'photography', 摄影: 'photography', m: 'music', music: 'music', 音乐: 'music', f: 'friends', friends: 'friends', 友链: 'friends', about: 'about', 关于: 'about', w: 'works', works: 'works', 作品: 'works' };
-  const commands = ['help', 'ls', 'dir', 'Get-ChildItem', 'cd', 'Set-Location', 'pwd', 'Get-Location', 'open', 'start', 'Invoke-Item', 'goto', 'find', 'grep', 'Select-String', 'random', 'theme', 'j', 'k', 'gg', 'G', 'g h', 'g a', 'back', 'forward', 'clear', 'cls', 'exit'];
+  const commands = ['help', 'man x1shang', 'ls', 'dir', 'Get-ChildItem', 'cd', 'Set-Location', 'pwd', 'Get-Location', 'open', 'start', 'Invoke-Item', 'goto', 'find', 'grep', 'Select-String', 'random', 'theme', 'j', 'k', 'gg', 'G', 'g h', 'g a', 'back', 'forward', 'clear', 'cls', 'exit', ':q', ':q!', 'sudo', 'date'];
   let timer = 0, historyIndex = 0, draft = '', chord = '', chordAt = 0;
   let history = [];
   try { history = JSON.parse(sessionStorage.getItem('x1-commands') || '[]'); } catch {}
@@ -115,6 +103,10 @@ window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate }) =>
 Press Enter to run a command. Commands are case-insensitive, except G (bottom) and gg (top).
 
 help / ? / man                  Show this help
+man x1shang                     Open About
+date                            Show local time and site age
+sudo                            Ask for administrator privileges
+:q / :q!                        Quit / force quit command mode
 ls / dir / Get-ChildItem         List content and actions on this page
 ls /                            List sections; ls all lists all content
 ls articles                     List articles (other section names work too)
@@ -145,6 +137,10 @@ These are in-page navigation commands with familiar Bash / PowerShell aliases. T
 输入命令后按 Enter；命令不区分大小写（G 到底部，gg 到顶部）。
 
 help / ? / man                 显示帮助
+man x1shang                    打开关于页面
+date                           显示当前时间和网站年龄
+sudo                           请求管理员权限
+:q / :q!                       退出 / 强制退出命令模式
 ls / dir / Get-ChildItem        列出当前页面所有内容和操作；ls / 列出栏目；ls all 列出全站内容
 ls articles                    列出文章；其他栏目同理
 open 3 / start 3 / Invoke-Item 3 打开当前结果第 3 项；空 Enter 打开选中项
@@ -177,7 +173,14 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
     const cmd = tokens.shift().toLowerCase();
     const arg = tokens.join(' ');
     if (raw === 'G') window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+    else if (cmd === 'man' && arg.toLowerCase() === 'x1shang') go('about');
     else if (['help', '?', 'man'].includes(cmd)) dock.message(help());
+    else if (cmd === 'sudo') dock.message(tr('你确定你是站长吗？'));
+    else if (cmd === 'date') {
+      const en = window.SiteLanguage.get() === 'en';
+      const now = new Date().toLocaleString(en ? 'en-US' : 'zh-CN', { hour12: false, timeZoneName: 'short' });
+      dock.message(en ? `Local time: ${now}\nSite age: day ${siteDays()}` : `当地时间：${now}\n网站年龄：建站第 ${siteDays()} 天`);
+    }
     else if (['ls', 'dir', 'get-childitem', 'gci'].includes(cmd)) dock.show(entries(arg || path().split('/')[0]));
     else if (['cd', 'set-location', 'sl', 'chdir', 'goto'].includes(cmd)) {
       if (cmd === 'goto' && /^\d+$/.test(arg)) dock.open(Number(arg) - 1);
@@ -215,7 +218,11 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
     else if (cmd === 'back') { dock.close(true); window.history.back(); }
     else if (cmd === 'forward') { dock.close(true); window.history.forward(); }
     else if (['clear', 'cls'].includes(cmd)) dock.close(true);
-    else if (['exit', 'quit'].includes(cmd)) { dock.mode(false); dock.input.focus(); }
+    else if (['exit', 'quit', ':q', ':q!'].includes(cmd)) {
+      dock.mode(false);
+      dock.input.focus();
+      if (cmd === ':q!') tips.quitVim();
+    }
     else dock.message(ui`未知命令：${raw}\n输入 help 查看帮助；搜索内容请用 find 或 grep。`);
   }
   function sync() {
@@ -281,7 +288,6 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
     toggle.setAttribute('aria-label', tr(dock.command ? '退出命令模式' : '进入命令模式'));
     dock.input.setAttribute('aria-label', tr(dock.command ? '命令，输入 help 查看帮助' : '全站检索'));
     dock.input.placeholder = dock.command ? tr('help 查看命令 · ls 列出内容 · find 关键词') : searchPlaceholder();
-    if (tipIndex >= 0) { hint.textContent = tips[tipIndex]; hint.title = tips[tipIndex]; }
     if (!dock.results.hidden) {
       if (!dock.command) dock.render(dock.input.value);
       else if (dock.hits.length) dock.show(dock.hits.map(hit => hit.kind === 'page' ? entries('all').find(x => x.route === hit.route) || hit : { ...hit, label: tr(window.SiteLanguage.source(hit.label)) }));

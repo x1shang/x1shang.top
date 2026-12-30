@@ -382,11 +382,20 @@ if (!Object.keys(pageVisits).length) {
 }
 
 const allDates = [articles, assertions, papers, photos].flat().map((x) => x.date).filter(Boolean).sort();
-const tipsInput = JSON.parse(await readFile(path.join(ROOT, 'tips.json'), 'utf8'));
-if (!Array.isArray(tipsInput) || tipsInput.some(t => typeof t !== 'string' || !t.trim())) {
-  throw new Error('tips.json 必须是非空文本组成的 JSON 数组（可用 [] 暂停 tips）');
+const tips = JSON.parse(await readFile(path.join(ROOT, 'tips.json'), 'utf8'));
+if (!Array.isArray(tips)) throw new Error('tips.json 须为数组（可用 [] 暂停 tips）');
+const tipIds = new Set();
+for (const tip of tips) {
+  if (typeof tip?.id !== 'string' || !tip.id.trim() || tipIds.has(tip.id) || typeof tip.text !== 'string') {
+    throw new Error(`tips.json 需要唯一的非空 id 和字符串 text：${JSON.stringify(tip)}`);
+  }
+  tipIds.add(tip.id);
+  if ((tip.trigger && tip.random !== false) ||
+      (tip.weight != null && !(Number.isFinite(tip.weight) && tip.weight > 0)) ||
+      (tip.probability != null && !(Number.isFinite(tip.probability) && tip.probability >= 0 && tip.probability <= 1))) {
+    throw new Error(`tips.json 的触发规则或权重无效：${tip.id}`);
+  }
 }
-const tips = [...new Set(tipsInput.map(t => t.trim()))];
 const AUTO = {
   tips,
   generated: new Date().toISOString(),

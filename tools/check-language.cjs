@@ -7,14 +7,15 @@ const assert = require('node:assert/strict');
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Keep QA local: analytics, fonts and streaming are unrelated to language switching.
-  await page.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:8087/') ? route.continue() : route.abort());
+  const localOnly = route => route.request().url().startsWith('http://127.0.0.1:8087/') ? route.continue() : route.abort();
+  await page.route('**/*', localOnly);
   const go = async hash => { await page.goto('http://127.0.0.1:8087/' + hash); await page.waitForSelector('#navigation a'); };
   await go('#about');
   assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
   const originalAbout = await page.locator('#main .prose').textContent();
   assert.match(originalAbout, /七次进藏/);
   const originalTip = await page.locator('#dock-hint').textContent();
-  assert.ok(await page.evaluate(tip => window.AUTO.tips.includes(tip), originalTip));
+  assert.ok(await page.evaluate(tip => window.AUTO.tips.some(t => t.text === tip), originalTip));
   await page.locator('#language-toggle').click();
   assert.equal(await page.locator('#dock-hint').textContent(), originalTip);
   assert.equal(await page.locator('#dock-hint').getAttribute('title'), originalTip);
@@ -98,6 +99,7 @@ const assert = require('node:assert/strict');
   assert.deepEqual(errors, []);
   // Storage-disabled browsers must still be able to switch in memory.
   const isolated = await browser.newContext();
+  await isolated.route('**/*', localOnly);
   await isolated.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('storage blocked'); } }));
   const blocked = await isolated.newPage();
   await blocked.goto('http://127.0.0.1:8087/#about');

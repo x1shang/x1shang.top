@@ -422,7 +422,7 @@ window.AUTO = {
    "random": false
   }
  ],
- "generated": "2026-12-31T03:31:25.805Z",
+ "generated": "2026-12-31T05:16:59.650Z",
  "recent": "2026-12-10",
  "site": {
   "name": "x1shang",
@@ -5743,32 +5743,82 @@ window.AUTO = {
    {
     "month": "2026-11",
     "id": "3467287456",
-    "label": "Tsunagite（钢琴改编版）"
+    "label": "Tsunagite（钢琴改编版）",
+    "playable": true
    },
    {
     "month": "2026-08",
     "id": "3394786406",
-    "label": "空に免じて"
+    "label": "空に免じて",
+    "playable": true
+   },
+   {
+    "month": "2026-07",
+    "id": "1442466883",
+    "label": "花之亡灵",
+    "playable": false,
+    "title": "花に亡霊（花上亡灵）",
+    "artist": "ヨルシカ",
+    "duration": "3:59",
+    "heart": true,
+    "thoughts": ""
    },
    {
     "month": "2026-06",
     "id": "2679308057",
-    "label": "生命之名"
+    "label": "生命之名",
+    "playable": true
    },
    {
     "month": "2026-04",
     "id": "557579321",
-    "label": "仅予你的晴天"
+    "label": "仅予你的晴天",
+    "playable": true
    },
    {
     "month": "2026-01",
     "id": "3327968863",
-    "label": "あのね（Connect the World）"
+    "label": "あのね（Connect the World）",
+    "playable": true
+   },
+   {
+    "month": "2025-05",
+    "id": "2671812705",
+    "label": "反乌托邦",
+    "playable": false,
+    "title": "反乌托邦",
+    "artist": "乌托邦P",
+    "duration": "2:32",
+    "heart": true,
+    "thoughts": ""
    },
    {
     "month": "2025-03",
     "id": "1316479227",
-    "label": "朝汐"
+    "label": "朝汐",
+    "playable": true
+   },
+   {
+    "month": "2025-02",
+    "id": "3404954547",
+    "label": "向着雨的出口",
+    "playable": false,
+    "title": "向着雨的出口",
+    "artist": "",
+    "duration": "1:48",
+    "heart": true,
+    "thoughts": ""
+   },
+   {
+    "month": "2024-11",
+    "id": "1907751320",
+    "label": "天狼星的心脏",
+    "playable": false,
+    "title": "シリウスの心臓（天狼星的心脏）",
+    "artist": "ヰ世界情緒",
+    "duration": "4:58",
+    "heart": true,
+    "thoughts": ""
    }
   ],
   "works": [

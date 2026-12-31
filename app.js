@@ -205,16 +205,27 @@
     const works = [...map.values()];
     const rawCalendar = Array.isArray(srcMusic.calendar) ? srcMusic.calendar : [];
     const calendar = rawCalendar
-      .map((entry, idx) => ({
-        month: String(entry.month || '').trim(),
-        id: String(entry.id || '').trim(),
-        label: String(entry.label || '').trim(),
-        work: map.get(String(entry.id || '').trim()) || null,
-        _idx: idx,
-      }))
-      .filter((entry) => entry.month && entry.work)
+      .map((entry, idx) => {
+        const id = String(entry.id || '').trim();
+        const work = map.get(id) || null;
+        const playable = Boolean(work && entry.playable !== false);
+        return {
+          month: String(entry.month || '').trim(),
+          id,
+          label: String(entry.label || '').trim(),
+          playable,
+          work: playable ? work : null,
+          title: work ? work.title : String(entry.title || entry.label || id).trim(),
+          artist: work ? work.artist : cleanArtist(entry.artist),
+          duration: work ? work.duration : String(entry.duration || ''),
+          heart: work ? work.heart : Boolean(entry.heart),
+          thoughts: work ? work.thoughts : String(entry.thoughts || ''),
+          _idx: idx,
+        };
+      })
+      .filter((entry) => entry.month && entry.id && (entry.playable || entry.title))
       .sort((a, b) => b.month.localeCompare(a.month) || a._idx - b._idx)
-      .map(({ month, id, label, work }) => ({ month, id, label, work }));
+      .map(({ _idx, ...rest }) => rest);
     return { tags, calendar, works, byId: map };
   }
 
@@ -335,7 +346,7 @@
     for (const p of C.photos) push('photo', tr('摄影'), p, ui`#photography/${encodeURIComponent(p.id)}`);
     const calLabelById = new Map();
     for (const c of M.calendar) {
-      if (c.label) calLabelById.set(c.id, [calLabelById.get(c.id), c.label, c.month].filter(Boolean).join(' '));
+      if (c.playable && c.label) calLabelById.set(c.id, [calLabelById.get(c.id), c.label, c.month].filter(Boolean).join(' '));
     }
     for (const t of M.works) {
       const tagSet = new Set(t.tags || []);
@@ -682,6 +693,11 @@
   const expandedThoughts = new Set();
   const THOUGHT_COLLAPSE_CHARS = 160;
   const THOUGHT_COLLAPSE_LINES = 3;
+  const ALMANAC_INTRO = [
+    '有些歌，听着听着，就成了某一段时光的名字。',
+    '这里记录着在不同年月里，对我有着特殊意义的音乐。它们未必发行于那个年月，也未必是我当时听得最多的歌。但每当旋律再次响起，我总能想起那时的生活、遇见的人、正在做的事，以及彼时的自己。',
+    '我试着用音乐为自己的时间编年。',
+  ];
 
   function renderThoughtBlock(text, key) {
     const raw = String(text || '').trim();
@@ -695,7 +711,7 @@
   }
 
   function currentMusicViewWorks() {
-    if (musicView.tab === 'almanac') return M.calendar.map((c) => c.work);
+    if (musicView.tab === 'almanac') return M.calendar.filter((c) => c.playable && c.work).map((c) => c.work);
     if (musicView.tab === 'playlists') return worksForTag(musicView.tag, M.works);
     return heartWorks();
   }
@@ -756,6 +772,22 @@
     </div>`;
   }
 
+  function renderUnavailableAlmanacRow(entry, opts = {}) {
+    const displayTitle = entry.label || entry.title;
+    const monthBadge = opts.month ? opts.month.replace('-', '.') : '';
+    return `<article class="music-almanac-item is-unavailable${opts.isLatest ? ' is-latest' : ''}" data-almanac-id="${esc(entry.id)}" aria-disabled="true">
+      <time class="music-almanac-month${opts.sameMonth ? ' is-same' : ''}" datetime="${esc(opts.month)}">${esc(monthBadge)}</time>
+      <div class="music-main">
+        <div class="track is-disabled" aria-disabled="true"><span class="track-body"><strong>${esc(displayTitle)}</strong>${entry.artist ? `<small>${esc(entry.artist)}</small>` : ''}</span></div>
+        ${renderThoughtBlock(entry.thoughts, `cal:${entry.id}`)}
+      </div>
+      <div class="music-side">
+        ${entry.heart ? '<i class="music-heart" aria-hidden="true">♥</i>' : ''}
+        ${entry.duration ? `<span class="music-dur">${esc(entry.duration)}</span>` : ''}
+      </div>
+    </article>`;
+  }
+
   function renderMusicInner() {
     if (!M.works.length) {
       return empty(tr('歌单，正在酝酿'), tr('把音频放进 <code>assets/music/</code>，并在 <code>content/music.json</code> 中登记曲目。'));
@@ -794,11 +826,13 @@
       </section>`;
     }
 
+    let introHtml = '';
     let summaryLabel = tr('红心歌单');
     let listHtml = '';
     let count = 0;
 
     if (musicView.tab === 'almanac') {
+      introHtml = `<div class="music-almanac-intro">${ALMANAC_INTRO.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
       summaryLabel = tr('按月份倒序');
       count = M.calendar.length;
       const latestMonth = M.calendar[0]?.month || '';
@@ -807,14 +841,17 @@
         ? ui`<section class="music-almanac">${M.calendar.map((entry, idx) => {
           const sameMonth = entry.month === prevMonth;
           prevMonth = entry.month;
-          return renderMusicTrackRow(entry.work, idx, {
+          const rowOpts = {
             almanac: true,
             month: entry.month,
             sameMonth,
             isLatest: idx === 0 && entry.month === latestMonth,
-            label: entry.label || entry.work.title,
+            label: entry.label || entry.title,
             showHeart: true,
-          });
+          };
+          return entry.playable && entry.work
+            ? renderMusicTrackRow(entry.work, idx, rowOpts)
+            : renderUnavailableAlmanacRow(entry, rowOpts);
         }).join('')}</section>`
         : empty(tr('该分类下暂无可播放曲目。'), '');
     } else {
@@ -826,7 +863,7 @@
         : empty(tr('该分类下暂无可播放曲目。'), '');
     }
 
-    return ui`${tabsHtml}${indexHtml}
+    return ui`${tabsHtml}${indexHtml}${introHtml}
       <div class="music-summary"><strong>${esc(summaryLabel)}</strong><span class="music-count">${count}${tr(' 首')}</span></div>
       ${listHtml}`;
   }

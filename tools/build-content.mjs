@@ -332,6 +332,7 @@ async function collectMusicCatalog() {
 
   const works = [];
   const playableById = new Map();
+  const registeredById = new Map();
 
   for (const w of rawTracks) {
     if (!w || !w.id || w.excluded === true) { hiddenWorkCount++; continue; }
@@ -341,9 +342,11 @@ async function collectMusicCatalog() {
 
     if (Array.isArray(w.movements) && w.movements.length > 0) {
       const sortedRaw = [...w.movements].sort((a, b) => Number(a.movement || 0) - Number(b.movement || 0));
+      const allResolved = [];
       const resolvedMovements = [];
       for (const mv of sortedRaw) {
         const res = await resolveLeaf(mv);
+        allResolved.push(res);
         if (!res.playable) continue;
         resolvedMovements.push({
           movement: Number(mv.movement || resolvedMovements.length + 1),
@@ -362,6 +365,15 @@ async function collectMusicCatalog() {
           thoughts: res.thoughts,
         });
       }
+      const fallbackTotalSec = allResolved.reduce((sum, mv) => sum + mv.durationSec, 0);
+      registeredById.set(String(w.id), {
+        id: String(w.id),
+        title: String(w.title || w.id).trim(),
+        artist: workArtist || (allResolved[0] && allResolved[0].artist) || '',
+        duration: formatDuration(fallbackTotalSec),
+        heart: Boolean(w.heart),
+        thoughts: String(w.thoughts || ''),
+      });
       if (!resolvedMovements.length) { hiddenWorkCount++; continue; }
       const totalSec = resolvedMovements.reduce((sum, mv) => sum + mv.durationSec, 0);
       const workObj = {
@@ -383,6 +395,14 @@ async function collectMusicCatalog() {
       playableById.set(workObj.id, workObj);
     } else {
       const res = await resolveLeaf(w);
+      registeredById.set(res.id, {
+        id: res.id,
+        title: res.title,
+        artist: res.artist,
+        duration: res.duration,
+        heart: Boolean(w.heart),
+        thoughts: res.thoughts,
+      });
       if (!res.playable) { hiddenWorkCount++; continue; }
       const workObj = {
         id: res.id,
@@ -408,7 +428,8 @@ async function collectMusicCatalog() {
     }
   }
 
-  // 音乐万年历：按 ID 引用统一曲库，自动过滤当前不可播放条目，按年月倒序排列
+  // 音乐万年历：按 ID 引用统一曲库，按年月倒序排列；
+  // 仅万年历保留当前不可播放条目（前端置灰、不可点击、顺序播放自动跳过），不对外暴露 VIP 原因。
   const calendar = rawCalendar
     .map((entry, idx) => ({
       month: String(entry.month || '').trim(),
@@ -416,9 +437,23 @@ async function collectMusicCatalog() {
       label: String(entry.label || '').trim(),
       _idx: idx,
     }))
-    .filter((entry) => entry.month && entry.id && playableById.has(entry.id))
+    .filter((entry) => entry.month && entry.id && registeredById.has(entry.id))
     .sort((a, b) => b.month.localeCompare(a.month) || a._idx - b._idx)
-    .map(({ month, id, label }) => ({ month, id, label }));
+    .map(({ month, id, label }) => {
+      if (playableById.has(id)) return { month, id, label, playable: true };
+      const reg = registeredById.get(id);
+      return {
+        month,
+        id,
+        label,
+        playable: false,
+        title: reg.title,
+        artist: reg.artist,
+        duration: reg.duration,
+        heart: reg.heart,
+        thoughts: reg.thoughts,
+      };
+    });
 
   const tags = rawTags.map((t) => ({
     name: String(t.name || '').trim(),
@@ -426,7 +461,8 @@ async function collectMusicCatalog() {
     visible: Boolean(t.visible),
   })).filter((t) => t.name);
 
-  log(`🎵 音乐曲库：展示 ${works.length}/${rawTracks.length} 个作品（本地 ${localPlayableCount} · 网易云 ${neteasePlayableCount} · 自动隐藏 ${hiddenWorkCount} · 万年历 ${calendar.length}/${rawCalendar.length}）`);
+  const calPlayable = calendar.filter((c) => c.playable).length;
+  log(`🎵 音乐曲库：展示 ${works.length}/${rawTracks.length} 个作品（本地 ${localPlayableCount} · 网易云 ${neteasePlayableCount} · 自动隐藏 ${hiddenWorkCount} · 万年历 ${calendar.length} 条，其中可播 ${calPlayable}）`);
   return { tags, calendar, works };
 }
 

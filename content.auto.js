@@ -422,7 +422,7 @@ window.AUTO = {
    "random": false
   }
  ],
- "generated": "2026-12-31T09:39:33.520Z",
+ "generated": "2026-12-31T10:09:05.569Z",
  "recent": "2026-12-10",
  "site": {
   "name": "x1shang",
@@ -2381,6 +2381,27 @@ window.AUTO = {
    "sourceType": "netease",
    "netease": "3443796005",
    "bytes": 0,
+   "thoughts": "",
+   "date": "",
+   "test": false
+  },
+  {
+   "id": "3463984980",
+   "title": "仰起青春",
+   "artist": "娜拉",
+   "album": "",
+   "duration": "6:53",
+   "durationSec": 413,
+   "heart": true,
+   "tags": [
+    "管乐团"
+   ],
+   "cover": "",
+   "lyrics": "",
+   "src": "assets/music/仰起青春.mp3",
+   "sourceType": "local",
+   "netease": "",
+   "bytes": 8722202,
    "thoughts": "",
    "date": "",
    "test": false
@@ -6171,6 +6192,27 @@ window.AUTO = {
     "test": false
    },
    {
+    "id": "3463984980",
+    "title": "仰起青春",
+    "artist": "娜拉",
+    "album": "",
+    "duration": "6:53",
+    "durationSec": 413,
+    "heart": true,
+    "tags": [
+     "管乐团"
+    ],
+    "cover": "",
+    "lyrics": "",
+    "src": "assets/music/仰起青春.mp3",
+    "sourceType": "local",
+    "netease": "",
+    "bytes": 8722202,
+    "thoughts": "",
+    "date": "",
+    "test": false
+   },
+   {
     "id": "1943933008",
     "title": "Soviet Anthem (Piano Version)",
     "artist": "Toms Mucenieks",
@@ -9703,7 +9745,7 @@ window.AUTO = {
   "papers": 4,
   "notes": 3,
   "photos": 71,
-  "tracks": 161,
+  "tracks": 162,
   "friends": 12
  }
 };

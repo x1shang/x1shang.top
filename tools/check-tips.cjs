@@ -126,6 +126,7 @@ const tips = require('../tips.json');
     }
     await select('bold');
     assert.equal(await hint.locator('strong').count(), 2);
+    assert.equal(await hint.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
     await select('italic');
     assert.equal(await hint.locator('em').count(), 2);
     await select('latex');
@@ -137,6 +138,32 @@ const tips = require('../tips.json');
     assert.ok(hues[4] - hues[3] < hues[2] - hues[1]);
     await select('blank');
     assert.equal(await hint.textContent(), '');
+    // 两条都超过底栏宽度，确保能读到末尾，切换后从头显示。
+    candidates = ['long-a', 'long-b'].map(id => ({ id, text: id + '很长的提示'.repeat(24) + '末尾' }));
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await seed({ visits: 5 });
+      await page.goto(origin);
+      assert.equal(await hint.textContent(), candidates[0].text);
+      const { travel, offsets } = await hint.evaluate(el => {
+        const text = el.querySelector('.tip-text');
+        const [animation] = text.getAnimations();
+        animation.pause();
+        const travel = text.offsetWidth - el.clientWidth;
+        const ms = travel / 32 * 1000;
+        const offsets = [0, 1500, 2500, 3500, 1500 + ms, 3000 + ms, 4000 + ms].map(time => {
+          animation.currentTime = time;
+          return Math.round(el.getBoundingClientRect().left - text.getBoundingClientRect().left);
+        });
+        return { travel, offsets };
+      });
+      assert.deepEqual(offsets, [0, 0, 32, 64, travel, travel, travel - 32]);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      const wait = Math.max(30000, Math.ceil(travel / 32 * 1000 + 3000));
+      await page.clock.fastForward(wait);
+      assert.equal(await hint.textContent(), candidates[1].text);
+      assert.ok(await hint.evaluate(el => Math.abs(el.firstElementChild.getBoundingClientRect().left - el.getBoundingClientRect().left) < 1));
+    }
     assert.deepEqual(errors, []);
     console.log('PASS: Tips, commands, visit history, recent IDs, time and date gates, gallery, completion and formatting.');
   } finally {

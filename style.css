@@ -374,7 +374,9 @@ dialog figcaption{text-align:center;font-size:12px;color:var(--muted);margin-top
 .dock-prompt{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--muted);border:0;background:none;padding:5px 7px;flex:0 0 auto}
 .dock input#dock-input{flex:1;min-width:0;border:0;background:none;outline:none;font-family:var(--mono);font-size:13px;color:var(--ink);caret-color:var(--muted);border:0;background:none;padding:5px 7px;flex:1 1 0}
 .dock input#dock-input::placeholder{color:#9fa6ac}
-.dock-hint{flex:0 1 auto;max-width:48%;overflow:hidden;text-overflow:ellipsis;font:12px/1.6 var(--mono);color:#596674;white-space:nowrap}
+.dock-hint{flex:0 1 auto;min-width:0;max-width:48%;padding:2px 0;overflow:hidden;font:12px/1.6 var(--mono);color:#596674;white-space:nowrap}
+.tip-text{display:block;width:max-content}
+@media(prefers-reduced-motion:reduce){.dock-hint{overflow-x:auto;scrollbar-width:thin}}
 .dock-hint p{display:inline;margin:0}
 .dock-hint .katex{font-size:1.08em}
 .dock-hint .tip-letter{color:hsl(var(--hue) 85% 30%)}
@@ -452,7 +454,7 @@ footer{max-width:1330px;margin:0 auto;padding:25px 78px 70px 0;border-top:1px so
   .prose{font-size:15.5px}
   :root{--dock-h:76px}
   .dock-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:42px 30px;gap:0 6px;padding:0 10px}
-  .dock-hint{grid-area:2/1/3/-1;max-width:100%;text-align:center;white-space:normal;line-height:15px;overflow-wrap:anywhere}
+  .dock-hint{grid-area:2/1/3/-1;justify-self:center;max-width:100%}
   .dock input#dock-input{width:100%}
   .player{gap:8px;padding:8px 12px;width:calc(100% - 20px);border-radius:16px}
   .now-cover{width:32px;height:32px;border-radius:8px}

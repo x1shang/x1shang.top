@@ -26,8 +26,39 @@ window.createSiteTips = photos => {
   restore();
   addEventListener('storage', e => { if (e.key === key) restore(); });
 
+  const text = document.createElement('span');
+  text.className = 'tip-text';
+  hint.replaceChildren(text);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const pixelsPerSecond = 32, pauseMs = 1500;
+  let slide, distance;
+  function updateSlide() {
+    const overflow = reducedMotion.matches ? 0 : Math.max(0, text.offsetWidth - hint.clientWidth);
+    if (overflow === distance) return;
+    distance = overflow;
+    slide?.cancel();
+    slide = null;
+    hint.scrollLeft = 0;
+    if (!distance) return;
+
+    // 往返交界的两次半停顿合成一次完整停顿，首轮再补半次。
+    const hold = pauseMs / 2;
+    const duration = distance / pixelsPerSecond * 1000 + pauseMs;
+    const start = 'translateX(0)';
+    const end = `translateX(-${distance}px)`;
+    slide = text.animate([
+      { transform: start }, { transform: start, offset: hold / duration },
+      { transform: end, offset: 1 - hold / duration }, { transform: end },
+    ], { duration, delay: hold, easing: 'linear', direction: 'alternate', iterations: Infinity });
+  }
+  // 窗口、字体或异步公式的宽度变化都可能改变实际溢出量。
+  const sizes = new ResizeObserver(updateSlide);
+  sizes.observe(hint);
+  sizes.observe(text);
+  reducedMotion.addEventListener('change', updateSlide);
+
   function render(tip) {
-    hint.textContent = tip.text;
+    text.textContent = tip.text;
     if (tip.format === 'rainbow') {
       const letters = Array.from(tip.text, char => {
         const span = document.createElement('span');
@@ -35,7 +66,7 @@ window.createSiteTips = photos => {
         span.className = 'tip-letter';
         return span;
       });
-      hint.replaceChildren(...letters);
+      text.replaceChildren(...letters);
       // 按字形实际宽度分配色相，让半角 Tips 只占对应的一小段。
       const widths = letters.map(el => el.getBoundingClientRect().width);
       const total = widths.reduce((sum, width) => sum + width, 0);
@@ -45,10 +76,12 @@ window.createSiteTips = photos => {
         offset += widths[i];
       });
     } else if (tip.format === 'markdown' && window.Render) {
-      hint.innerHTML = window.Render.md(tip.text, { rawHtml: false });
-      window.Render.math(hint);
+      text.innerHTML = window.Render.md(tip.text, { rawHtml: false });
+      window.Render.math(text);
     }
     hint.title = hint.textContent;
+    distance = undefined;
+    updateSlide();
   }
 
   const available = t => t && !recent.includes(t.id) && !(t.once && seen.has(t.id));
@@ -84,7 +117,8 @@ window.createSiteTips = photos => {
     seen.add(tip.id);
     recent = [...recent, tip.id].slice(-8);
     save();
-    timer = setTimeout(rotate, reward() ? 6000 : 30000);
+    const firstPass = distance / pixelsPerSecond * 1000 + 2 * pauseMs;
+    timer = setTimeout(rotate, Math.max(reward() ? 6000 : 30000, firstPass));
     return true;
   }
   function rotate() {

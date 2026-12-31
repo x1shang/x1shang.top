@@ -337,6 +337,8 @@ dialog figcaption{text-align:center;font-size:12px;color:var(--muted);margin-top
    从左到右：封面 · 上一首 · 播放/暂停 · 下一首 · 歌名/歌词 · 时间 · 进度 · 播放模式 · 关闭
    播放模式按钮在随机 / 顺序 / 单曲循环之间切换（图标与提示跟着变）。 */
 .player{position:fixed;z-index:35;bottom:calc(var(--dock-h) + 14px);left:50%;transform:translateX(-50%);width:min(960px,calc(100% - 30px));border-radius:18px;padding:10px 16px;display:flex;gap:12px;align-items:center}
+/* controls 让原生音频有布局坐标。将它隐藏在文档原点，避免下载扩展按旧页滚动位置放置面板。 */
+#audio{position:absolute;top:0;left:0;width:1px;height:1px;visibility:hidden}
 .player-btn,.player-play{border:0;padding:0;font:inherit;background:none;color:inherit}
 .now-cover{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:var(--cloud-2);box-shadow:0 4px 14px rgba(40,50,58,.14)}
 .player-transport{display:flex;align-items:center;gap:2px;flex:0 0 auto}
@@ -398,6 +400,7 @@ dialog figcaption{text-align:center;font-size:12px;color:var(--muted);margin-top
 /* ---------------------------------------------------------- 页脚 / 光效 */
 /* 页脚宽度跟版心的内容盒对齐（1440 − 55×2 = 1330），换了版心就要跟着换，否则宽屏上左右对不上 */
 footer{max-width:1330px;margin:0 auto;padding:25px 78px 70px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#8c949b;font-size:10px}
+footer:has(+ .player:not([hidden])){padding-bottom:96px}
 .pointer-light{position:fixed;inset:0;pointer-events:none;z-index:10;background:radial-gradient(380px circle at var(--x,-1000px) var(--y,-1000px),#ffffff2e,transparent 80%)}
 
 /* ---------------------------------------------------------- 响应式 */

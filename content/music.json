@@ -131,7 +131,7 @@
     {
       "month": "2024-11",
       "id": "1907751320",
-      "label": "天狼星的心脏"
+      "label": "シリウスの心臓"
     },
     {
       "month": "2025-02",
@@ -141,7 +141,7 @@
     {
       "month": "2025-03",
       "id": "1316479227",
-      "label": "朝汐"
+      "label": "【星火行动】朝汐（泠鸢&双笙）"
     },
     {
       "month": "2025-05",
@@ -151,32 +151,32 @@
     {
       "month": "2026-01",
       "id": "3327968863",
-      "label": "あのね（Connect the World）"
+      "label": "あのね"
     },
     {
       "month": "2026-04",
       "id": "557579321",
-      "label": "仅予你的晴天"
+      "label": "ただ君に晴れ"
     },
     {
       "month": "2026-06",
       "id": "2679308057",
-      "label": "生命之名"
+      "label": "いのちの名前"
     },
     {
       "month": "2026-07",
       "id": "1442466883",
-      "label": "花之亡灵"
+      "label": "花に亡霊"
     },
     {
       "month": "2026-08",
       "id": "3394786406",
-      "label": "空に免じて"
+      "label": "空に免じて (feat. 初音ミク)"
     },
     {
       "month": "2026-11",
       "id": "3467287456",
-      "label": "Tsunagite（钢琴改编版）"
+      "label": "系ぎて（钢琴改编）"
     }
   ],
   "tracks": [
@@ -2270,7 +2270,7 @@
       "tags": [
         "古典、交响"
       ],
-      "localFile": null,
+      "localFile": "卡农(可视化).mp3",
       "cloudOnly": true,
       "thoughts": ""
     },
@@ -2383,7 +2383,7 @@
       "tags": [
         "轻音乐"
       ],
-      "localFile": null,
+      "localFile": "千本樱(古筝).mp3",
       "cloudOnly": true,
       "thoughts": ""
     },
@@ -2806,7 +2806,7 @@
         "轻音乐",
         "音乐万年历"
       ],
-      "localFile": null,
+      "localFile": "向着雨的出口.mp3",
       "cloudOnly": true,
       "thoughts": ""
     },
@@ -3165,24 +3165,6 @@
       "thoughts": ""
     },
     {
-      "id": "3404952430",
-      "neteaseId": "3404952430",
-      "title": "黎明前的黑暗",
-      "artist": "",
-      "duration": "2:15",
-      "sourceLists": [
-        "中文神曲"
-      ],
-      "heart": false,
-      "tags": [
-        "华语流行",
-        "华语"
-      ],
-      "localFile": null,
-      "cloudOnly": true,
-      "thoughts": ""
-    },
-    {
       "id": "32835377",
       "neteaseId": "32835377",
       "title": "Reality（现实）",
@@ -3265,7 +3247,7 @@
         "俄语与东欧",
         "World"
       ],
-      "localFile": null,
+      "localFile": "不要告诉妈妈，我在巴赫穆特.mp3",
       "cloudOnly": true,
       "thoughts": ""
     },
@@ -3284,7 +3266,7 @@
       "tags": [
         "古典、交响"
       ],
-      "localFile": null,
+      "localFile": "夜后咏叹调_魔笛.mp3",
       "cloudOnly": true,
       "thoughts": ""
     },
@@ -3577,7 +3559,7 @@
       "tags": [
         "电子音乐"
       ],
-      "localFile": null,
+      "localFile": "pipedream.mp3",
       "cloudOnly": true,
       "thoughts": ""
     },
@@ -3631,7 +3613,7 @@
       "tags": [
         "原声带"
       ],
-      "localFile": null,
+      "localFile": "攀登者.mp3",
       "cloudOnly": true,
       "thoughts": ""
     },
@@ -3650,23 +3632,6 @@
         "古典、交响"
       ],
       "localFile": null,
-      "thoughts": ""
-    },
-    {
-      "id": "3404944546",
-      "neteaseId": "3404944546",
-      "title": "风的旅程",
-      "artist": "",
-      "duration": "3:59",
-      "sourceLists": [
-        "纯音乐收藏"
-      ],
-      "heart": false,
-      "tags": [
-        "轻音乐"
-      ],
-      "localFile": null,
-      "cloudOnly": true,
       "thoughts": ""
     },
     {
@@ -4487,25 +4452,6 @@
         "VOCALOID"
       ],
       "localFile": null,
-      "thoughts": ""
-    },
-    {
-      "id": "3404967119",
-      "neteaseId": "3404967119",
-      "title": "天空之城",
-      "artist": "",
-      "duration": "4:56",
-      "sourceLists": [
-        "日文"
-      ],
-      "heart": false,
-      "tags": [
-        "日文",
-        "原声带",
-        "动画"
-      ],
-      "localFile": null,
-      "cloudOnly": true,
       "thoughts": ""
     },
     {

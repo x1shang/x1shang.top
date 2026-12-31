@@ -422,7 +422,7 @@ window.AUTO = {
    "random": false
   }
  ],
- "generated": "2026-12-31T05:16:59.650Z",
+ "generated": "2026-12-31T09:39:33.520Z",
  "recent": "2026-12-10",
  "site": {
   "name": "x1shang",
@@ -3549,6 +3549,27 @@ window.AUTO = {
    "test": false
   },
   {
+   "id": "3404967004",
+   "title": "卡农(可视化)",
+   "artist": "",
+   "album": "",
+   "duration": "4:56",
+   "durationSec": 296,
+   "heart": true,
+   "tags": [
+    "古典、交响"
+   ],
+   "cover": "",
+   "lyrics": "",
+   "src": "assets/music/卡农(可视化).mp3",
+   "sourceType": "local",
+   "netease": "",
+   "bytes": 6375260,
+   "thoughts": "",
+   "date": "",
+   "test": false
+  },
+  {
    "id": "3404967061",
    "title": "莫扎特《G小调第40号交响曲》(第一乐章)",
    "artist": "",
@@ -3586,6 +3607,27 @@ window.AUTO = {
    "sourceType": "local",
    "netease": "",
    "bytes": 5724093,
+   "thoughts": "",
+   "date": "",
+   "test": false
+  },
+  {
+   "id": "3404976875",
+   "title": "千本樱(古筝)",
+   "artist": "",
+   "album": "",
+   "duration": "4:11",
+   "durationSec": 251,
+   "heart": true,
+   "tags": [
+    "轻音乐"
+   ],
+   "cover": "",
+   "lyrics": "",
+   "src": "assets/music/千本樱(古筝).mp3",
+   "sourceType": "local",
+   "netease": "",
+   "bytes": 5768060,
    "thoughts": "",
    "date": "",
    "test": false
@@ -3982,6 +4024,31 @@ window.AUTO = {
    "test": false
   },
   {
+   "id": "3404954547",
+   "title": "向着雨的出口",
+   "artist": "",
+   "album": "",
+   "duration": "1:48",
+   "durationSec": 108,
+   "heart": true,
+   "tags": [
+    "原声带",
+    "动画",
+    "日文",
+    "轻音乐",
+    "音乐万年历"
+   ],
+   "cover": "",
+   "lyrics": "",
+   "src": "assets/music/向着雨的出口.mp3",
+   "sourceType": "local",
+   "netease": "",
+   "bytes": 2174636,
+   "thoughts": "",
+   "date": "",
+   "test": false
+  },
+  {
    "id": "3404945294",
    "title": "OuterWilds_Traveler's Encore(尤克里里)",
    "artist": "",
@@ -4360,6 +4427,49 @@ window.AUTO = {
    "test": false
   },
   {
+   "id": "3404944490",
+   "title": "不要告诉妈妈，我在巴赫穆特",
+   "artist": "",
+   "album": "",
+   "duration": "2:54",
+   "durationSec": 174,
+   "heart": false,
+   "tags": [
+    "俄语与东欧",
+    "World"
+   ],
+   "cover": "",
+   "lyrics": "",
+   "src": "assets/music/不要告诉妈妈，我在巴赫穆特.mp3",
+   "sourceType": "local",
+   "netease": "",
+   "bytes": 3191222,
+   "thoughts": "",
+   "date": "",
+   "test": false
+  },
+  {
+   "id": "3404949629",
+   "title": "夜后咏叹调_魔笛",
+   "artist": "",
+   "album": "",
+   "duration": "3:08",
+   "durationSec": 188,
+   "heart": false,
+   "tags": [
+    "古典、交响"
+   ],
+   "cover": "",
+   "lyrics": "",
+   "src": "assets/music/夜后咏叹调_魔笛.mp3",
+   "sourceType": "local",
+   "netease": "",
+   "bytes": 4354172,
+   "thoughts": "",
+   "date": "",
+   "test": false
+  },
+  {
    "id": "1395826900",
    "title": "I really ∞（翻自 Carly Rae Jepsen）",
    "artist": "warma",
@@ -4558,6 +4668,27 @@ window.AUTO = {
    "test": false
   },
   {
+   "id": "3404961994",
+   "title": "pipedream",
+   "artist": "",
+   "album": "",
+   "duration": "3:23",
+   "durationSec": 203,
+   "heart": false,
+   "tags": [
+    "电子音乐"
+   ],
+   "cover": "",
+   "lyrics": "",
+   "src": "assets/music/pipedream.mp3",
+   "sourceType": "local",
+   "netease": "",
+   "bytes": 4511725,
+   "thoughts": "",
+   "date": "",
+   "test": false
+  },
+  {
    "id": "442760",
    "title": "月光の雲海（月光下的云海）",
    "artist": "久石譲",
@@ -4600,6 +4731,27 @@ window.AUTO = {
    "sourceType": "netease",
    "netease": "557584330",
    "bytes": 0,
+   "thoughts": "",
+   "date": "",
+   "test": false
+  },
+  {
+   "id": "3404948633",
+   "title": "攀登者",
+   "artist": "",
+   "album": "",
+   "duration": "2:45",
+   "durationSec": 165,
+   "heart": false,
+   "tags": [
+    "原声带"
+   ],
+   "cover": "",
+   "lyrics": "",
+   "src": "assets/music/攀登者.mp3",
+   "sourceType": "local",
+   "netease": "",
+   "bytes": 3310963,
    "thoughts": "",
    "date": "",
    "test": false
@@ -5743,19 +5895,19 @@ window.AUTO = {
    {
     "month": "2026-11",
     "id": "3467287456",
-    "label": "Tsunagite（钢琴改编版）",
+    "label": "系ぎて（钢琴改编）",
     "playable": true
    },
    {
     "month": "2026-08",
     "id": "3394786406",
-    "label": "空に免じて",
+    "label": "空に免じて (feat. 初音ミク)",
     "playable": true
    },
    {
     "month": "2026-07",
     "id": "1442466883",
-    "label": "花之亡灵",
+    "label": "花に亡霊",
     "playable": false,
     "title": "花に亡霊（花上亡灵）",
     "artist": "ヨルシカ",
@@ -5766,19 +5918,19 @@ window.AUTO = {
    {
     "month": "2026-06",
     "id": "2679308057",
-    "label": "生命之名",
+    "label": "いのちの名前",
     "playable": true
    },
    {
     "month": "2026-04",
     "id": "557579321",
-    "label": "仅予你的晴天",
+    "label": "ただ君に晴れ",
     "playable": true
    },
    {
     "month": "2026-01",
     "id": "3327968863",
-    "label": "あのね（Connect the World）",
+    "label": "あのね",
     "playable": true
    },
    {
@@ -5795,24 +5947,19 @@ window.AUTO = {
    {
     "month": "2025-03",
     "id": "1316479227",
-    "label": "朝汐",
+    "label": "【星火行动】朝汐（泠鸢&双笙）",
     "playable": true
    },
    {
     "month": "2025-02",
     "id": "3404954547",
     "label": "向着雨的出口",
-    "playable": false,
-    "title": "向着雨的出口",
-    "artist": "",
-    "duration": "1:48",
-    "heart": true,
-    "thoughts": ""
+    "playable": true
    },
    {
     "month": "2024-11",
     "id": "1907751320",
-    "label": "天狼星的心脏",
+    "label": "シリウスの心臓",
     "playable": false,
     "title": "シリウスの心臓（天狼星的心脏）",
     "artist": "ヰ世界情緒",
@@ -7187,6 +7334,27 @@ window.AUTO = {
     "test": false
    },
    {
+    "id": "3404967004",
+    "title": "卡农(可视化)",
+    "artist": "",
+    "album": "",
+    "duration": "4:56",
+    "durationSec": 296,
+    "heart": true,
+    "tags": [
+     "古典、交响"
+    ],
+    "cover": "",
+    "lyrics": "",
+    "src": "assets/music/卡农(可视化).mp3",
+    "sourceType": "local",
+    "netease": "",
+    "bytes": 6375260,
+    "thoughts": "",
+    "date": "",
+    "test": false
+   },
+   {
     "id": "3404967061",
     "title": "莫扎特《G小调第40号交响曲》(第一乐章)",
     "artist": "",
@@ -7224,6 +7392,27 @@ window.AUTO = {
     "sourceType": "local",
     "netease": "",
     "bytes": 5724093,
+    "thoughts": "",
+    "date": "",
+    "test": false
+   },
+   {
+    "id": "3404976875",
+    "title": "千本樱(古筝)",
+    "artist": "",
+    "album": "",
+    "duration": "4:11",
+    "durationSec": 251,
+    "heart": true,
+    "tags": [
+     "轻音乐"
+    ],
+    "cover": "",
+    "lyrics": "",
+    "src": "assets/music/千本樱(古筝).mp3",
+    "sourceType": "local",
+    "netease": "",
+    "bytes": 5768060,
     "thoughts": "",
     "date": "",
     "test": false
@@ -7620,6 +7809,31 @@ window.AUTO = {
     "test": false
    },
    {
+    "id": "3404954547",
+    "title": "向着雨的出口",
+    "artist": "",
+    "album": "",
+    "duration": "1:48",
+    "durationSec": 108,
+    "heart": true,
+    "tags": [
+     "原声带",
+     "动画",
+     "日文",
+     "轻音乐",
+     "音乐万年历"
+    ],
+    "cover": "",
+    "lyrics": "",
+    "src": "assets/music/向着雨的出口.mp3",
+    "sourceType": "local",
+    "netease": "",
+    "bytes": 2174636,
+    "thoughts": "",
+    "date": "",
+    "test": false
+   },
+   {
     "id": "3404945294",
     "title": "OuterWilds_Traveler's Encore(尤克里里)",
     "artist": "",
@@ -7998,6 +8212,49 @@ window.AUTO = {
     "test": false
    },
    {
+    "id": "3404944490",
+    "title": "不要告诉妈妈，我在巴赫穆特",
+    "artist": "",
+    "album": "",
+    "duration": "2:54",
+    "durationSec": 174,
+    "heart": false,
+    "tags": [
+     "俄语与东欧",
+     "World"
+    ],
+    "cover": "",
+    "lyrics": "",
+    "src": "assets/music/不要告诉妈妈，我在巴赫穆特.mp3",
+    "sourceType": "local",
+    "netease": "",
+    "bytes": 3191222,
+    "thoughts": "",
+    "date": "",
+    "test": false
+   },
+   {
+    "id": "3404949629",
+    "title": "夜后咏叹调_魔笛",
+    "artist": "",
+    "album": "",
+    "duration": "3:08",
+    "durationSec": 188,
+    "heart": false,
+    "tags": [
+     "古典、交响"
+    ],
+    "cover": "",
+    "lyrics": "",
+    "src": "assets/music/夜后咏叹调_魔笛.mp3",
+    "sourceType": "local",
+    "netease": "",
+    "bytes": 4354172,
+    "thoughts": "",
+    "date": "",
+    "test": false
+   },
+   {
     "id": "1395826900",
     "title": "I really ∞（翻自 Carly Rae Jepsen）",
     "artist": "warma",
@@ -8196,6 +8453,27 @@ window.AUTO = {
     "test": false
    },
    {
+    "id": "3404961994",
+    "title": "pipedream",
+    "artist": "",
+    "album": "",
+    "duration": "3:23",
+    "durationSec": 203,
+    "heart": false,
+    "tags": [
+     "电子音乐"
+    ],
+    "cover": "",
+    "lyrics": "",
+    "src": "assets/music/pipedream.mp3",
+    "sourceType": "local",
+    "netease": "",
+    "bytes": 4511725,
+    "thoughts": "",
+    "date": "",
+    "test": false
+   },
+   {
     "id": "442760",
     "title": "月光の雲海（月光下的云海）",
     "artist": "久石譲",
@@ -8238,6 +8516,27 @@ window.AUTO = {
     "sourceType": "netease",
     "netease": "557584330",
     "bytes": 0,
+    "thoughts": "",
+    "date": "",
+    "test": false
+   },
+   {
+    "id": "3404948633",
+    "title": "攀登者",
+    "artist": "",
+    "album": "",
+    "duration": "2:45",
+    "durationSec": 165,
+    "heart": false,
+    "tags": [
+     "原声带"
+    ],
+    "cover": "",
+    "lyrics": "",
+    "src": "assets/music/攀登者.mp3",
+    "sourceType": "local",
+    "netease": "",
+    "bytes": 3310963,
     "thoughts": "",
     "date": "",
     "test": false
@@ -9404,7 +9703,7 @@ window.AUTO = {
   "papers": 4,
   "notes": 3,
   "photos": 71,
-  "tracks": 154,
+  "tracks": 161,
   "friends": 12
  }
 };

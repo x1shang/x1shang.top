@@ -241,12 +241,79 @@ dialog figure{margin:0}
 dialog figcaption{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
 
 /* ---------------------------------------------------------- 音乐 */
-.track{display:flex;align-items:center;gap:20px;width:100%;background:none;border:0;padding:0;text-align:left}
-.track strong{font-weight:500}
-.track small{display:block;color:var(--muted)}
-.track .track-play{margin-left:auto;color:var(--link);font-size:11px}
-/* 音乐页隐藏"播放"提示与日期，整行仍是可点击按钮 */
+.music-tabs{display:flex;flex-direction:row;align-items:center;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 18px;padding:0}
+.music-tab{border:0;background:none;padding:10px 0;margin-bottom:-1px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;transition:color .16s,border-color .16s;display:inline-flex;align-items:center;gap:6px}
+.music-tab:hover{color:var(--ink)}
+.music-tab.is-active{color:var(--ink);font-weight:600;border-bottom-color:var(--link)}
+.music-tab-heart{color:var(--player-accent);font-style:normal}
+
+/* 分歌单 Index 布局：全部曲目独占首行，一级分类均衡分栏，子标签紧凑排列在下方 */
+.music-index{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.music-index-all{padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.music-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;align-items:start}
+.music-tag-group{min-width:0}
+.music-tag-btn{border:0;background:none;padding:2px 0;text-align:left;color:var(--link);font-size:14.5px;line-height:1.55;display:inline-flex;align-items:baseline;gap:5px;max-width:100%}
+.music-tag-btn:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:4px}
+.music-tag-btn small{font-family:var(--mono);font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;font-weight:400}
+.music-tag-btn.is-active{color:var(--ink);font-weight:600;text-decoration:none}
+.music-tag-btn.is-active::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--link);display:inline-block;align-self:center;margin-right:2px;flex:0 0 auto}
+.music-tag-parent{font-weight:500}
+.music-tag-children{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:3px;padding-left:2px}
+.music-tag-child{font-size:12.5px;color:var(--muted)}
+.music-tag-child:hover{color:var(--link-hover)}
+.music-tag-child.is-active{color:var(--ink)}
+
+.music-summary{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.music-summary strong{color:var(--ink);font-weight:600}
+.music-summary .music-count{font-family:var(--mono);font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+.music-list{margin-top:2px}
+.music-row{align-items:flex-start;gap:12px;transition:background-color .15s}
+.music-row.is-playing{background:linear-gradient(90deg,rgba(47,111,181,.06),transparent 85%);margin-inline:-10px;padding-inline:10px;border-radius:8px}
+[data-theme="dark"] .music-row.is-playing{background:linear-gradient(90deg,rgba(135,185,243,.10),transparent 85%)}
+.music-row .rank{padding-top:3px;font-variant-numeric:tabular-nums}
+.music-main{flex:1 1 auto;min-width:0}
+.track{display:flex;align-items:baseline;gap:12px;width:100%;background:none;border:0;padding:0;text-align:left;min-width:0}
+.track-body{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.track strong{font-weight:500;font-size:15px;color:var(--ink);transition:color .15s}
+.track:hover strong,.music-row.is-playing .track strong{color:var(--link)}
+.track small{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-top:1px}
+.music-side{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding-top:3px}
+.music-heart{color:var(--player-accent);font-size:12px;font-style:normal;opacity:.85;line-height:1}
+.music-dur{font-family:var(--mono);font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
 .music-row .track-play,.music-row .date{display:none}
+
+/* 多乐章作品展开区 */
+.music-mv-toggle{margin-top:5px;border:0;background:none;padding:2px 0;font-size:12px;color:var(--link);display:inline-flex;align-items:center;gap:4px}
+.music-mv-toggle:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:3px}
+.music-movements{margin:8px 0 4px;padding-left:14px;border-left:1px solid var(--line-strong);display:flex;flex-direction:column;gap:4px}
+.music-mv-item{padding:4px 0}
+.music-mv-btn{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;border:0;background:none;padding:2px 6px;margin-left:-6px;border-radius:6px;text-align:left;font-size:13px;color:var(--ink);transition:background-color .15s,color .15s}
+.music-mv-btn:hover{background:var(--cloud-2);color:var(--link)}
+.music-mv-item.is-playing .music-mv-btn{color:var(--link);font-weight:600;background:rgba(47,111,181,.08)}
+[data-theme="dark"] .music-mv-item.is-playing .music-mv-btn{background:rgba(135,185,243,.12)}
+.music-mv-label{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.music-mv-no{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:8px;font-variant-numeric:tabular-nums}
+.music-mv-dur{font-family:var(--mono);font-size:11px;color:var(--faint);flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+/* 个人思考 thoughts（空时不渲染任何节点） */
+.music-thought{margin:8px 0 2px;padding:2px 0 2px 12px;border-left:2px solid var(--line-strong);color:var(--muted);font-size:13px;line-height:1.75}
+.music-thought-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.music-thought.is-collapsed .music-thought-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.music-thought-toggle{margin-top:3px;border:0;background:none;padding:0;font-size:11.5px;color:var(--link)}
+.music-thought-toggle:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:3px}
+
+/* 音乐万年历（按年月倒序） */
+.music-almanac{margin-top:4px}
+.music-almanac-item{display:flex;align-items:flex-start;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+.music-almanac-item.is-latest{background:rgba(47,111,181,.05);margin-inline:-12px;padding:16px 12px;border-radius:10px;border-bottom-color:transparent}
+[data-theme="dark"] .music-almanac-item.is-latest{background:rgba(135,185,243,.08)}
+.music-almanac-item.is-playing{background:linear-gradient(90deg,rgba(47,111,181,.08),transparent 85%);margin-inline:-12px;padding-inline:12px;border-radius:10px}
+[data-theme="dark"] .music-almanac-item.is-playing{background:linear-gradient(90deg,rgba(135,185,243,.13),transparent 85%)}
+.music-almanac-month{flex:0 0 68px;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--link);font-variant-numeric:tabular-nums;padding-top:2px;white-space:nowrap}
+.music-almanac-month.is-same{opacity:0;user-select:none}
+.music-almanac-item .track strong{font-size:16px}
+
 .lyrics{position:relative;max-height:280px;overflow:auto;text-align:center;scroll-behavior:smooth;margin:30px 0;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);padding:70px 0;scrollbar-width:none;-ms-overflow-style:none}
 .lyrics::-webkit-scrollbar{width:0;height:0;display:none}
 .lyric{padding:8px;color:#98a0a7;transition:color .3s,transform .3s}
@@ -366,6 +433,14 @@ footer{max-width:1330px;margin:0 auto;padding:25px 78px 70px 0;border-top:1px so
   .idx-item{flex-wrap:wrap}
   .idx-item .sub{flex-basis:100%;white-space:normal}
   .idx-item .date{margin-left:0}
+  .music-tabs{gap:16px}
+  .music-tab{font-size:13.5px;padding:9px 0}
+  .music-index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  .music-row{flex-wrap:nowrap;gap:10px}
+  .music-dur{display:none}
+  .music-almanac-item{gap:12px;padding:13px 0}
+  .music-almanac-month{flex:0 0 58px;font-size:12.5px}
+  .music-almanac-item .track strong{font-size:15px}
   .prose{font-size:15.5px}
   :root{--dock-h:76px}
   .dock-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:42px 30px;gap:0 6px;padding:0 10px}

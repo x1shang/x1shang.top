@@ -94,13 +94,203 @@
     for (const it of manual || []) if (it && it.id) map.set(String(it.id), { ...it, _kind: kind });
     return [...map.values()].map((it) => ({ ...it, tags: it.tags || [], heat: Number(it.heat ?? it.likes) || 0 }));
   }
+  /* ------------------------------------------------------------------ 音乐统一数据模型 */
+  const neteaseOuter = (id) => ui`https://music.163.com/song/media/outer/url?id=${encodeURIComponent(String(id).trim())}.mp3`;
+  const trackSrc = (t) => (t && (t.src || (t.netease && t.playable !== false ? neteaseOuter(t.netease) : ''))) || '';
+  const parseDurationSec = (text, fallbackSec = 0) => {
+    const m = String(text || '').trim().match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);
+    if (m) return m[3] != null ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) : Number(m[1]) * 60 + Number(m[2]);
+    const n = Number(fallbackSec);
+    return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  };
+  const formatDuration = (sec) => {
+    const total = Math.max(0, Math.round(Number(sec) || 0));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+  };
+  const cleanArtist = (a) => {
+    const s = String(a ?? '').trim();
+    return s === '未填写' ? '' : s;
+  };
+  const isAudioPlayable = (item) => Boolean(item && item.excluded !== true && item.playable !== false && trackSrc(item));
+
+  function normalizeMusicWork(raw) {
+    if (!raw || !raw.id || raw.excluded === true || raw.playable === false) return null;
+    const tags = Array.isArray(raw.tags) ? raw.tags.map((x) => String(x).trim()).filter(Boolean) : [];
+    const baseArtist = cleanArtist(raw.artist);
+    if (Array.isArray(raw.movements) && raw.movements.length > 0) {
+      const mvs = [...raw.movements]
+        .sort((a, b) => Number(a.movement || 0) - Number(b.movement || 0))
+        .filter(isAudioPlayable)
+        .map((mv, idx) => {
+          const sec = parseDurationSec(mv.duration, mv.durationSec);
+          return {
+            movement: Number(mv.movement || idx + 1),
+            id: String(mv.id),
+            title: String(mv.title || mv.id).trim(),
+            artist: cleanArtist(mv.artist) || baseArtist,
+            album: String(mv.album || ''),
+            durationSec: sec,
+            duration: sec > 0 ? formatDuration(sec) : String(mv.duration || ''),
+            cover: String(mv.cover || ''),
+            lyrics: String(mv.lyrics || ''),
+            src: trackSrc(mv),
+            sourceType: mv.sourceType || (mv.netease ? 'netease' : 'local'),
+            netease: String(mv.netease || ''),
+            thoughts: String(mv.thoughts || ''),
+          };
+        });
+      if (!mvs.length) return null;
+      const totalSec = mvs.reduce((sum, mv) => sum + mv.durationSec, 0);
+      return {
+        id: String(raw.id),
+        title: String(raw.title || raw.id).trim(),
+        artist: baseArtist || mvs[0].artist || '',
+        album: mvs[0].album || '',
+        durationSec: totalSec,
+        duration: totalSec > 0 ? formatDuration(totalSec) : String(raw.duration || ''),
+        heart: Boolean(raw.heart),
+        tags,
+        cover: String(raw.cover || mvs[0].cover || ''),
+        thoughts: String(raw.thoughts || ''),
+        date: fmt(raw.date),
+        test: raw.test === true,
+        movements: mvs,
+      };
+    }
+    if (!isAudioPlayable(raw)) return null;
+    const sec = parseDurationSec(raw.duration, raw.durationSec);
+    return {
+      id: String(raw.id),
+      title: String(raw.title || raw.id).trim(),
+      artist: baseArtist,
+      album: String(raw.album || ''),
+      durationSec: sec,
+      duration: sec > 0 ? formatDuration(sec) : String(raw.duration || ''),
+      heart: Boolean(raw.heart),
+      tags,
+      cover: String(raw.cover || ''),
+      lyrics: String(raw.lyrics || ''),
+      src: trackSrc(raw),
+      sourceType: raw.sourceType || (raw.netease ? 'netease' : 'local'),
+      netease: String(raw.netease || ''),
+      thoughts: String(raw.thoughts || ''),
+      date: fmt(raw.date),
+      test: raw.test === true,
+      movements: null,
+    };
+  }
+
+  function buildMusicCatalog() {
+    const srcMusic = (window.AUTO && window.AUTO.music) || {};
+    const tags = Array.isArray(srcMusic.tags)
+      ? srcMusic.tags.map((t) => ({
+        name: String(t.name || '').trim(),
+        parent: t.parent == null || t.parent === '' ? null : String(t.parent).trim(),
+        visible: Boolean(t.visible),
+      })).filter((t) => t.name)
+      : [];
+    const rawWorks = Array.isArray(srcMusic.works) ? srcMusic.works : (A.tracks || []);
+    const map = new Map();
+    for (const w of rawWorks) {
+      const norm = normalizeMusicWork(w);
+      if (norm) map.set(norm.id, norm);
+    }
+    for (const w of (S.tracks || [])) {
+      const norm = normalizeMusicWork(w);
+      if (norm) map.set(norm.id, norm);
+    }
+    const works = [...map.values()];
+    const rawCalendar = Array.isArray(srcMusic.calendar) ? srcMusic.calendar : [];
+    const calendar = rawCalendar
+      .map((entry, idx) => ({
+        month: String(entry.month || '').trim(),
+        id: String(entry.id || '').trim(),
+        label: String(entry.label || '').trim(),
+        work: map.get(String(entry.id || '').trim()) || null,
+        _idx: idx,
+      }))
+      .filter((entry) => entry.month && entry.work)
+      .sort((a, b) => b.month.localeCompare(a.month) || a._idx - b._idx)
+      .map(({ month, id, label, work }) => ({ month, id, label, work }));
+    return { tags, calendar, works, byId: map };
+  }
+
+  const M = buildMusicCatalog();
+  const musicTagByName = new Map(M.tags.map((t) => [t.name, t]));
+  const musicChildrenMap = new Map();
+  for (const t of M.tags) {
+    const key = t.parent || null;
+    if (!musicChildrenMap.has(key)) musicChildrenMap.set(key, []);
+    musicChildrenMap.get(key).push(t);
+  }
+  function getTagDescendants(tagName) {
+    const set = new Set();
+    const stack = [tagName];
+    while (stack.length) {
+      const cur = stack.pop();
+      if (!cur || set.has(cur)) continue;
+      set.add(cur);
+      for (const child of musicChildrenMap.get(cur) || []) stack.push(child.name);
+    }
+    return set;
+  }
+  function getTagAncestors(tagName) {
+    const out = [];
+    const seen = new Set([tagName]);
+    let cur = musicTagByName.get(tagName)?.parent || null;
+    while (cur && !seen.has(cur)) {
+      seen.add(cur);
+      out.push(cur);
+      cur = musicTagByName.get(cur)?.parent || null;
+    }
+    return out;
+  }
+  function worksForTag(tagName, pool = M.works) {
+    if (!tagName) return pool;
+    const desc = getTagDescendants(tagName);
+    return pool.filter((w) => (w.tags || []).some((t) => desc.has(t)));
+  }
+  function buildVisibleTagGroups(pool = M.works) {
+    const groups = [];
+    function walk(parentName, currentGroup, depth) {
+      const kids = (musicChildrenMap.get(parentName) || []).filter((t) => t.name !== '音乐万年历');
+      for (const t of kids) {
+        const count = worksForTag(t.name, pool).length;
+        if (count === 0) continue;
+        if (t.visible) {
+          if (!currentGroup) {
+            const group = { name: t.name, count, children: [] };
+            groups.push(group);
+            walk(t.name, group, 1);
+          } else {
+            currentGroup.children.push({ name: t.name, count, depth });
+            walk(t.name, currentGroup, depth + 1);
+          }
+        } else {
+          // 父标签隐藏时，将其可见后代提升到最近的可见祖先下（若无可见祖先则成为顶级分类）
+          walk(t.name, currentGroup, currentGroup ? depth : 0);
+        }
+      }
+    }
+    walk(null, null, 0);
+    return groups;
+  }
+  const almanacTagVisible = () => {
+    const t = musicTagByName.get('音乐万年历');
+    return (!t || t.visible) && M.calendar.length > 0;
+  };
+  const heartWorks = () => M.works.filter((w) => w.heart);
+
   const C = {
     articles: normalize('article', A.articles, S.articles),
     assertions: normalize('assertion', A.assertions, S.assertions),
     papers: normalize('paper', A.papers, S.papers),
     notes: normalize('note', A.notes, S.notes),
     photos: normalize('photo', A.photos, S.photos),
-    tracks: normalize('track', A.tracks, S.tracks),
+    tracks: M.works,
     friends: normalize('friend', A.friends, S.friends),
     about: A.about || S.about || '',
     generated: A.generated || '',
@@ -112,8 +302,7 @@
   /**
    * 排序：① 测试样例（front matter `test: true`）**永远置底**；② 再按热度；③ 同热度按时间倒序；④ 再按标题。
    * 热度：文章 / 断言 / 论文用「访客总量」（构建期由 tools/fetch-stats.mjs 抓进 stats.json，
-   * 再由 tools/build-content.mjs 写进内容包的 heat 字段，不联网）；照片 / 音乐 / 友链用 front matter 的
-   * heat（旧字段 likes 兼容）。
+   * 再由 tools/build-content.mjs 写进内容包的 heat 字段，不联网）；照片 / 友链仍用 front matter 的 heat。
    */
   const heatOf = (it) => Number(it.heat) || 0;
   const byHeatThenTime = (a, b) => (Number(!!a.test) - Number(!!b.test))
@@ -121,11 +310,8 @@
     || String(b.date || '').localeCompare(String(a.date || ''))
     || String(a.title || a.name || '').localeCompare(String(b.title || b.name || ''), 'zh');
 
-  /** 音乐的唯一顺序：音乐页、首页索引与播放器共用同一份排序。
-   *  播放器以前直接用 C.tracks（构建扫描顺序），和页面按热度/时间排出来的顺序不一致，
-   *  于是点第 3 首会播成另一首、"下一首"也不按页面往下走。
-   *  以后往 assets/music/ 加歌，只要显示仍走 musicList()，播放顺序就自动跟着显示顺序变。 */
-  const musicList = () => [...C.tracks].sort(byHeatThenTime);
+  /** 音乐列表（保持统一曲库的人工维护顺序，仅含当前可播放作品） */
+  const musicList = () => [...M.works];
 
   /* ------------------------------------------------------------------ 检索索引 */
   let searchIndex = [];
@@ -147,7 +333,17 @@
     for (const p of C.papers) push('paper', tr('学术'), p, ui`#academic/${encodeURIComponent(p.id)}`);
     for (const n of C.notes) push('note', tr('笔记'), n, ui`#notes/${encodeURIComponent(n.id)}`, n.nickname || '');
     for (const p of C.photos) push('photo', tr('摄影'), p, ui`#photography/${encodeURIComponent(p.id)}`);
-    for (const t of C.tracks) push('track', tr('音乐'), t, ui`#music/${encodeURIComponent(t.id)}`, t.artist || '');
+    const calLabelById = new Map();
+    for (const c of M.calendar) {
+      if (c.label) calLabelById.set(c.id, [calLabelById.get(c.id), c.label, c.month].filter(Boolean).join(' '));
+    }
+    for (const t of M.works) {
+      const tagSet = new Set(t.tags || []);
+      for (const tg of t.tags || []) for (const anc of getTagAncestors(tg)) tagSet.add(anc);
+      const mvText = (t.movements || []).map((mv) => [mv.title, mv.thoughts].filter(Boolean).join(' ')).join(' ');
+      const extra = [t.artist, t.album, [...tagSet].join(' '), calLabelById.get(t.id), mvText, t.thoughts].filter(Boolean).join(' ');
+      push('track', tr('音乐'), t, ui`#music/${encodeURIComponent(t.id)}`, extra);
+    }
     for (const f of C.friends) push('friend', tr('友链'), f, f.url || '#friends', f.url || '');
     searchIndex.push({ kind: 'page', label: tr('作品'), route: WORKS_URL, title: tr('作品导航'), date: '', text: tr('作品 导航 磁贴') });
   }
@@ -198,7 +394,11 @@
     scope = ENTRY_ALIASES[scope.toLowerCase()] || scope.toLowerCase();
     if (scope === 'all') return [...searchIndex];
     const kinds = { articles: 'article', academic: 'paper', assertions: 'assertion', notes: 'note', photography: 'photo', music: 'track', friends: 'friend' };
-    const rows = scope === 'pages' ? searchIndex.filter(x => x.kind === 'page') : kinds[scope] ? searchIndex.filter(x => x.kind === kinds[scope]).sort(byHeatThenTime) : searchIndex.filter(x => x.kind === 'page' && x.route === ui`#${scope}`);
+    const rows = scope === 'pages'
+      ? searchIndex.filter(x => x.kind === 'page')
+      : scope === 'music'
+        ? searchIndex.filter(x => x.kind === 'track')
+        : kinds[scope] ? searchIndex.filter(x => x.kind === kinds[scope]).sort(byHeatThenTime) : searchIndex.filter(x => x.kind === 'page' && x.route === ui`#${scope}`);
     // 当页渲染出的正文链接、播放器及照片操作也能按编号访问。
     if (scope === currentPage || (scope === 'pages' && currentPage === 'home')) {
       for (const el of $$('#main a[href], #main button, #player:not([hidden]) button')) {
@@ -232,12 +432,6 @@
   const empty = (title, text = tr('新的内容会慢慢出现在这里。')) => ui`<div class="empty"><b>${title}</b>${text}</div>`;
   const runLink = (href, label, extra = '') => ui`<a href="${safe(href)}"${extra}>${esc(label)}</a>`;
   const joinRun = (rows, fallback) => rows.length ? rows.join('<span class="dot">·</span>') : ui`<span class="meta">${fallback}</span>`;
-
-  /* 音乐：本地音频用仓库里的文件；只写了网易云 ID 的曲目走公开外链
-     （music.163.com/song/media/outer/url?id=<ID>.mp3，302 到 CDN，浏览器会自动把 http 目标升级成 https）。
-     能不能播是 tools/fetch-netease.mjs 在构建期探好的：playable === false 就是网易云不给直链。 */
-  const neteaseOuter = (id) => ui`https://music.163.com/song/media/outer/url?id=${encodeURIComponent(String(id).trim())}.mp3`;
-  const trackSrc = (t) => (t && (t.src || (t.netease && t.playable !== false ? neteaseOuter(t.netease) : ''))) || '';
 
   /* 分享：国内社媒（微信/QQ/小红书/微博正文）基本不读 OG 卡片，所以不走"分享到 X"那套，
      只做一件事——点一下把「标题 + 链接」复制到剪贴板，用户自己粘。文章与论文的详情页末尾各一个。
@@ -482,19 +676,194 @@
       <p class="note">照片来自 <code>inbox/photos/</code>（原始文件不入库），构建时自动旋转、压缩并转成 WebP。</p>`;
   }
 
+  /* ------------------------------------------------------------------ 音乐页面视图 */
+  const musicView = { tab: 'heart', tag: '' };
+  const expandedWorks = new Set();
+  const expandedThoughts = new Set();
+  const THOUGHT_COLLAPSE_CHARS = 160;
+  const THOUGHT_COLLAPSE_LINES = 3;
+
+  function renderThoughtBlock(text, key) {
+    const raw = String(text || '').trim();
+    if (!raw) return '';
+    const isLong = raw.length > THOUGHT_COLLAPSE_CHARS || raw.split(/\r?\n/).length > THOUGHT_COLLAPSE_LINES;
+    const expanded = expandedThoughts.has(key);
+    return ui`<div class="music-thought${isLong && !expanded ? ' is-collapsed' : ''}">
+      <p class="music-thought-text">${esc(raw)}</p>
+      ${isLong ? ui`<button type="button" class="music-thought-toggle" data-toggle-thought="${esc(key)}" aria-expanded="${expanded ? 'true' : 'false'}">${expanded ? tr('收起') : tr('展开')}</button>` : ''}
+    </div>`;
+  }
+
+  function currentMusicViewWorks() {
+    if (musicView.tab === 'almanac') return M.calendar.map((c) => c.work);
+    if (musicView.tab === 'playlists') return worksForTag(musicView.tag, M.works);
+    return heartWorks();
+  }
+
+  function renderMovementsBlock(w) {
+    if (!w.movements || !w.movements.length) return '';
+    const open = expandedWorks.has(w.id);
+    const mvRows = open ? ui`<div class="music-movements">${w.movements.map((mv, mi) => {
+      const playingMv = activeWorkId === w.id && activeAudioId === mv.id;
+      const cleanTitle = esc(mv.title);
+      return ui`<div class="music-mv-item${playingMv ? ' is-playing' : ''}" data-mv-id="${esc(mv.id)}">
+        <button type="button" class="music-mv-btn" data-play-movement="${esc(w.id)}" data-mv-index="${mi}">
+          <span class="music-mv-label"><span class="music-mv-no">${window.SiteLanguage.get() === 'en' ? `Mov. ${mv.movement}` : `第 ${mv.movement} 乐章`}</span>${cleanTitle}</span>
+          ${mv.duration ? ui`<span class="music-mv-dur">${esc(mv.duration)}</span>` : ''}
+        </button>
+        ${renderThoughtBlock(mv.thoughts, `mv:${w.id}:${mv.id}`)}
+      </div>`;
+    }).join('')}</div>` : '';
+    return ui`<button type="button" class="music-mv-toggle" data-toggle-movements="${esc(w.id)}" aria-expanded="${open ? 'true' : 'false'}">${open ? tr('收起乐章') : tr('展开乐章')} (${w.movements.length}) ${open ? '▴' : '▾'}</button>${mvRows}`;
+  }
+
+  function renderMusicTrackRow(w, index, opts = {}) {
+    const isPlaying = activeWorkId === w.id;
+    const displayTitle = opts.label || w.title;
+    const metaParts = [];
+    if (w.artist) metaParts.push(w.artist);
+    if (w.movements && w.movements.length) metaParts.push(ui`${w.movements.length} 个乐章`);
+    const sub = metaParts.join(' · ');
+    const showHeart = opts.showHeart && w.heart;
+    const monthBadge = opts.month ? opts.month.replace('-', '.') : '';
+
+    if (opts.almanac) {
+      return ui`<article class="music-almanac-item${opts.isLatest ? ' is-latest' : ''}${isPlaying ? ' is-playing' : ''}" id="track-${esc(w.id)}" data-work-id="${esc(w.id)}">
+        <time class="music-almanac-month${opts.sameMonth ? ' is-same' : ''}" datetime="${esc(opts.month)}">${esc(monthBadge)}</time>
+        <div class="music-main">
+          <button type="button" class="track" data-play-work="${esc(w.id)}"><span class="track-body"><strong>${esc(displayTitle)}</strong>${sub ? ui`<small>${esc(sub)}</small>` : ''}</span></button>
+          ${renderMovementsBlock(w)}
+          ${renderThoughtBlock(w.thoughts, `work:${w.id}`)}
+        </div>
+        <div class="music-side">
+          ${showHeart ? '<i class="music-heart" aria-hidden="true">♥</i>' : ''}
+          ${w.duration ? ui`<span class="music-dur">${esc(w.duration)}</span>` : ''}
+        </div>
+      </article>`;
+    }
+
+    return ui`<div class="idx-item music-row${w.test ? ' is-test' : ''}${isPlaying ? ' is-playing' : ''}" id="track-${esc(w.id)}" data-work-id="${esc(w.id)}">
+      <span class="rank">${String(index + 1).padStart(2, '0')}</span>
+      <div class="music-main">
+        <button type="button" class="track" data-play-work="${esc(w.id)}"><span class="track-body"><strong>${esc(displayTitle)}</strong>${sub ? ui`<small>${esc(sub)}</small>` : ''}</span></button>
+        ${renderMovementsBlock(w)}
+        ${renderThoughtBlock(w.thoughts, `work:${w.id}`)}
+      </div>
+      <div class="music-side">
+        ${showHeart ? '<i class="music-heart" aria-hidden="true">♥</i>' : ''}
+        ${w.duration ? ui`<span class="music-dur">${esc(w.duration)}</span>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function renderMusicInner() {
+    if (!M.works.length) {
+      return empty(tr('歌单，正在酝酿'), tr('把音频放进 <code>assets/music/</code>，并在 <code>content/music.json</code> 中登记曲目。'));
+    }
+
+    const showAlmanac = almanacTagVisible();
+    if (musicView.tab === 'almanac' && !showAlmanac) musicView.tab = 'heart';
+
+    const tagGroups = buildVisibleTagGroups(M.works);
+    if (musicView.tab === 'playlists' && musicView.tag && worksForTag(musicView.tag, M.works).length === 0) {
+      musicView.tag = '';
+    }
+
+    const tabsHtml = ui`<div class="music-tabs" role="tablist" aria-label="${tr('音乐')}">
+      <button type="button" role="tab" class="music-tab${musicView.tab === 'heart' ? ' is-active' : ''}" data-music-tab="heart" aria-selected="${musicView.tab === 'heart'}"><i class="music-tab-heart" aria-hidden="true">♥</i>${tr('红心歌单')}</button>
+      <button type="button" role="tab" class="music-tab${musicView.tab === 'playlists' ? ' is-active' : ''}" data-music-tab="playlists" aria-selected="${musicView.tab === 'playlists'}">${tr('分歌单')}</button>
+      ${showAlmanac ? ui`<button type="button" role="tab" class="music-tab${musicView.tab === 'almanac' ? ' is-active' : ''}" data-music-tab="almanac" aria-selected="${musicView.tab === 'almanac'}">${tr('音乐万年历')}</button>` : ''}
+    </div>`;
+
+    let indexHtml = '';
+    if (musicView.tab === 'playlists') {
+      const groupsHtml = tagGroups.map((g) => {
+        const childrenHtml = g.children.length
+          ? ui`<div class="music-tag-children">${g.children.map((c) => ui`<button type="button" class="music-tag-btn music-tag-child${musicView.tag === c.name ? ' is-active' : ''}" data-music-tag="${esc(c.name)}" aria-pressed="${musicView.tag === c.name}">${esc(c.name)}<small>${c.count}</small></button>`).join('')}</div>`
+          : '';
+        return ui`<div class="music-tag-group">
+          <button type="button" class="music-tag-btn music-tag-parent${musicView.tag === g.name ? ' is-active' : ''}" data-music-tag="${esc(g.name)}" aria-pressed="${musicView.tag === g.name}">${esc(g.name)}<small>${g.count}</small></button>
+          ${childrenHtml}
+        </div>`;
+      }).join('');
+      indexHtml = ui`<section class="music-index" aria-label="${tr('分歌单')}">
+        <div class="music-index-all">
+          <button type="button" class="music-tag-btn${!musicView.tag ? ' is-active' : ''}" data-music-tag="" aria-pressed="${!musicView.tag}">${tr('全部曲目')}<small>${M.works.length}</small></button>
+        </div>
+        <div class="music-index-grid">${groupsHtml}</div>
+      </section>`;
+    }
+
+    let summaryLabel = tr('红心歌单');
+    let listHtml = '';
+    let count = 0;
+
+    if (musicView.tab === 'almanac') {
+      summaryLabel = tr('按月份倒序');
+      count = M.calendar.length;
+      const latestMonth = M.calendar[0]?.month || '';
+      let prevMonth = '';
+      listHtml = count
+        ? ui`<section class="music-almanac">${M.calendar.map((entry, idx) => {
+          const sameMonth = entry.month === prevMonth;
+          prevMonth = entry.month;
+          return renderMusicTrackRow(entry.work, idx, {
+            almanac: true,
+            month: entry.month,
+            sameMonth,
+            isLatest: idx === 0 && entry.month === latestMonth,
+            label: entry.label || entry.work.title,
+            showHeart: true,
+          });
+        }).join('')}</section>`
+        : empty(tr('该分类下暂无可播放曲目。'), '');
+    } else {
+      const works = musicView.tab === 'playlists' ? worksForTag(musicView.tag, M.works) : heartWorks();
+      summaryLabel = musicView.tab === 'playlists' ? (musicView.tag || tr('全部曲目')) : tr('红心歌单');
+      count = works.length;
+      listHtml = count
+        ? ui`<section class="music-list">${works.map((w, idx) => renderMusicTrackRow(w, idx, { showHeart: musicView.tab === 'playlists' })).join('')}</section>`
+        : empty(tr('该分类下暂无可播放曲目。'), '');
+    }
+
+    return ui`${tabsHtml}${indexHtml}
+      <div class="music-summary"><strong>${esc(summaryLabel)}</strong><span class="music-count">${count}${tr(' 首')}</span></div>
+      ${listHtml}`;
+  }
+
+  function applyMusicRoute(detail) {
+    if (!detail) {
+      // 首次从其他栏目切入 #music 默认进入红心歌单
+      return null;
+    }
+    if (detail === 'heart') { musicView.tab = 'heart'; musicView.tag = ''; return null; }
+    if (detail === 'playlists') { musicView.tab = 'playlists'; musicView.tag = ''; return null; }
+    if (detail === 'almanac') { musicView.tab = almanacTagVisible() ? 'almanac' : 'heart'; musicView.tag = ''; return null; }
+    if (detail.startsWith('tag/')) {
+      musicView.tab = 'playlists';
+      musicView.tag = detail.slice(4);
+      return null;
+    }
+    // 否则视为曲目 ID（来自首页索引、底栏搜索或直链）
+    const w = M.byId.get(detail);
+    if (w) {
+      if (w.heart) { musicView.tab = 'heart'; musicView.tag = ''; }
+      else { musicView.tab = 'playlists'; musicView.tag = ''; }
+      return w;
+    }
+    return null;
+  }
+
   function musicPage(detail) {
-    const list = musicList();
-    const rows = list.length ? list.map((t, i) => {
-      const src = trackSrc(t);
-      const sub = [t.artist, t.album].filter(Boolean).join(' · ');
-      const note = [sub, t.netease ? (t.playable === false ? tr('网易云 · 无直链（VIP / 独家 / 无版权）') : tr('网易云外链')) : '', t.test ? tr('测试样例') : ''].filter(Boolean).join(' · ');
-      return ui`<div class="idx-item music-row${t.test ? ' is-test' : ''}" id="track-${esc(t.id)}">
-        <span class="rank">${String(i + 1).padStart(2, '0')}</span>
-        <button class="track" data-track="${esc(t.id)}" style="flex:1;border:0;padding:0"><span><strong>${esc(t.title)}</strong><small>${esc(note)}</small></span><span class="track-play">${src ? tr('播放 ↗') : tr('暂无音频')}</span></button>
-        <span class="date">${esc(fmt(t.date))}</span></div>`;
-    }).join('')
-      : empty(tr('歌单，正在酝酿'), tr('把音频放进 <code>assets/music/</code>，或放一个只写 <code>netease: &lt;歌曲ID&gt;</code> 的 .md。'));
-    return head('music', tr('音乐')) + rows;
+    applyMusicRoute(detail);
+    return head('music', tr('音乐')) + ui`<div id="music-root">${renderMusicInner()}</div>`;
+  }
+
+  function refreshMusicView() {
+    const root = $('#music-root');
+    if (!root) return;
+    root.innerHTML = renderMusicInner();
+    renderLyrics();
   }
 
   function friendsPage() {
@@ -634,7 +1003,12 @@
     let detail = ''; try { detail = decodeURIComponent(rest.join('/')); } catch { detail = rest.join('/'); }
     if (!options.languageOnly && detail && !(fromPath && fromPath === raw)) trackVisit(route, detail);
     const isSection = sections.some((x) => x[0] === route);
+    const prevPage = currentPage;
     currentPage = isSection ? route : 'home';
+    if (currentPage === 'music' && prevPage !== 'music' && !detail && !options.languageOnly) {
+      musicView.tab = 'heart';
+      musicView.tag = '';
+    }
     const reading = (currentPage === 'articles' && detail) || (currentPage === 'academic' && detail) || (currentPage === 'assertions' && detail) || (currentPage === 'notes' && detail);
     document.body.classList.toggle('reading', !!reading);
     $('#hero').hidden = currentPage !== 'home' || !!detail;
@@ -672,9 +1046,17 @@
     if (currentPage === 'about') hydrateVisits();
     if (currentPage === 'music') {
       renderLyrics(); updateTime();
-      if (detail) {
-        const idx = playlist.findIndex((t) => String(t.id) === detail);
-        if (idx >= 0 && audio.dataset.track !== detail) startTrack(idx);
+      if (detail && !['heart', 'playlists', 'almanac'].includes(detail) && !detail.startsWith('tag/')) {
+        const targetWork = M.byId.get(detail);
+        if (targetWork) {
+          if (!options.languageOnly && activeWorkId !== targetWork.id) {
+            playWorkFromList(currentMusicViewWorks(), targetWork.id, 0);
+          }
+          requestAnimationFrame(() => {
+            const el = document.getElementById(ui`track-${targetWork.id}`);
+            if (el) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+          });
+        }
       }
     }
     if (currentPage === 'photography' && detail) openPhoto(detail);
@@ -697,10 +1079,50 @@
     if (shareBox) { onShareClick(shareBox); return; }
     const shot = e.target.closest('[data-photo]');
     if (shot && !shot.closest('dialog')) { openPhoto(shot.dataset.photo); return; }
-    const track = e.target.closest('[data-track]');
-    if (track) {
-      const t = playlist.find((x) => String(x.id) === track.dataset.track);
-      if (t && t.src) { location.hash = ui`#music/${encodeURIComponent(t.id)}`; startTrack(playlist.indexOf(t)); }
+
+    const tabBtn = e.target.closest('[data-music-tab]');
+    if (tabBtn) {
+      const nextTab = tabBtn.dataset.musicTab;
+      if (nextTab === 'heart' || nextTab === 'playlists' || (nextTab === 'almanac' && almanacTagVisible())) {
+        musicView.tab = nextTab;
+        refreshMusicView();
+      }
+      return;
+    }
+    const tagBtn = e.target.closest('[data-music-tag]');
+    if (tagBtn) {
+      musicView.tab = 'playlists';
+      musicView.tag = tagBtn.dataset.musicTag || '';
+      refreshMusicView();
+      return;
+    }
+    const mvToggle = e.target.closest('[data-toggle-movements]');
+    if (mvToggle) {
+      const wid = mvToggle.dataset.toggleMovements;
+      if (expandedWorks.has(wid)) expandedWorks.delete(wid);
+      else expandedWorks.add(wid);
+      refreshMusicView();
+      return;
+    }
+    const thoughtToggle = e.target.closest('[data-toggle-thought]');
+    if (thoughtToggle) {
+      const key = thoughtToggle.dataset.toggleThought;
+      if (expandedThoughts.has(key)) expandedThoughts.delete(key);
+      else expandedThoughts.add(key);
+      refreshMusicView();
+      return;
+    }
+    const playMvBtn = e.target.closest('[data-play-movement]');
+    if (playMvBtn) {
+      const wid = playMvBtn.dataset.playMovement;
+      const mvIdx = Number(playMvBtn.dataset.mvIndex) || 0;
+      playWorkFromList(currentMusicViewWorks(), wid, mvIdx);
+      return;
+    }
+    const playWorkBtn = e.target.closest('[data-play-work]');
+    if (playWorkBtn) {
+      const wid = playWorkBtn.dataset.playWork;
+      playWorkFromList(currentMusicViewWorks(), wid, 0);
       return;
     }
   });
@@ -720,9 +1142,15 @@
   $('#photo-dialog').addEventListener('click', (e) => { if (e.target === $('#photo-dialog')) e.target.close(); });
 
   /* ------------------------------------------------------------------ 音乐播放器 */
-  /* 播放列表 = 音乐页的显示顺序（同一份 musicList()），不是 C.tracks 的扫描顺序。
-     页面渲染、点歌下标、上一首/下一首、播完顺延、坏链跳过都只认这一个数组。 */
-  const playlist = musicList();
+  /* 播放队列与页面浏览视图解耦：
+     - 点击歌曲/乐章时，把当前视图的可播放作品列表固化为 playbackQueue；
+     - 浏览其他歌单或切换站内其他页面不会中断播放、也不会覆盖当前 playbackQueue；
+     - 多乐章作品内部始终按乐章顺序连续播放（含随机与单曲循环模式），随机仅在作品之间发生。 */
+  let playbackQueue = [];
+  let queueWorkIndex = -1;
+  let queueMovementIndex = 0;
+  let activeWorkId = '';
+  let activeAudioId = '';
   const PLAY_MODE_KEY = 'x1-play-mode';
   const PLAY_MODES = ['order', 'random', 'single'];
   const PLAY_MODE_LABEL = { order: '顺序播放', random: '随机播放', single: '单曲循环' };
@@ -733,7 +1161,7 @@
     random: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>',
     single: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/></svg>',
   };
-  let activeTrack = -1, timedLyrics = [], lyricIndex = -1, failStreak = 0;
+  let timedLyrics = [], lyricIndex = -1, failStreak = 0;
   const LOCAL_RETRY_LIMIT = 2;
   let playMode = (() => {
     try { const saved = localStorage.getItem(PLAY_MODE_KEY); return PLAY_MODES.includes(saved) ? saved : 'order'; }
@@ -745,6 +1173,35 @@
   let lyricNotice = '';
   function setPlayerNotice(text) { lyricNotice = text; $('#now-lyric').textContent = tr(text); }
   function clearPlayerNotice() { lyricNotice = ''; }
+  function currentWork() { return queueWorkIndex >= 0 ? (playbackQueue[queueWorkIndex] || null) : null; }
+  function audioItemOf(work, mvIdx = 0) {
+    if (!work) return null;
+    if (work.movements && work.movements.length) {
+      const clamped = Math.max(0, Math.min(work.movements.length - 1, mvIdx));
+      return work.movements[clamped];
+    }
+    return work;
+  }
+  function currentAudioItem() { return audioItemOf(currentWork(), queueMovementIndex); }
+  function queueAudioCount() {
+    return playbackQueue.reduce((sum, w) => sum + (w.movements && w.movements.length ? w.movements.length : 1), 0);
+  }
+  function formatNowTitle(work, item) {
+    if (!work || !item) return '';
+    if (work.movements && work.movements.length) {
+      const mvTag = window.SiteLanguage.get() === 'en' ? `Mov. ${item.movement}` : `第 ${item.movement} 乐章`;
+      return `${work.title} · ${mvTag}${work.artist ? ' · ' + work.artist : ''}`;
+    }
+    return `${work.title}${work.artist ? ' · ' + work.artist : ''}`;
+  }
+  function syncPlayingHighlight() {
+    $$('#music-root [data-work-id]').forEach((el) => {
+      el.classList.toggle('is-playing', el.dataset.workId === activeWorkId);
+    });
+    $$('#music-root [data-mv-id]').forEach((el) => {
+      el.classList.toggle('is-playing', el.dataset.mvId === activeAudioId);
+    });
+  }
   function parseLrc(source) {
     const rows = [];
     String(source || '').split('\n').forEach((line) => {
@@ -755,16 +1212,18 @@
   }
   function renderLyrics() {
     $('#lyrics')?.remove();
-    const track = playlist[activeTrack];
-    const row = track && document.getElementById(ui`track-${track.id}`);
-    if (!row) return;
+    syncPlayingHighlight();
+    const work = currentWork();
+    const item = currentAudioItem();
+    const row = work && document.getElementById(ui`track-${work.id}`);
+    if (!row || !item) return;
+    if (!timedLyrics.length) { lyricIndex = -2; return; }
     const box = document.createElement('div');
     box.id = 'lyrics'; box.className = 'lyrics track-lyrics';
-    box.setAttribute('aria-label', ui`${track.title} · 同步歌词`);
+    box.setAttribute('aria-label', ui`${work.title} · 同步歌词`);
     row.after(box);
-    box.innerHTML = timedLyrics.length ? timedLyrics.map((l, i) => ui`<div class="lyric" data-lyric="${i}">${esc(l.text)}</div>`).join('')
-      : ui`<p class="meta">${activeTrack < 0 ? tr('选择一首曲目，旋律从这里开始。') : tr('这首还没有歌词（同名 .lrc 会自动读取）。')}</p>`;
-    lyricIndex = timedLyrics.length ? -1 : -2;
+    box.innerHTML = timedLyrics.map((l, i) => ui`<div class="lyric" data-lyric="${i}">${esc(l.text)}</div>`).join('');
+    lyricIndex = -1;
   }
   async function play() {
     try {
@@ -807,6 +1266,9 @@
     set('#seek', '播放进度');
     paintPlayToggle();
     paintPlayMode();
+    const w = currentWork();
+    const it = currentAudioItem();
+    if (w && it) $('#now-title').textContent = formatNowTitle(w, it);
   }
   function showModeTip(text) {
     const tip = $('#play-mode-tip');
@@ -823,65 +1285,102 @@
     paintPlayMode();
     if (announce) showModeTip(tr(PLAY_MODE_LABEL[playMode]));
   }
-  function nextTrackIndex() {
-    if (!playlist.length) return -1;
-    if (activeTrack < 0) return 0;
+  function pickNextWorkIndex() {
+    if (!playbackQueue.length) return -1;
+    if (queueWorkIndex < 0) return 0;
     if (playMode === 'random') {
-      if (playlist.length < 2) return activeTrack;
-      let next = activeTrack;
-      while (next === activeTrack) next = Math.floor(Math.random() * playlist.length);
+      if (playbackQueue.length < 2) return queueWorkIndex;
+      let next = queueWorkIndex;
+      while (next === queueWorkIndex) next = Math.floor(Math.random() * playbackQueue.length);
       return next;
     }
-    return (activeTrack + 1) % playlist.length;
+    return (queueWorkIndex + 1) % playbackQueue.length;
   }
-  function startTrack(index, opts = {}) {
-    const t = playlist[index];
-    if (!t) return;
-    const src = trackSrc(t);
+  function startFromQueue(workIndex, movementIndex = 0, opts = {}) {
+    const work = playbackQueue[workIndex];
+    if (!work) return;
+    const item = audioItemOf(work, movementIndex);
+    if (!item) return;
+    const src = trackSrc(item);
     if (!src) return;
+    const normMvIdx = work.movements && work.movements.length
+      ? Math.max(0, Math.min(work.movements.length - 1, movementIndex))
+      : 0;
     if (!opts.retry) retryCount = 0;
     clearTimeout(errorSkipTimer);
     clearTimeout(retryTimer);
     retryTimer = 0;
-    // 随机模式记下上一首，才能让“上一首”真的退回去；顺序/单曲按数组下标走即可。
-    if (playMode === 'random' && !opts.fromHistory && activeTrack >= 0 && activeTrack !== index) {
-      randomHistory.push(activeTrack);
+    if (playMode === 'random' && !opts.fromHistory && queueWorkIndex >= 0 && queueWorkIndex !== workIndex) {
+      randomHistory.push(queueWorkIndex);
       if (randomHistory.length > 50) randomHistory.shift();
     }
-    activeTrack = index;
-    // 本地音频失败重试时加 ?retry=N：绕开浏览器/GitHub Pages 可能缓存的失败响应。
+    queueWorkIndex = workIndex;
+    queueMovementIndex = normMvIdx;
+    activeWorkId = work.id;
+    activeAudioId = item.id;
+
     const url = at(src);
     const retryUrl = opts.retry && /^https?:/i.test(url)
       ? ui`${url}${url.includes('?') ? '&' : '?'}retry=${retryCount}`
       : url;
     audio.src = retryUrl;
-    audio.dataset.track = String(t.id);
-    timedLyrics = parseLrc(t.lyrics);
+    audio.dataset.track = work.id;
+    audio.dataset.audio = item.id;
+    timedLyrics = parseLrc(item.lyrics);
     $('#player').hidden = false;
-    $('#now-title').textContent = ui`${t.title}${t.artist ? ' · ' + t.artist : ''}`;
+    $('#now-title').textContent = formatNowTitle(work, item);
     const cover = $('#now-cover');
+    const coverUrl = item.cover || work.cover;
     if (cover) {
-      if (t.cover) { cover.src = at(t.cover); cover.hidden = false; }
+      if (coverUrl) { cover.src = at(coverUrl); cover.hidden = false; }
       else { cover.hidden = true; cover.removeAttribute('src'); }
     }
     const seek = $('#seek');
     if (seek) { seek.value = 0; seek.style.setProperty('--seek', '0%'); }
     $('#time').textContent = '0:00 / 0:00';
     setPlayerNotice(opts.notice || '正在加载…');
-    renderLyrics(); play();
+    renderLyrics();
+    play();
   }
-  function nextTrack() {
-    const index = nextTrackIndex();
-    if (index >= 0) startTrack(index);
+  function playWorkFromList(list, workId, movementIndex = 0) {
+    const queue = Array.isArray(list) && list.length ? list.slice() : M.works.slice();
+    let idx = queue.findIndex((w) => w.id === workId);
+    if (idx < 0) {
+      const fallback = M.byId.get(workId);
+      if (!fallback) return;
+      playbackQueue = M.works.slice();
+      idx = playbackQueue.findIndex((w) => w.id === workId);
+    } else {
+      playbackQueue = queue;
+    }
+    if (idx < 0) return;
+    randomHistory = [];
+    failStreak = 0;
+    startFromQueue(idx, movementIndex, { fromHistory: true });
   }
-  function prevTrack() {
-    if (!playlist.length) return;
-    if (activeTrack < 0) { startTrack(playlist.length - 1); return; }
-    if (playMode === 'random' && randomHistory.length) {
-      startTrack(randomHistory.pop(), { fromHistory: true });
+  function nextStep(opts = {}) {
+    if (!playbackQueue.length) return;
+    const work = currentWork();
+    if (work && work.movements && queueMovementIndex + 1 < work.movements.length) {
+      startFromQueue(queueWorkIndex, queueMovementIndex + 1, { ...opts, fromHistory: true });
       return;
     }
-    startTrack((activeTrack - 1 + playlist.length) % playlist.length, { fromHistory: true });
+    const nextIdx = pickNextWorkIndex();
+    if (nextIdx >= 0) startFromQueue(nextIdx, 0, opts);
+  }
+  function prevStep() {
+    if (!playbackQueue.length) return;
+    if (queueWorkIndex < 0) { startFromQueue(playbackQueue.length - 1, 0, { fromHistory: true }); return; }
+    const work = currentWork();
+    if (work && work.movements && queueMovementIndex > 0) {
+      startFromQueue(queueWorkIndex, queueMovementIndex - 1, { fromHistory: true });
+      return;
+    }
+    if (playMode === 'random' && randomHistory.length) {
+      startFromQueue(randomHistory.pop(), 0, { fromHistory: true });
+      return;
+    }
+    startFromQueue((queueWorkIndex - 1 + playbackQueue.length) % playbackQueue.length, 0, { fromHistory: true });
   }
   const timeText = (n) => ui`${Math.floor((Number.isFinite(n) ? n : 0) / 60)}:${String(Math.floor((Number.isFinite(n) ? n : 0) % 60)).padStart(2, '0')}`;
   function updateTime() {
@@ -902,8 +1401,6 @@
       $$('.lyric').forEach((el, k) => el.classList.toggle('current', k === i));
       const el = $(ui`[data-lyric="${i}"]`), box = $('#lyrics');
       if (el && box) {
-        // 把当前这句钉在歌词框正中：用 rect 差值算，别用 offsetTop（那是相对 offsetParent 的，
-        // 减去 box.offsetTop 会算成一个负数 → 每次都被夹到 0，于是永远钉在顶端）
         const boxRect = box.getBoundingClientRect(), elRect = el.getBoundingClientRect();
         box.scrollTo({
           top: box.scrollTop + (elRect.top - boxRect.top) - box.clientHeight / 2 + elRect.height / 2,
@@ -924,60 +1421,81 @@
     updateTime();
   });
   audio.addEventListener('pause', paintPlayToggle);
-  // 缓冲提示：只在“已经播过一点、又卡住”时显示；初次加载仍显示「正在加载…」
   const showBuffering = () => {
-    if (activeTrack >= 0 && !audio.paused && audio.currentTime > 0) setPlayerNotice('缓冲中…');
+    if (queueWorkIndex >= 0 && !audio.paused && audio.currentTime > 0) setPlayerNotice('缓冲中…');
   };
   audio.addEventListener('waiting', showBuffering);
   audio.addEventListener('stalled', showBuffering);
   audio.addEventListener('error', () => {
-    if (activeTrack < 0) return;
-    const t = playlist[activeTrack];
-    if (!t) return;
-    if (t.netease) {
-      // 网易云对 VIP / 独家 / 无版权曲目不签发直链（302 到 music.163.com/404）→ 提示并顺延，最多绕一圈
-      setPlayerNotice('网易云没给这首歌直链（VIP / 独家 / 无版权），换下一首');
-      if (failStreak < playlist.length - 1) {
+    if (queueWorkIndex < 0) return;
+    const item = currentAudioItem();
+    if (!item) return;
+    if (item.sourceType === 'netease' || item.netease) {
+      const maxSkips = Math.min(Math.max(0, queueAudioCount() - 1), 8);
+      if (failStreak < maxSkips) {
         failStreak++;
+        setPlayerNotice('音频暂时无法加载，正在切换下一首…');
         clearTimeout(errorSkipTimer);
-        errorSkipTimer = setTimeout(() => {
-          // 单曲循环也不能困在一首坏歌里：坏链一律按当前模式往后跳。
-          const index = nextTrackIndex();
-          if (index >= 0) startTrack(index, { fromHistory: true });
-        }, 1600);
+        errorSkipTimer = setTimeout(() => { nextStep({ fromHistory: true }); }, 1200);
+      } else {
+        setPlayerNotice('音频暂时无法加载，请稍后重试');
       }
       return;
     }
-    // 本地文件仍在 GitHub Pages 上：网络抖动/断流时先原地重试两次，不要立刻判死。
     if (retryCount < LOCAL_RETRY_LIMIT && !retryTimer) {
       retryCount++;
       setPlayerNotice('网络波动，正在重试…');
       retryTimer = setTimeout(() => {
         retryTimer = 0;
-        if (activeTrack >= 0) startTrack(activeTrack, { retry: true, notice: '网络波动，正在重试…' });
+        if (queueWorkIndex >= 0) startFromQueue(queueWorkIndex, queueMovementIndex, { retry: true, fromHistory: true, notice: '网络波动，正在重试…' });
       }, 900 * retryCount);
       return;
     }
     setPlayerNotice('音频加载失败，请检查网络后重试');
   });
   audio.addEventListener('ended', () => {
-    if (!playlist.length) return;
-    if (playMode === 'single') { audio.currentTime = 0; play(); return; }
-    nextTrack();
+    if (!playbackQueue.length || queueWorkIndex < 0) return;
+    const work = currentWork();
+    // 1. 多乐章作品内部：无论顺序、随机还是单曲循环，均严格按乐章顺序自动衔接下一个可播放乐章
+    if (work && work.movements && queueMovementIndex + 1 < work.movements.length) {
+      startFromQueue(queueWorkIndex, queueMovementIndex + 1, { fromHistory: true });
+      return;
+    }
+    // 2. 作品全部乐章播放完毕后：单曲循环重播整部作品，其余模式进入下一部作品
+    if (playMode === 'single') {
+      if (work && work.movements && work.movements.length > 1) {
+        startFromQueue(queueWorkIndex, 0, { fromHistory: true });
+      } else {
+        audio.currentTime = 0;
+        play();
+      }
+      return;
+    }
+    const nextIdx = pickNextWorkIndex();
+    if (nextIdx >= 0) startFromQueue(nextIdx, 0);
   });
   $('#play-toggle').onclick = () => {
     if (!audio.paused) { audio.pause(); return; }
-    // 已经报错过一次：点播放键 = 重新加载（否则 error 状态下的 play() 不会恢复）
-    if (audio.error && activeTrack >= 0) { startTrack(activeTrack); return; }
+    if (audio.error && queueWorkIndex >= 0) { startFromQueue(queueWorkIndex, queueMovementIndex, { fromHistory: true }); return; }
     play();
   };
   const prevButton = $('#prev-track');
-  if (prevButton) prevButton.onclick = prevTrack;
+  if (prevButton) prevButton.onclick = prevStep;
   const nextButton = $('#next-track');
-  if (nextButton) nextButton.onclick = nextTrack;
+  if (nextButton) nextButton.onclick = () => nextStep();
   const modeButton = $('#play-mode');
   if (modeButton) modeButton.onclick = () => setPlayMode(PLAY_MODES[(PLAY_MODES.indexOf(playMode) + 1) % PLAY_MODES.length], { announce: true });
-  $('#close-player').onclick = () => { audio.pause(); $('#player').hidden = true; };
+  $('#close-player').onclick = () => {
+    clearTimeout(errorSkipTimer);
+    clearTimeout(retryTimer);
+    retryTimer = 0;
+    audio.pause();
+    $('#player').hidden = true;
+    activeWorkId = '';
+    activeAudioId = '';
+    $('#lyrics')?.remove();
+    syncPlayingHighlight();
+  };
   $('#seek').oninput = (e) => { if (Number.isFinite(audio.duration)) audio.currentTime = (Number(e.target.value) / 100) * audio.duration; };
   syncPlayerLabels();
 

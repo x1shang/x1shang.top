@@ -1,0 +1,4969 @@
+{
+  "version": 2,
+  "tags": [
+    {
+      "name": "华语",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "日文",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "World",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "电子音乐",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "轻音乐",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "管乐团",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "古典、交响",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "原声带",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "音乐万年历",
+      "parent": null,
+      "visible": true
+    },
+    {
+      "name": "夜鹿",
+      "parent": "日文",
+      "visible": true
+    },
+    {
+      "name": "YOASOBI",
+      "parent": "日文",
+      "visible": false
+    },
+    {
+      "name": "神椿",
+      "parent": "日文",
+      "visible": false
+    },
+    {
+      "name": "VOCALOID",
+      "parent": "日文",
+      "visible": false
+    },
+    {
+      "name": "动画",
+      "parent": "日文",
+      "visible": false
+    },
+    {
+      "name": "花谱",
+      "parent": "神椿",
+      "visible": true
+    },
+    {
+      "name": "ヰ世界情緒",
+      "parent": "神椿",
+      "visible": true
+    },
+    {
+      "name": "MIMI",
+      "parent": "VOCALOID",
+      "visible": true
+    },
+    {
+      "name": "粤语",
+      "parent": "华语",
+      "visible": false
+    },
+    {
+      "name": "华语流行",
+      "parent": "华语",
+      "visible": false
+    },
+    {
+      "name": "欧美流行",
+      "parent": "World",
+      "visible": false
+    },
+    {
+      "name": "俄语与东欧",
+      "parent": "World",
+      "visible": false
+    },
+    {
+      "name": "Outer Wilds",
+      "parent": "原声带",
+      "visible": true
+    },
+    {
+      "name": "Undertale",
+      "parent": "原声带",
+      "visible": true
+    },
+    {
+      "name": "CheetaMobile",
+      "parent": "原声带",
+      "visible": true
+    },
+    {
+      "name": "Phigros",
+      "parent": "原声带",
+      "visible": true
+    }
+  ],
+  "calendar": [
+    {
+      "month": "2024-11",
+      "id": "1907751320",
+      "label": "天狼星的心脏"
+    },
+    {
+      "month": "2025-02",
+      "id": "3404954547",
+      "label": "向着雨的出口"
+    },
+    {
+      "month": "2025-03",
+      "id": "1316479227",
+      "label": "朝汐"
+    },
+    {
+      "month": "2025-05",
+      "id": "2671812705",
+      "label": "反乌托邦"
+    },
+    {
+      "month": "2026-01",
+      "id": "3327968863",
+      "label": "あのね（Connect the World）"
+    },
+    {
+      "month": "2026-04",
+      "id": "557579321",
+      "label": "仅予你的晴天"
+    },
+    {
+      "month": "2026-06",
+      "id": "2679308057",
+      "label": "生命之名"
+    },
+    {
+      "month": "2026-07",
+      "id": "1442466883",
+      "label": "花之亡灵"
+    },
+    {
+      "month": "2026-08",
+      "id": "3394786406",
+      "label": "空に免じて"
+    },
+    {
+      "month": "2026-11",
+      "id": "3467287456",
+      "label": "Tsunagite（钢琴改编版）"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "30967154",
+      "neteaseId": "30967154",
+      "title": "愛唄~since 2007~",
+      "artist": "whiteeeen",
+      "duration": "4:02",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2040876720",
+      "neteaseId": "2040876720",
+      "title": "フローリア（芙罗兰）",
+      "artist": "ヒバナ",
+      "duration": "3:05",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "39224659",
+      "neteaseId": "39224659",
+      "title": "MEGALOVANIA（狂妄之人）",
+      "artist": "Toby Fox",
+      "duration": "2:36",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "Undertale",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "39224650",
+      "neteaseId": "39224650",
+      "title": "Fallen Down (Reprise)（坠落(重奏)）",
+      "artist": "Toby Fox",
+      "duration": "2:30",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "Undertale",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "39227620",
+      "neteaseId": "39227620",
+      "title": "Death By Glamour（致命魔魅）",
+      "artist": "Toby Fox",
+      "duration": "2:14",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "Undertale",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2112974332",
+      "neteaseId": "2112974332",
+      "title": "Fine Day",
+      "artist": "平葵",
+      "duration": "4:24",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2733685504",
+      "neteaseId": "2733685504",
+      "title": "刹那、夏が終わっていく（刹那间，夏天走向尾声）",
+      "artist": "こはならむ",
+      "duration": "3:32",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "543987451",
+      "neteaseId": "543987451",
+      "title": "Way Back（往日之影）",
+      "artist": "Vicetone / Cozi Zuehlsdorff",
+      "duration": "3:28",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1336689103",
+      "neteaseId": "1336689103",
+      "title": "S.A.T.E.L.L.I.T.E.（卫星）",
+      "artist": "かめりあ",
+      "duration": "4:57",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐",
+        "原声带",
+        "Phigros"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "35090707",
+      "neteaseId": "35090707",
+      "title": "あの頃~ジンジンバオヂュオニー~（那些年~紧紧抱着你~）",
+      "artist": "whiteeeen",
+      "duration": "5:47",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2737921729",
+      "neteaseId": "2737921729",
+      "title": "Town of Windmill",
+      "artist": "a_hisa",
+      "duration": "2:21",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1811921555",
+      "neteaseId": "1811921555",
+      "title": "星辰大海",
+      "artist": "黄霄雲",
+      "duration": "3:27",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2033877061",
+      "neteaseId": "2033877061",
+      "title": "深淵 feat.花譜（深渊）",
+      "artist": "ヰ世界情緒 / 花譜",
+      "duration": "3:16",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "花谱",
+        "神椿",
+        "ヰ世界情緒"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3467287456",
+      "neteaseId": "3467287456",
+      "title": "Tsunagite Complete Piano Arrangement (177.6 BPM, B -> Eb -> C Major)",
+      "artist": "rintaro sama/白绘/x1shang",
+      "duration": "2:47",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "原声带",
+        "轻音乐",
+        "音乐万年历"
+      ],
+      "localFile": "系ぎて-钢琴改编.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3443796005",
+      "neteaseId": "3443796005",
+      "title": "Desultory Signals（零星信号）",
+      "artist": "technoplanet",
+      "duration": "2:30",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "电子音乐",
+        "原声带",
+        "Phigros"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1990743306",
+      "neteaseId": "1990743306",
+      "title": "I Really Want to Stay at Your House",
+      "artist": "Samuel Kim / Lorien",
+      "duration": "4:06",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World",
+        "原声带",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1943933008",
+      "neteaseId": "1943933008",
+      "title": "Soviet Anthem (Piano Version)",
+      "artist": "Toms Mucenieks",
+      "duration": "4:13",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐",
+        "俄语与东欧",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "34928627",
+      "neteaseId": "34928627",
+      "title": "А зори здесь тихие-тихие（这里的黎明静悄悄）",
+      "artist": "Lube",
+      "duration": "3:35",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "俄语与东欧",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1464843109",
+      "neteaseId": "1464843109",
+      "title": "末日-The End - Theo5970",
+      "artist": "猎豹游戏-Cheetah Mobile Games",
+      "duration": "2:00",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "CheetaMobile",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "557583336",
+      "neteaseId": "557583336",
+      "title": "冬眠",
+      "artist": "ヨルシカ",
+      "duration": "5:01",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "夜鹿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2738459901",
+      "neteaseId": "2738459901",
+      "title": "空心人札记",
+      "artist": "Calia-林焰 / 星尘",
+      "duration": "2:58",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404967014",
+      "neteaseId": "3404967014",
+      "title": "雷霆",
+      "artist": "",
+      "duration": "4:58",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": "雷霆.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "36990266",
+      "neteaseId": "36990266",
+      "title": "Faded",
+      "artist": "Alan Walker",
+      "duration": "3:32",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "65766",
+      "neteaseId": "65766",
+      "title": "富士山下",
+      "artist": "陈奕迅",
+      "duration": "4:18",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "粤语",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1357375695",
+      "neteaseId": "1357375695",
+      "title": "海阔天空",
+      "artist": "Beyond",
+      "duration": "3:59",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "粤语",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1400256289",
+      "neteaseId": "1400256289",
+      "title": "你的答案",
+      "artist": "阿冗",
+      "duration": "3:39",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404939535",
+      "neteaseId": "3404939535",
+      "title": "Spectre",
+      "artist": "",
+      "duration": "3:50",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "电子音乐"
+      ],
+      "localFile": "Spectre.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "135627",
+      "neteaseId": "135627",
+      "title": "懂你",
+      "artist": "满文军",
+      "duration": "5:21",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": "懂你.mp3",
+      "thoughts": ""
+    },
+    {
+      "id": "3404945529",
+      "neteaseId": "3404945529",
+      "title": "加勒比",
+      "artist": "",
+      "duration": "3:08",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "原声带"
+      ],
+      "localFile": "加勒比.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "1963154686",
+      "neteaseId": "1963154686",
+      "title": "走进西藏",
+      "artist": "李娜",
+      "duration": "3:50",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404952550",
+      "neteaseId": "3404952550",
+      "title": "新的起点",
+      "artist": "",
+      "duration": "3:36",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": "新的起点.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3404945707",
+      "neteaseId": "3404945707",
+      "title": "御风少年",
+      "artist": "",
+      "duration": "4:36",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": "御风少年.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "316100",
+      "neteaseId": "316100",
+      "title": "雨爱",
+      "artist": "杨丞琳",
+      "duration": "4:19",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2124731026",
+      "neteaseId": "2124731026",
+      "title": "5:20AM",
+      "artist": "刀酱",
+      "duration": "2:41",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "238825",
+      "neteaseId": "238825",
+      "title": "绒花",
+      "artist": "韩红",
+      "duration": "4:28",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "28815250",
+      "neteaseId": "28815250",
+      "title": "平凡之路",
+      "artist": "朴树",
+      "duration": "5:02",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1297742772",
+      "neteaseId": "1297742772",
+      "title": "远走高飞",
+      "artist": "金志文",
+      "duration": "4:35",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2002524021",
+      "neteaseId": "2002524021",
+      "title": "佛说",
+      "artist": "MC七星 / 拓雪",
+      "duration": "2:10",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": "佛说.mp3",
+      "thoughts": ""
+    },
+    {
+      "id": "3404961931",
+      "neteaseId": "3404961931",
+      "title": "Symphony Dubestep Prelude Facrest",
+      "artist": "",
+      "duration": "2:37",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "电子音乐"
+      ],
+      "localFile": "Symphony Dubestep Prelude Facrest.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "1365778733",
+      "neteaseId": "1365778733",
+      "title": "Dragon Breath（巨龙之息）",
+      "artist": "Andreas Waldetoft",
+      "duration": "6:38",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1329358995",
+      "neteaseId": "1329358995",
+      "title": "hectopascal",
+      "artist": "寿美菜子 / 高田憂希",
+      "duration": "3:57",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3463986934",
+      "neteaseId": "3463986934",
+      "title": "利兹与青鸟（四乐章完整版）",
+      "artist": "北宇治高校吹奏乐部",
+      "duration": "22:19",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "原声带",
+        "动画",
+        "日文",
+        "管乐团"
+      ],
+      "localFile": "利兹与青鸟（四乐章完整版）.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3463968436",
+      "neteaseId": "3463968436",
+      "title": "March Green Forest",
+      "artist": "Junichi Naito",
+      "duration": "3:08",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "管乐团"
+      ],
+      "localFile": "March Green Forest.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3463966514",
+      "neteaseId": "3463966514",
+      "title": "Velocity 疾速（Robert Sheldon · 同名候选参考版）",
+      "artist": "Robert Sheldon",
+      "duration": "4:52",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "管乐团"
+      ],
+      "localFile": "Velocity 疾速（Robert Sheldon · 同名候选参考版）.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "496869422",
+      "neteaseId": "496869422",
+      "title": "打上花火",
+      "artist": "Daoko / 米津玄師",
+      "duration": "4:49",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2043976339",
+      "neteaseId": "2043976339",
+      "title": "春めく（春意）",
+      "artist": "ナナツカゼ / PIKASONIC / なこたんまる",
+      "duration": "3:05",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "33051312",
+      "neteaseId": "33051312",
+      "title": "Wake (Studio)",
+      "artist": "Hillsong Young & Free",
+      "duration": "4:14",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1371159",
+      "neteaseId": "1371159",
+      "title": "Auf Und Auf Voll Lebenslust（生活如此多娇）",
+      "artist": "Franzl Lang",
+      "duration": "2:33",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3335544260",
+      "neteaseId": "3335544260",
+      "title": "トリックハート (feat. 重音テト)（魔术之心）",
+      "artist": "MIMI / 重音テト",
+      "duration": "2:37",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3405868",
+      "neteaseId": "3405868",
+      "title": "Scarborough Fair（斯卡布罗集市）",
+      "artist": "Sarah Brightman",
+      "duration": "4:10",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2666691929",
+      "neteaseId": "2666691929",
+      "title": "そらごと（虚言）",
+      "artist": "100Fullmarks",
+      "duration": "2:09",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "435278010",
+      "neteaseId": "435278010",
+      "title": "world.execute (me) ;",
+      "artist": "Mili",
+      "duration": "3:31",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1907125216",
+      "neteaseId": "1907125216",
+      "title": "PRAGMATISM -RESURRECTION-",
+      "artist": "Laur",
+      "duration": "2:38",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "原声带",
+        "电子音乐",
+        "Phigros"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1364292313",
+      "neteaseId": "1364292313",
+      "title": "Towards the Light（与光同尘）",
+      "artist": "Jacoo",
+      "duration": "3:57",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "电子音乐",
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "477854260",
+      "neteaseId": "477854260",
+      "title": "萤火虫の怨（萤火虫之怨）",
+      "artist": "闫东炜",
+      "duration": "2:40",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1326235692",
+      "neteaseId": "1326235692",
+      "title": "Cipher : /2&//<|0",
+      "artist": "Ctymax / Tetrajectory",
+      "duration": "2:34",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "Phigros",
+        "原声带",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "29771117",
+      "neteaseId": "29771117",
+      "title": "No Time for Caution（无暇谨慎）",
+      "artist": "Hans Zimmer",
+      "duration": "4:06",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "28639182",
+      "neteaseId": "28639182",
+      "title": "Try",
+      "artist": "Colbie Caillat",
+      "duration": "3:44",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "545947135",
+      "neteaseId": "545947135",
+      "title": "All For Love",
+      "artist": "Tungevaag & Raaban",
+      "duration": "3:00",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "622458",
+      "neteaseId": "622458",
+      "title": "響音-kotone-（余韵回响）",
+      "artist": "Senya / Another Infinity",
+      "duration": "5:15",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2042620643",
+      "neteaseId": "2042620643",
+      "title": "新世界へ(前往新世界)",
+      "artist": "存流 / 明透",
+      "duration": "4:06",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "431259256",
+      "neteaseId": "431259256",
+      "title": "カタオモイ（单相思）",
+      "artist": "Aimer",
+      "duration": "3:27",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "16336966",
+      "neteaseId": "16336966",
+      "title": "Dance For Me Wallis",
+      "artist": "Abel Korzeniowski",
+      "duration": "3:10",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3418408981",
+      "neteaseId": "3418408981",
+      "title": "Velune",
+      "artist": "santilavadenz",
+      "duration": "4:00",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1860661903",
+      "neteaseId": "1860661903",
+      "title": "Call of Silence（静谧的呼唤）",
+      "artist": "Haru",
+      "duration": "3:30",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "原声带",
+        "动画",
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3439827451",
+      "neteaseId": "3439827451",
+      "title": "夏目",
+      "artist": "consider",
+      "duration": "3:22",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": "夏目.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "1442466883",
+      "neteaseId": "1442466883",
+      "title": "花に亡霊（花上亡灵）",
+      "artist": "ヨルシカ",
+      "duration": "3:59",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "夜鹿",
+        "原声带",
+        "动画",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "536622304",
+      "neteaseId": "536622304",
+      "title": "Lemon（日剧《非自然死亡》主题曲）",
+      "artist": "米津玄師",
+      "duration": "4:16",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "594187",
+      "neteaseId": "594187",
+      "title": "キミに贈る歌（赠予你的歌）",
+      "artist": "菅原纱由理（THE SxPLAY）",
+      "duration": "4:27",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "488388942",
+      "neteaseId": "488388942",
+      "title": "願い～あの頃のキミへ～（祈愿～致那时候的你～）",
+      "artist": "當山みれい",
+      "duration": "5:40",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1342950406",
+      "neteaseId": "1342950406",
+      "title": "カワキヲアメク（声嘶力竭）",
+      "artist": "美波",
+      "duration": "4:11",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3381504830",
+      "neteaseId": "3381504830",
+      "title": "感官过载",
+      "artist": "残像音阶 / M3mo",
+      "duration": "1:56",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "559566236",
+      "neteaseId": "559566236",
+      "title": "Danzon No. 2",
+      "artist": "North Texas Wind Symphony / Eugene Migliaro Corporon / Arturo Marquez/trans. Nickel",
+      "duration": "10:08",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2061452",
+      "neteaseId": "2061452",
+      "title": "The Right Path（正道坦途）",
+      "artist": "Thomas Greenberg",
+      "duration": "2:28",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "537012213",
+      "neteaseId": "537012213",
+      "title": "unravel (acoustic version)",
+      "artist": "TK from 凛として時雨",
+      "duration": "3:51",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1404951863",
+      "neteaseId": "1404951863",
+      "title": "River Flows in You",
+      "artist": "HAUSER / Robert Ziegler",
+      "duration": "3:00",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3363526846",
+      "neteaseId": "3363526846",
+      "title": "感情グラス（感情酒盏 上伊那牡丹 Ver.（TV动画《上伊那牡丹，醉姿如百合》片尾曲））",
+      "artist": "鈴代紗弓",
+      "duration": "4:00",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3374921372",
+      "neteaseId": "3374921372",
+      "title": "蜃気楼",
+      "artist": "tayori",
+      "duration": "3:32",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2008735702",
+      "neteaseId": "2008735702",
+      "title": "今はいいんだよ。 (feat. 可不)（我现在很好。）",
+      "artist": "MIMI / 可不",
+      "duration": "2:27",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1395338963",
+      "neteaseId": "1395338963",
+      "title": "Burn",
+      "artist": "NceS",
+      "duration": "2:16",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2621105420",
+      "neteaseId": "2621105420",
+      "title": "アルビレオ（Albireo(天鹅座β星)）",
+      "artist": "ロクデナシ",
+      "duration": "3:27",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1472480890",
+      "neteaseId": "1472480890",
+      "title": "群青",
+      "artist": "YOASOBI",
+      "duration": "4:08",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "YOASOBI"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3352380866",
+      "neteaseId": "3352380866",
+      "title": "IRIS OUT",
+      "artist": "化步",
+      "duration": "2:36",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1907751324",
+      "neteaseId": "1907751324",
+      "title": "ARCADIA（世外桃源）",
+      "artist": "ヰ世界情緒",
+      "duration": "7:11",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "ヰ世界情緒",
+        "神椿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3363527827",
+      "neteaseId": "3363527827",
+      "title": "芽吹くとき（萌芽之时（TV动画《上伊那牡丹，醉姿如百合》片头曲））",
+      "artist": "yonige",
+      "duration": "3:39",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1895402047",
+      "neteaseId": "1895402047",
+      "title": "沃尔塔瓦河",
+      "artist": "捷克爱乐乐团",
+      "duration": "12:43",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1951665069",
+      "neteaseId": "1951665069",
+      "title": "17さいのうた。（17岁的歌）",
+      "artist": "『ユイカ』",
+      "duration": "5:09",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "803841",
+      "neteaseId": "803841",
+      "title": "シュプレヒコール（齐呼口号）",
+      "artist": "RADWIMPS",
+      "duration": "5:50",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2663187540",
+      "neteaseId": "2663187540",
+      "title": "维瓦尔第《四季》 “夏” 第三乐章 -  III.Presto",
+      "artist": "天之籁音乐",
+      "duration": "2:51",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3396545503",
+      "neteaseId": "3396545503",
+      "title": "Amore（爱 (TV动画《与你相恋到生命尽头》片头曲)）",
+      "artist": "ReoNa",
+      "duration": "4:37",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1409311773",
+      "neteaseId": "1409311773",
+      "title": "夜に駆ける（向夜晚奔去）",
+      "artist": "YOASOBI",
+      "duration": "4:21",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "YOASOBI"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "478303470",
+      "neteaseId": "478303470",
+      "title": "心做し（心理作用）",
+      "artist": "双笙（陈元汐）",
+      "duration": "4:28",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2714380979",
+      "neteaseId": "2714380979",
+      "title": "終着",
+      "artist": "ヰ世界情緒",
+      "duration": "4:01",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "ヰ世界情緒",
+        "神椿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1357953768",
+      "neteaseId": "1357953768",
+      "title": "だから僕は音楽を辞めた（所以我放弃了音乐）",
+      "artist": "ヨルシカ",
+      "duration": "4:02",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "夜鹿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3394786406",
+      "neteaseId": "3394786406",
+      "title": "空に免じて (feat. 初音ミク)（念及长空）",
+      "artist": "傘村トータ",
+      "duration": "4:33",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "VOCALOID",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2738977436",
+      "neteaseId": "2738977436",
+      "title": "マジック・メイド (feat. 重音テト)（魔法·女仆）",
+      "artist": "MIMI / 重音テト",
+      "duration": "2:39",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1441732503",
+      "neteaseId": "1441732503",
+      "title": "depacito 小提琴炫技版",
+      "artist": "林子安anviolin",
+      "duration": "3:50",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "17177209",
+      "neteaseId": "17177209",
+      "title": "Viva La Vida",
+      "artist": "Coldplay",
+      "duration": "4:02",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404944363",
+      "neteaseId": "3404944363",
+      "title": "life",
+      "artist": "",
+      "duration": "3:30",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": "life.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3404948303",
+      "neteaseId": "3404948303",
+      "title": "Sincerely - 紫罗兰永恒花园 OP Animenz钢琴版",
+      "artist": "",
+      "duration": "8:38",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "原声带",
+        "动画",
+        "日文"
+      ],
+      "localFile": "紫罗兰的永恒花园 「TRUE - Sincerely」 (Animenz arr.).mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "1296150836",
+      "neteaseId": "1296150836",
+      "title": "【大提琴】权力的游戏主题",
+      "artist": "CelloFox",
+      "duration": "3:30",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "25901790",
+      "neteaseId": "25901790",
+      "title": "Mozart Serenade No.13 in G, K.525 'Eine kleine Nachtmusik':I. Allegro（G大调第13号小提琴小夜曲，K.525-第1乐章）",
+      "artist": "Sir Colin Davis / Symphonieorchester des Bayerischen Rundfunks",
+      "duration": "6:07",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2656567752",
+      "neteaseId": "2656567752",
+      "title": "サイエンス (feat. 重音テト)（Science(科学)）",
+      "artist": "MIMI / 重音テト",
+      "duration": "3:08",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "506092035",
+      "neteaseId": "506092035",
+      "title": "The Spectre（幽魂）",
+      "artist": "Alan Walker",
+      "duration": "3:13",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404954343",
+      "neteaseId": "3404954343",
+      "title": "灯火里的中国",
+      "artist": "",
+      "duration": "4:09",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "华语"
+      ],
+      "localFile": "灯火里的中国.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "1316479227",
+      "neteaseId": "1316479227",
+      "title": "【星火行动】朝汐（泠鸢&双笙）",
+      "artist": "双笙（陈元汐） / 泠鸢yousa",
+      "duration": "4:53",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "中文神曲"
+      ],
+      "heart": true,
+      "tags": [
+        "华语流行",
+        "华语",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404949383",
+      "neteaseId": "3404949383",
+      "title": "波斯序曲",
+      "artist": "",
+      "duration": "8:10",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "管乐团"
+      ],
+      "localFile": "波斯序曲.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3404944507",
+      "neteaseId": "3404944507",
+      "title": "赤霞",
+      "artist": "",
+      "duration": "4:16",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": "赤霞.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "4049399",
+      "neteaseId": "4049399",
+      "title": "Hotel California (Live on MTV, 1994)（加州旅馆）",
+      "artist": "Eagles",
+      "duration": "7:12",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "396841",
+      "neteaseId": "396841",
+      "title": "拉德斯基进行曲",
+      "artist": "中国交响乐团",
+      "duration": "2:23",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2048604694",
+      "neteaseId": "2048604694",
+      "title": "花 feat. 花譜",
+      "artist": "Guiano / 花譜",
+      "duration": "3:28",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "花谱",
+        "神椿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "406730086",
+      "neteaseId": "406730086",
+      "title": "雷电波尔卡",
+      "artist": "Erich Kunzel",
+      "duration": "3:43",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404976796",
+      "neteaseId": "3404976796",
+      "title": "李子柒如愿",
+      "artist": "李子柒",
+      "duration": "2:52",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "华语"
+      ],
+      "localFile": "李子柒如愿.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "1458558",
+      "neteaseId": "1458558",
+      "title": "An der schönen blauen Donau, Op.314（《蓝色多瑙河》圆舞曲，作品 314）",
+      "artist": "Wiener Philharmoniker / Herbert von Karajan",
+      "duration": "10:18",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404967004",
+      "neteaseId": "3404967004",
+      "title": "卡农(可视化)",
+      "artist": "",
+      "duration": "4:56",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3404967061",
+      "neteaseId": "3404967061",
+      "title": "莫扎特《G小调第40号交响曲》(第一乐章)",
+      "artist": "",
+      "duration": "7:33",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": "莫扎特《G小调第40号交响曲》(第一乐章).mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3404967077",
+      "neteaseId": "3404967077",
+      "title": "帕格尼尼随想曲_第24号",
+      "artist": "",
+      "duration": "5:13",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": "帕格尼尼随想曲_第24号.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "1318133526",
+      "neteaseId": "1318133526",
+      "title": "Pirates of the Caribbean",
+      "artist": "2Cellos / Hans Zimmer",
+      "duration": "3:00",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "441566936",
+      "neteaseId": "441566936",
+      "title": "The Show Must Go On",
+      "artist": "Brian May / Roger Taylor / 2Cellos",
+      "duration": "4:39",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1437407732",
+      "neteaseId": "1437407732",
+      "title": "River Flows in You",
+      "artist": "HAUSER / London Symphony Orchestra / Robert Ziegler",
+      "duration": "3:00",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响",
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404976875",
+      "neteaseId": "3404976875",
+      "title": "千本樱(古筝)",
+      "artist": "",
+      "duration": "4:11",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "26096272",
+      "neteaseId": "26096272",
+      "title": "千本桜（千本樱）",
+      "artist": "黒うさP / 初音ミク",
+      "duration": "4:12",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3383669224",
+      "neteaseId": "3383669224",
+      "title": "エコーノイズ（回响噪鸣）",
+      "artist": "花譜",
+      "duration": "3:14",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "花谱",
+        "神椿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1394601255",
+      "neteaseId": "1394601255",
+      "title": "浮光 (The History)",
+      "artist": "Jannik",
+      "duration": "4:18",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2000845246",
+      "neteaseId": "2000845246",
+      "title": "归零",
+      "artist": "魔鬼花园（李安健）",
+      "duration": "1:55",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2703714",
+      "neteaseId": "2703714",
+      "title": "Violin Concerto in E Minor, Op. 64, MWV O14:I. Allegro molto appassionato（e小调第2号小提琴协奏曲，作品 64 - 第1乐章 非常热情的快板）",
+      "artist": "Hilary Hahn / Felix Mendelssohn-Bartholdy / Hugh Wolff / Oslo Philharmonic Orchestra / Oslo-Filharmonien",
+      "duration": "12:01",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1907751320",
+      "neteaseId": "1907751320",
+      "title": "シリウスの心臓（天狼星的心脏）",
+      "artist": "ヰ世界情緒",
+      "duration": "4:58",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "ヰ世界情緒",
+        "神椿",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1903401563",
+      "neteaseId": "1903401563",
+      "title": "Outer Wilds",
+      "artist": "Andrew Prahlow",
+      "duration": "2:26",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "Outer Wilds",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1903401484",
+      "neteaseId": "1903401484",
+      "title": "Timber Hearth（木炉星）",
+      "artist": "Andrew Prahlow",
+      "duration": "3:25",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "Outer Wilds",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "557581317",
+      "neteaseId": "557581317",
+      "title": "準透明少年（准透明少年）",
+      "artist": "ヨルシカ",
+      "duration": "4:41",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "夜鹿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "557579321",
+      "neteaseId": "557579321",
+      "title": "ただ君に晴れ（仅予你的晴天）",
+      "artist": "ヨルシカ",
+      "duration": "3:18",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "夜鹿",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "557581315",
+      "neteaseId": "557581315",
+      "title": "ヒッチコック（希区柯克 Hitchcock）",
+      "artist": "ヨルシカ",
+      "duration": "3:42",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "夜鹿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "557581314",
+      "neteaseId": "557581314",
+      "title": "負け犬にアンコールはいらない（败犬不需要安可）",
+      "artist": "ヨルシカ",
+      "duration": "3:54",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "夜鹿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1853168586",
+      "neteaseId": "1853168586",
+      "title": "Boarder（寄宿生）",
+      "artist": "Cinematic Music",
+      "duration": "2:50",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "dvorak-op95-karajan",
+      "title": "德沃夏克第九交响曲《自新大陆》",
+      "artist": "Herbert von Karajan / Berliner Philharmoniker",
+      "duration": "41:54",
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "thoughts": "",
+      "movements": [
+        {
+          "movement": 1,
+          "id": "33638483",
+          "neteaseId": "33638483",
+          "title": "Symphony No.9 in E minor, Op.95 \"From the New World\": I.Adagio - Allegro molto（e小调第9号交响曲，作品 95 - 第1乐章 柔板“自新大陆”）",
+          "artist": "Herbert von Karajan / Berliner Philharmoniker",
+          "duration": "9:21",
+          "sourceLists": [
+            "古典与交响"
+          ],
+          "heart": false,
+          "tags": [
+            "古典、交响"
+          ],
+          "localFile": null,
+          "thoughts": ""
+        },
+        {
+          "movement": 2,
+          "id": "33638484",
+          "neteaseId": "33638484",
+          "title": "Symphony No.9 in E minor, Op.95 \"From the New World\": II.Largo（e小调第9号交响曲，作品 95 - 第2乐章 广板“自新大陆”）",
+          "artist": "Herbert von Karajan / Berliner Philharmoniker",
+          "duration": "13:10",
+          "sourceLists": [
+            "我喜欢的音乐",
+            "古典与交响"
+          ],
+          "heart": true,
+          "tags": [
+            "古典、交响"
+          ],
+          "localFile": null,
+          "thoughts": ""
+        },
+        {
+          "movement": 3,
+          "id": "33638485",
+          "neteaseId": "33638485",
+          "title": "Symphony No.9 in E minor, Op.95 \"From the New World\": III.Scherzo (Molto vivace)（e小调第9号交响曲，作品 95 - 第3乐章“自新大陆”）",
+          "artist": "Herbert von Karajan / Berliner Philharmoniker",
+          "duration": "8:17",
+          "sourceLists": [
+            "古典与交响"
+          ],
+          "heart": false,
+          "tags": [
+            "古典、交响"
+          ],
+          "localFile": null,
+          "thoughts": ""
+        },
+        {
+          "movement": 4,
+          "id": "33638486",
+          "neteaseId": "33638486",
+          "title": "Symphony No.9 in E minor, Op.95 \"From the New World\": IV.Allegro con fuoco（e小调第9号交响曲，作品 95 - 第4乐章 火热的快板“自新世界”）",
+          "artist": "Herbert von Karajan / Berliner Philharmoniker",
+          "duration": "11:06",
+          "sourceLists": [
+            "我喜欢的音乐",
+            "古典与交响"
+          ],
+          "heart": true,
+          "tags": [
+            "古典、交响"
+          ],
+          "localFile": null,
+          "thoughts": ""
+        }
+      ]
+    },
+    {
+      "id": "532776373",
+      "neteaseId": "532776373",
+      "title": "only my railgun",
+      "artist": "fripSide",
+      "duration": "4:14",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "22677560",
+      "neteaseId": "22677560",
+      "title": "Last Night,Good Night",
+      "artist": "livetune / 初音ミク",
+      "duration": "6:24",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "435592218",
+      "neteaseId": "435592218",
+      "title": "威风堂堂进行曲",
+      "artist": "Edward Elgar",
+      "duration": "6:02",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1818731473",
+      "neteaseId": "1818731473",
+      "title": "贝多芬第七交响曲 (张国勇指挥上海交响乐团)",
+      "artist": "上海交响乐团",
+      "duration": "38:53",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1818731472",
+      "neteaseId": "1818731472",
+      "title": "贝多芬第六交响曲 (余隆指挥上海交响乐团)",
+      "artist": "上海交响乐团",
+      "duration": "40:54",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404954547",
+      "neteaseId": "3404954547",
+      "title": "向着雨的出口",
+      "artist": "",
+      "duration": "1:48",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "原声带",
+        "动画",
+        "日文",
+        "轻音乐",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3404945294",
+      "neteaseId": "3404945294",
+      "title": "OuterWilds_Traveler's Encore(尤克里里)",
+      "artist": "",
+      "duration": "4:01",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "Outer Wilds",
+        "原声带",
+        "轻音乐"
+      ],
+      "localFile": "OuterWilds_Traveler's Encore(尤克里里).mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3404967198",
+      "neteaseId": "3404967198",
+      "title": "云海鸣（爱之光）",
+      "artist": "",
+      "duration": "5:43",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "纯音乐收藏"
+      ],
+      "heart": true,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": "云海鸣（爱之光）.mp3",
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3393508712",
+      "neteaseId": "3393508712",
+      "title": "ミュージック (feat. 可不)（音乐）",
+      "artist": "MIMI / 可不",
+      "duration": "2:31",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2679308057",
+      "neteaseId": "2679308057",
+      "title": "いのちの名前（生命之名）",
+      "artist": "ヰ世界情緒",
+      "duration": "3:50",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "日文"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "ヰ世界情緒",
+        "神椿",
+        "原声带",
+        "动画",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "480353",
+      "neteaseId": "480353",
+      "title": "いつも何度でも（永远同在）",
+      "artist": "宗次郎",
+      "duration": "3:18",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "原声带",
+        "动画",
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3327968863",
+      "neteaseId": "3327968863",
+      "title": "あのね（Connect the World）",
+      "artist": "ナナツカゼ",
+      "duration": "3:19",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "日文",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2671812705",
+      "neteaseId": "2671812705",
+      "title": "反乌托邦",
+      "artist": "乌托邦P",
+      "duration": "2:32",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "电子音乐",
+        "华语",
+        "音乐万年历"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "422073515",
+      "neteaseId": "422073515",
+      "title": "Violin Concerto in D Major, Op. 61:I. Allegro, ma non troppo（D大调小提琴协奏曲，作品 61 - 第1乐章 不过分的快板）",
+      "artist": "Jascha Heifetz / Ludwig van Beethoven / Boston Symphony Orchestra / Charles Münch",
+      "duration": "20:39",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1903401546",
+      "neteaseId": "1903401546",
+      "title": "End Times",
+      "artist": "Andrew Prahlow",
+      "duration": "1:58",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "Outer Wilds",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1818731499",
+      "neteaseId": "1818731499",
+      "title": "贝多芬第三交响曲 (余隆指挥上海交响乐团)",
+      "artist": "上海交响乐团",
+      "duration": "52:11",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "418602088",
+      "neteaseId": "418602088",
+      "title": "Nevada（内华达）",
+      "artist": "Vicetone / Cozi Zuehlsdorff",
+      "duration": "3:28",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "其他语言"
+      ],
+      "heart": true,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1818734231",
+      "neteaseId": "1818734231",
+      "title": "贝多芬第九交响曲 (余隆指挥上海交响乐团)",
+      "artist": "上海交响乐团",
+      "duration": "60:47",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1818734224",
+      "neteaseId": "1818734224",
+      "title": "贝多芬第五交响曲 (陈燮阳指挥上海交响乐团)",
+      "artist": "上海交响乐团",
+      "duration": "30:17",
+      "sourceLists": [
+        "我喜欢的音乐",
+        "古典与交响"
+      ],
+      "heart": true,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1464845040",
+      "neteaseId": "1464845040",
+      "title": "战殇-The War",
+      "artist": "猎豹游戏-Cheetah Mobile Games",
+      "duration": "2:02",
+      "sourceLists": [
+        "我喜欢的音乐"
+      ],
+      "heart": true,
+      "tags": [
+        "CheetaMobile",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2697656415",
+      "neteaseId": "2697656415",
+      "title": "亲爱的你啊",
+      "artist": "任素汐",
+      "duration": "3:55",
+      "sourceLists": [
+        "中文神曲"
+      ],
+      "heart": false,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1941629582",
+      "neteaseId": "1941629582",
+      "title": "有我",
+      "artist": "周深",
+      "duration": "4:03",
+      "sourceLists": [
+        "中文神曲"
+      ],
+      "heart": false,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "65642",
+      "neteaseId": "65642",
+      "title": "一生何求",
+      "artist": "陈百强",
+      "duration": "4:48",
+      "sourceLists": [
+        "中文神曲"
+      ],
+      "heart": false,
+      "tags": [
+        "粤语",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2146182787",
+      "neteaseId": "2146182787",
+      "title": "黎明前的黑暗",
+      "artist": "Angela",
+      "duration": "2:15",
+      "sourceLists": [
+        "中文神曲"
+      ],
+      "heart": false,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2161934816",
+      "neteaseId": "2161934816",
+      "title": "向阳而生",
+      "artist": "华晨宇",
+      "duration": "11:42",
+      "sourceLists": [
+        "中文神曲"
+      ],
+      "heart": false,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2666902718",
+      "neteaseId": "2666902718",
+      "title": "未完成秋天（feat.星尘）",
+      "artist": "乌托邦P",
+      "duration": "2:41",
+      "sourceLists": [
+        "中文神曲"
+      ],
+      "heart": false,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404952430",
+      "neteaseId": "3404952430",
+      "title": "黎明前的黑暗",
+      "artist": "",
+      "duration": "2:15",
+      "sourceLists": [
+        "中文神曲"
+      ],
+      "heart": false,
+      "tags": [
+        "华语流行",
+        "华语"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "32835377",
+      "neteaseId": "32835377",
+      "title": "Reality（现实）",
+      "artist": "Lost Frequencies / Janieck",
+      "duration": "2:39",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "4224657",
+      "neteaseId": "4224657",
+      "title": "Apologize",
+      "artist": "OneRepublic",
+      "duration": "3:28",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "4172700",
+      "neteaseId": "4172700",
+      "title": "Payphone",
+      "artist": "Maroon 5 / Wiz Khalifa",
+      "duration": "3:52",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "461046384",
+      "neteaseId": "461046384",
+      "title": "The Crying Solo",
+      "artist": "Della",
+      "duration": "3:32",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404944490",
+      "neteaseId": "3404944490",
+      "title": "不要告诉妈妈，我在巴赫穆特",
+      "artist": "",
+      "duration": "2:54",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "俄语与东欧",
+        "World"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "3404949629",
+      "neteaseId": "3404949629",
+      "title": "夜后咏叹调_魔笛",
+      "artist": "",
+      "duration": "3:08",
+      "sourceLists": [
+        "其他语言",
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "21935138",
+      "neteaseId": "21935138",
+      "title": "Edelweiss（雪绒花）",
+      "artist": "The Innocence Mission",
+      "duration": "2:16",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "28411642",
+      "neteaseId": "28411642",
+      "title": "Shadow of the Sun",
+      "artist": "Max Elto",
+      "duration": "2:25",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "496869523",
+      "neteaseId": "496869523",
+      "title": "Without You",
+      "artist": "Avicii / Sandro Cavazza",
+      "duration": "3:01",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1395826900",
+      "neteaseId": "1395826900",
+      "title": "I really ∞（翻自 Carly Rae Jepsen）",
+      "artist": "warma",
+      "duration": "2:15",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "405485737",
+      "neteaseId": "405485737",
+      "title": "Try Everything",
+      "artist": "Shakira",
+      "duration": "3:16",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1496089152",
+      "neteaseId": "1496089152",
+      "title": "I Really Want to Stay at Your House",
+      "artist": "Rosa Walton / Hallie Coggins",
+      "duration": "4:06",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "25657526",
+      "neteaseId": "25657526",
+      "title": "Catch My Breath",
+      "artist": "Kelly Clarkson",
+      "duration": "4:10",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "506196018",
+      "neteaseId": "506196018",
+      "title": "Legends Never Die",
+      "artist": "英雄联盟 / Against the Current",
+      "duration": "3:55",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1387559099",
+      "neteaseId": "1387559099",
+      "title": "Play",
+      "artist": "K-391 / Alan Walker / Tungevaag / Mangoo",
+      "duration": "2:47",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2743659999",
+      "neteaseId": "2743659999",
+      "title": "Without You",
+      "artist": "Appleby",
+      "duration": "2:49",
+      "sourceLists": [
+        "其他语言"
+      ],
+      "heart": false,
+      "tags": [
+        "欧美流行",
+        "World",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "39227637",
+      "neteaseId": "39227637",
+      "title": "Battle Against A True Hero（和真正的英雄战斗）",
+      "artist": "Toby Fox",
+      "duration": "2:36",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "Undertale",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "39227624",
+      "neteaseId": "39227624",
+      "title": "Undertale（传说之下）",
+      "artist": "Toby Fox",
+      "duration": "6:21",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "Undertale",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "39224640",
+      "neteaseId": "39224640",
+      "title": "CORE（核心）",
+      "artist": "Toby Fox",
+      "duration": "2:46",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "Undertale",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1479543416",
+      "neteaseId": "1479543416",
+      "title": "A Little Story（小故事）",
+      "artist": "Valentin",
+      "duration": "3:24",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2086315090",
+      "neteaseId": "2086315090",
+      "title": "DESIRE",
+      "artist": "Tony Ann",
+      "duration": "4:05",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "29999478",
+      "neteaseId": "29999478",
+      "title": "七剑战歌（Seven Swords'victory）",
+      "artist": "川井憲次",
+      "duration": "6:04",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404961994",
+      "neteaseId": "3404961994",
+      "title": "pipedream",
+      "artist": "",
+      "duration": "3:23",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "电子音乐"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "442760",
+      "neteaseId": "442760",
+      "title": "月光の雲海（月光下的云海）",
+      "artist": "久石譲",
+      "duration": "2:33",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "原声带",
+        "动画",
+        "日文",
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "557584330",
+      "neteaseId": "557584330",
+      "title": "前世",
+      "artist": "ヨルシカ",
+      "duration": "1:19",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "夜鹿",
+        "日文",
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404948633",
+      "neteaseId": "3404948633",
+      "title": "攀登者",
+      "artist": "",
+      "duration": "2:45",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "原声带"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "2663369190",
+      "neteaseId": "2663369190",
+      "title": "12 Etudes, Op. 10:No. 5 in G-Flat Major \"Black Keys\"",
+      "artist": "YUNDI",
+      "duration": "1:47",
+      "sourceLists": [
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404944546",
+      "neteaseId": "3404944546",
+      "title": "风的旅程",
+      "artist": "",
+      "duration": "3:59",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "1464843129",
+      "neteaseId": "1464843129",
+      "title": "秋天-The Autumn",
+      "artist": "猎豹游戏-Cheetah Mobile Games",
+      "duration": "1:38",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "CheetaMobile",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "557581318",
+      "neteaseId": "557581318",
+      "title": "夏、バス停、君を待つ（夏日、巴士站、静待你的身影）",
+      "artist": "ヨルシカ",
+      "duration": "1:56",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "夜鹿",
+        "日文",
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1953828422",
+      "neteaseId": "1953828422",
+      "title": "账号已注销（小提琴版）",
+      "artist": "Strictlyviolin荀博 / 王朝",
+      "duration": "2:09",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "26625301",
+      "neteaseId": "26625301",
+      "title": "Pacific Rim (feat. Tom Morello)",
+      "artist": "Ramin Djawadi / Tom Morello",
+      "duration": "4:55",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1489566",
+      "neteaseId": "1489566",
+      "title": "Theme From Schindler's List",
+      "artist": "John Williams",
+      "duration": "4:15",
+      "sourceLists": [
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2043164658",
+      "neteaseId": "2043164658",
+      "title": "Singularity at 2.64e+6 BPM",
+      "artist": "Kobaryo",
+      "duration": "3:47",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "电子音乐",
+        "原声带",
+        "Phigros"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "402073046",
+      "neteaseId": "402073046",
+      "title": "Last Reunion（最后的重逢）",
+      "artist": "Peter Roe",
+      "duration": "4:33",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "41630480",
+      "neteaseId": "41630480",
+      "title": "Liberators（解放者）",
+      "artist": "Epic Score",
+      "duration": "2:36",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "28283137",
+      "neteaseId": "28283137",
+      "title": "Rise - Epic Music",
+      "artist": "John Dreamer",
+      "duration": "2:18",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3421798678",
+      "neteaseId": "3421798678",
+      "title": "息 序",
+      "artist": "赵桐",
+      "duration": "1:32",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "26484066",
+      "neteaseId": "26484066",
+      "title": "Experience",
+      "artist": "Ludovico Einaudi",
+      "duration": "5:16",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "501468000",
+      "neteaseId": "501468000",
+      "title": "Sacred Play Secret Place（神圣的游戏秘密场所）",
+      "artist": "Matryoshka",
+      "duration": "5:17",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "29734857",
+      "neteaseId": "29734857",
+      "title": "Cornfield Chase（原野追逐）",
+      "artist": "Hans Zimmer",
+      "duration": "2:06",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1934213146",
+      "neteaseId": "1934213146",
+      "title": "独角",
+      "artist": "UnicornPhantom",
+      "duration": "3:01",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1930226368",
+      "neteaseId": "1930226368",
+      "title": "Summer Ghost（夏日幽灵）",
+      "artist": "小瀬村晶",
+      "duration": "2:16",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1811961337",
+      "neteaseId": "1811961337",
+      "title": "Igallta",
+      "artist": "Se-U-Ra",
+      "duration": "2:02",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "Phigros",
+        "原声带",
+        "电子音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1418812391",
+      "neteaseId": "1418812391",
+      "title": "Sea, You&Me",
+      "artist": "VISUAL ARTS",
+      "duration": "5:16",
+      "sourceLists": [
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响",
+        "原声带"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "26908739",
+      "neteaseId": "26908739",
+      "title": "Variations On The Canon By Pachelbel（卡农）",
+      "artist": "George Winston",
+      "duration": "5:23",
+      "sourceLists": [
+        "纯音乐收藏"
+      ],
+      "heart": false,
+      "tags": [
+        "轻音乐"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1778976",
+      "neteaseId": "1778976",
+      "title": "Prelude in C major BWV 846（C大调第1号前奏曲，BWV 846）",
+      "artist": "Maurizio Pollini",
+      "duration": "1:52",
+      "sourceLists": [
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "25830167",
+      "neteaseId": "25830167",
+      "title": "晨曲",
+      "artist": "Edvard Grieg",
+      "duration": "4:15",
+      "sourceLists": [
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1696373",
+      "neteaseId": "1696373",
+      "title": "Croatian Rhapsody (Arr. Bratos & Kazinoti)（克罗地亚狂想曲）",
+      "artist": "Craig Pruess / Dragan Bmas / Hrvoje 'Cacique' Rupcic / Lidija Horvat Dunjko / Maksim Mrvica / Nikša Bratoš / Remi Kazinoti / Tonci Huljic / Zdravko 'Barbo' Tabain / Kresimir Tomec",
+      "duration": "3:32",
+      "sourceLists": [
+        "纯音乐收藏",
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "elgar-op85-dupre",
+      "title": "埃尔加 E 小调大提琴协奏曲（选段）",
+      "artist": "Jacqueline du Pré / London Symphony Orchestra / Sir John Barbirolli",
+      "duration": "12:29",
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "thoughts": "",
+      "movements": [
+        {
+          "movement": 1,
+          "id": "2865586",
+          "neteaseId": "2865586",
+          "title": "Cello Concerto in E minor, Op. 85 I. Adagio - Moderato（e小调大提琴协奏曲，作品 85 - 第1乐章 柔板）",
+          "artist": "Jacqueline du Pré / London Symphony Orchestra / Sir John Barbirolli",
+          "duration": "7:58",
+          "sourceLists": [
+            "古典与交响"
+          ],
+          "heart": false,
+          "tags": [
+            "古典、交响"
+          ],
+          "localFile": null,
+          "thoughts": ""
+        },
+        {
+          "movement": 2,
+          "id": "2865589",
+          "neteaseId": "2865589",
+          "title": "Cello Concerto in E minor, Op. 85 II. Lento - Allegro molto（e小调大提琴协奏曲，作品 85 - 第2乐章 慢板）",
+          "artist": "Jacqueline du Pré / London Symphony Orchestra / Sir John Barbirolli",
+          "duration": "4:31",
+          "sourceLists": [
+            "古典与交响"
+          ],
+          "heart": false,
+          "tags": [
+            "古典、交响"
+          ],
+          "localFile": null,
+          "thoughts": ""
+        }
+      ]
+    },
+    {
+      "id": "419485788",
+      "neteaseId": "419485788",
+      "title": "施特劳斯家族：春之声圆舞曲",
+      "artist": "中国交响乐团",
+      "duration": "6:11",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "25842623",
+      "neteaseId": "25842623",
+      "title": "Sonata No. 8 in C Minor, Op. 13, \"Pathétique\": III. Rondo: Allegro（c小调第8号钢琴奏鸣曲，作品 13 - 第3乐章 快板“悲怆”）",
+      "artist": "Arthur Rubinstein",
+      "duration": "4:51",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "22265631",
+      "neteaseId": "22265631",
+      "title": "Toccata et Fugue en ré mineur BWV 565（d小调托卡塔与赋格，BWV565）",
+      "artist": "Lionel Rogg",
+      "duration": "8:20",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "29750838",
+      "neteaseId": "29750838",
+      "title": "Ouverture solennelle \"1812 \" Op.49（1812序曲，作品 49）",
+      "artist": "Minnesota Orchestra / Antal Doráti / University Of Minnesota Brass Band",
+      "duration": "14:49",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1468889405",
+      "neteaseId": "1468889405",
+      "title": "Eccles: Sonata in G Minor: I. Largo",
+      "artist": "Mark Morton",
+      "duration": "3:00",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2663190280",
+      "neteaseId": "2663190280",
+      "title": "维瓦尔第《四季》 “冬” 第一乐章 -   I. Allegro non molto",
+      "artist": "天之籁音乐",
+      "duration": "3:43",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2123686",
+      "neteaseId": "2123686",
+      "title": "The Four Seasons, Violin Concerto in E Major, Op. 8 No. 1, RV 269 \"Spring\":I. Allegro（E大调第1号小提琴协奏曲，作品 8 - 第1乐章 快板“春”）",
+      "artist": "Anne-Sophie Mutter / Herbert von Karajan / Peter Alward / Wiener Philharmoniker",
+      "duration": "3:18",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "396827",
+      "neteaseId": "396827",
+      "title": "《卡门》序曲",
+      "artist": "中国交响乐团",
+      "duration": "2:16",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1912609919",
+      "neteaseId": "1912609919",
+      "title": "肖斯塔科维奇：第二圆舞曲，选自《第二爵士组曲》",
+      "artist": "上海交响乐团",
+      "duration": "3:59",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "122672",
+      "neteaseId": "122672",
+      "title": "梁祝（The Butterfly Lovers Violin Concerto）",
+      "artist": "吕思清",
+      "duration": "26:18",
+      "sourceLists": [
+        "古典与交响"
+      ],
+      "heart": false,
+      "tags": [
+        "古典、交响"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1958689637",
+      "neteaseId": "1958689637",
+      "title": "風色Letter（风色信）",
+      "artist": "水瀬いのり",
+      "duration": "4:38",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "32317208",
+      "neteaseId": "32317208",
+      "title": "僕らの手には何もないけど、（尽管我们手中空无一物）",
+      "artist": "RAM WIRE",
+      "duration": "4:12",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2065281614",
+      "neteaseId": "2065281614",
+      "title": "風のたより（信风）",
+      "artist": "tayori",
+      "duration": "4:00",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1905586708",
+      "neteaseId": "1905586708",
+      "title": "ただ声一つ（只想说一声）",
+      "artist": "ロクデナシ / MIMI",
+      "duration": "2:41",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1996929972",
+      "neteaseId": "1996929972",
+      "title": "可愛くてごめん（这么可爱真是抱歉）",
+      "artist": "HoneyWorks / 早見沙織",
+      "duration": "3:39",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "812400",
+      "neteaseId": "812400",
+      "title": "PLANET",
+      "artist": "ラムジ",
+      "duration": "4:03",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2617286665",
+      "neteaseId": "2617286665",
+      "title": "消えない温度（不会消失的温度）",
+      "artist": "Kotoha",
+      "duration": "2:53",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "39443782",
+      "neteaseId": "39443782",
+      "title": "君色に染まる（染上你的颜色）",
+      "artist": "西沢さんP / GUMI",
+      "duration": "3:14",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1972641406",
+      "neteaseId": "1972641406",
+      "title": "忘れじの言の葉 (feat. 安次嶺希和子) [2022]（难以忘却的话语）",
+      "artist": "未来古代楽団 / 安次嶺希和子",
+      "duration": "3:58",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3429614995",
+      "neteaseId": "3429614995",
+      "title": "スターチス（永恒不变的爱）",
+      "artist": "瀬戸麻沙美 / 石川由依",
+      "duration": "3:17",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2116719047",
+      "neteaseId": "2116719047",
+      "title": "夢遊",
+      "artist": "tayori",
+      "duration": "3:19",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2088204761",
+      "neteaseId": "2088204761",
+      "title": "Chronicle A（编年史A）",
+      "artist": "Empty old City",
+      "duration": "3:02",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "26124988",
+      "neteaseId": "26124988",
+      "title": "ロストワンの号哭（Lost one的号哭 / 迷失者的号哭）",
+      "artist": "Neru / 鏡音リン",
+      "duration": "3:37",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3343242821",
+      "neteaseId": "3343242821",
+      "title": "四面楚歌",
+      "artist": "ナナツカゼ",
+      "duration": "3:43",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1841369002",
+      "neteaseId": "1841369002",
+      "title": "廻廻奇谭-OkadaTakuya（岡田拓也）",
+      "artist": "Vicky 黎偉棋",
+      "duration": "4:11",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3417930315",
+      "neteaseId": "3417930315",
+      "title": "シンカロン / 重音テトSV",
+      "artist": "重音テト / りぼっこ",
+      "duration": "3:38",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3404967119",
+      "neteaseId": "3404967119",
+      "title": "天空之城",
+      "artist": "",
+      "duration": "4:56",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "cloudOnly": true,
+      "thoughts": ""
+    },
+    {
+      "id": "2091087128",
+      "neteaseId": "2091087128",
+      "title": "そらごと（虚言）",
+      "artist": "rinri / 鳴花ヒメ",
+      "duration": "2:09",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "534065323",
+      "neteaseId": "534065323",
+      "title": "Sincerely",
+      "artist": "TRUE",
+      "duration": "4:35",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2700788167",
+      "neteaseId": "2700788167",
+      "title": "臙脂 ft. 重音テト（胭脂）",
+      "artist": "bk / 重音テト",
+      "duration": "2:40",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3374317617",
+      "neteaseId": "3374317617",
+      "title": "手のひらに残して",
+      "artist": "楓 / 宮舞モカ",
+      "duration": "3:32",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3447152026",
+      "neteaseId": "3447152026",
+      "title": "風の名前 (feat. ヰ世界情緒)",
+      "artist": "MIMI / ヰ世界情緒",
+      "duration": "3:35",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "ヰ世界情緒",
+        "神椿",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1962120904",
+      "neteaseId": "1962120904",
+      "title": "曇り空の向こうは晴れている（阴云彼端 晴空依然）",
+      "artist": "22/7",
+      "duration": "4:55",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "26209670",
+      "neteaseId": "26209670",
+      "title": "今、歩き出す君へ。（献给此刻迈步前行的你）",
+      "artist": "Ceui",
+      "duration": "4:39",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2659686277",
+      "neteaseId": "2659686277",
+      "title": "明日の私に幸あれ（愿明日的我可以幸福）",
+      "artist": "七音阿卡莉",
+      "duration": "3:35",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1870469768",
+      "neteaseId": "1870469768",
+      "title": "老人と海（老人与海）",
+      "artist": "ヨルシカ",
+      "duration": "4:15",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "夜鹿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2053002545",
+      "neteaseId": "2053002545",
+      "title": "スピカ（sipica（室女座α星/角宿一））",
+      "artist": "ロクデナシ",
+      "duration": "2:45",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1856722728",
+      "neteaseId": "1856722728",
+      "title": "好きだから。（因为喜欢你。）",
+      "artist": "『ユイカ』",
+      "duration": "4:58",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "33367332",
+      "neteaseId": "33367332",
+      "title": "もうじき夏が終わるから（因为夏日将终）",
+      "artist": "n-buna / 初音ミク",
+      "duration": "5:12",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1840862630",
+      "neteaseId": "1840862630",
+      "title": "もう少しだけ（再多一点）",
+      "artist": "YOASOBI",
+      "duration": "3:38",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "YOASOBI"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "29307041",
+      "neteaseId": "29307041",
+      "title": "aLIEz",
+      "artist": "瑞葵(mizuki) / SawanoHiroyuki[nZk]",
+      "duration": "4:28",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2160017684",
+      "neteaseId": "2160017684",
+      "title": "カーテンコール (feat. CONA)（谢幕）",
+      "artist": "CONA / 吐息",
+      "duration": "2:21",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1999253939",
+      "neteaseId": "1999253939",
+      "title": "ハナタバ（花束）",
+      "artist": "MIMI / 可不",
+      "duration": "2:30",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2676696647",
+      "neteaseId": "2676696647",
+      "title": "ゆりかご（摇篮）",
+      "artist": "神椿市協奏中。",
+      "duration": "2:25",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3420253905",
+      "neteaseId": "3420253905",
+      "title": "ひとひらの恋 (feat. 七夜月奏)（一瓣爱恋）",
+      "artist": "MIMI / 七夜月奏",
+      "duration": "3:23",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "MIMI",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1428153831",
+      "neteaseId": "1428153831",
+      "title": "夜行（Night Journey）",
+      "artist": "ヨルシカ",
+      "duration": "3:23",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "夜鹿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "33367345",
+      "neteaseId": "33367345",
+      "title": "夜明けと蛍（黎明与萤火）",
+      "artist": "n-buna / 初音ミク",
+      "duration": "5:08",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "VOCALOID"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "1984758339",
+      "neteaseId": "1984758339",
+      "title": "すずめ feat.十明（铃芽）",
+      "artist": "RADWIMPS / 十明",
+      "duration": "3:56",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2026787178",
+      "neteaseId": "2026787178",
+      "title": "それを世界と言うんだね（原来这就是所谓的世界）",
+      "artist": "花譜",
+      "duration": "3:59",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "花谱",
+        "神椿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2626007078",
+      "neteaseId": "2626007078",
+      "title": "ういこうせん（羽衣工船）",
+      "artist": "しぐれうい",
+      "duration": "4:25",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "557583335",
+      "neteaseId": "557583335",
+      "title": "爆弾魔（炸弹魔）",
+      "artist": "ヨルシカ",
+      "duration": "3:37",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "夜鹿"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "28151022",
+      "neteaseId": "28151022",
+      "title": "鳥の詩（鸟之诗）",
+      "artist": "Lia / 麻枝准 / 折戸伸治 / VISUAL ARTS / Key",
+      "duration": "6:08",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文",
+        "原声带",
+        "动画"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "2637737556",
+      "neteaseId": "2637737556",
+      "title": "空飛ぶ猫（翱翔天际的猫）",
+      "artist": "ナナツカゼ",
+      "duration": "3:14",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    },
+    {
+      "id": "3383668637",
+      "neteaseId": "3383668637",
+      "title": "五月猫",
+      "artist": "ナナツカゼ",
+      "duration": "3:27",
+      "sourceLists": [
+        "日文"
+      ],
+      "heart": false,
+      "tags": [
+        "日文"
+      ],
+      "localFile": null,
+      "thoughts": ""
+    }
+  ]
+}

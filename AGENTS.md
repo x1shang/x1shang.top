@@ -8,7 +8,7 @@
 | --- | --- |
 | 文章、断言、学术、友链、关于页 | `content/`，字段见 [内容指南](content/README.md) |
 | 摄影 | `inbox/photos/` 原图及 sidecar，见 [摄影指南](inbox/photos/README.md) |
-| 音乐 | `assets/music/` 下的音频、元数据和歌词 |
+| 音乐 | `content/music.json` 曲库配置与 `assets/music/` 音频/歌词（自动状态缓存在 `tools/netease-cache.json`） |
 | 界面 | `index.html`、`style.css`、`app.js`、`render.js`、`translations.js` |
 | 构建和验收 | `tools/`，入口见 [工具指南](tools/README.md) |
 

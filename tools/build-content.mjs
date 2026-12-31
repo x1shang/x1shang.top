@@ -14,9 +14,8 @@
  *   content/notes/**      笔记     同上；额外认 .py .json .yaml .m 等纯文本（详情页原样展示，不做高亮）
  *   content/friends/**    友链（站长手写，直接算已通过）
  *   content/about.md      关于页正文
- *   assets/music/**       音乐     .mp3 .wav .m4a .ogg .opus .flac（同名 .lrc 作歌词，.md/.json 作元数据）
- *   assets/music/**       网易云曲目  只写 netease: <歌曲ID> 的 .md/.json（没有同名音频文件的那种）；
- *                                   元数据 / 歌词 / 有没有直链由 tools/fetch-netease.mjs 在构建期抓一次
+ *   content/music.json    统一音乐曲库（标签树、红心、万年历、多乐章、thoughts 与本地音频引用）
+ *   assets/music/**       本地音频文件与可选同名 .lrc 歌词；网易云状态与歌词缓存在 tools/netease-cache.json
  *   assets/photos/manifest.json    照片流水线产物
  *
  * 输出：
@@ -30,7 +29,7 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { resolveNetease, outerUrl, isSongId } from './fetch-netease.mjs';
+import { resolveNetease, readCache, outerUrl, isSongId, CACHE_FILE as NETEASE_CACHE_FILE } from './fetch-netease.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 const argv = process.argv.slice(2);
@@ -203,9 +202,235 @@ function firstLine(body) {
   return '';
 }
 
-/* ------------------------------------------------------------------ 音乐 */
+/* ------------------------------------------------------------------ 音乐（统一曲库 content/music.json + 缓存 tools/netease-cache.json） */
 
-async function collectMusic(dir) {
+function parseDurationSec(text, durationMs = 0) {
+  const m = String(text || '').trim().match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/);
+  if (m) {
+    if (m[3] != null) return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+    return Number(m[1]) * 60 + Number(m[2]);
+  }
+  const ms = Number(durationMs);
+  return Number.isFinite(ms) && ms > 0 ? Math.round(ms / 1000) : 0;
+}
+
+function formatDuration(sec) {
+  const total = Math.max(0, Math.round(Number(sec) || 0));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function resolveLocalPath(localFile) {
+  if (!localFile) return '';
+  const cleaned = String(localFile).replace(/\\/g, '/').replace(/^\/+/, '');
+  return cleaned.startsWith('assets/music/') ? cleaned : `assets/music/${cleaned}`;
+}
+
+async function readLocalLyrics(relAudioPath) {
+  if (!relAudioPath) return '';
+  const abs = path.join(ROOT, relAudioPath);
+  const stem = abs.slice(0, -path.extname(abs).length);
+  const lrcFile = `${stem}.lrc`;
+  if (!existsSync(lrcFile)) return '';
+  try { return await readFile(lrcFile, 'utf8'); } catch { return ''; }
+}
+
+async function collectMusicCatalog() {
+  const catalogFile = path.join(ROOT, 'content/music.json');
+  if (!existsSync(catalogFile)) return null;
+
+  const catalog = JSON.parse(await readFile(catalogFile, 'utf8'));
+  const rawTracks = Array.isArray(catalog.tracks) ? catalog.tracks : [];
+  const rawTags = Array.isArray(catalog.tags) ? catalog.tags : [];
+  const rawCalendar = Array.isArray(catalog.calendar) ? catalog.calendar : [];
+
+  // 收集所有非纯云盘的网易云 ID；若缓存中缺条目，构建期自动按需补抓（尊重 NETEASE_SKIP=1）
+  const neededNeteaseIds = [];
+  const seenNid = new Set();
+  const collectNid = (item) => {
+    if (!item || item.cloudOnly === true) return;
+    const nid = String(item.neteaseId ?? (isSongId(item.id) ? item.id : '')).trim();
+    if (isSongId(nid) && !seenNid.has(nid)) {
+      seenNid.add(nid);
+      neededNeteaseIds.push(nid);
+    }
+  };
+  for (const w of rawTracks) {
+    if (Array.isArray(w.movements) && w.movements.length) w.movements.forEach(collectNid);
+    else collectNid(w);
+  }
+
+  let cache = await readCache(NETEASE_CACHE_FILE);
+  const missingFromCache = neededNeteaseIds.filter((id) => !cache.songs[id] || typeof cache.songs[id].playable !== 'boolean');
+  if (missingFromCache.length) {
+    const resolved = await resolveNetease(missingFromCache, { refresh: false, cacheFile: NETEASE_CACHE_FILE, log });
+    cache = resolved.cache;
+  }
+
+  let localPlayableCount = 0;
+  let neteasePlayableCount = 0;
+  let hiddenWorkCount = 0;
+
+  async function resolveLeaf(item) {
+    const excluded = item.excluded === true;
+    const nid = String(item.neteaseId ?? (isSongId(item.id) ? item.id : '')).trim();
+    const snap = isSongId(nid) ? cache.songs[nid] : null;
+    const relLocal = resolveLocalPath(item.localFile);
+    const absLocal = relLocal ? path.join(ROOT, relLocal) : '';
+    const localExists = Boolean(absLocal && existsSync(absLocal));
+    if (relLocal && !localExists) {
+      log(`⚠️  音乐本地文件缺失：${item.title || item.id} → ${relLocal}`);
+    }
+    const localPlayable = !excluded && localExists && item.localPublic !== false;
+    const neteasePlayable = !excluded && !localPlayable && item.cloudOnly !== true && isSongId(nid)
+      && Boolean(snap && snap.playable === true && snap.vip !== true && snap.trialOnly !== true);
+
+    const playable = localPlayable || neteasePlayable;
+    let src = '';
+    let sourceType = '';
+    let bytes = 0;
+    let lyrics = '';
+    if (localPlayable) {
+      src = relLocal;
+      sourceType = 'local';
+      try { bytes = (await stat(absLocal)).size; } catch { bytes = 0; }
+      lyrics = (await readLocalLyrics(relLocal)) || String(item.lyrics || (snap && snap.lrc) || '');
+      localPlayableCount++;
+    } else if (neteasePlayable) {
+      src = outerUrl(nid);
+      sourceType = 'netease';
+      lyrics = String(item.lyrics || (snap && snap.lrc) || '');
+      neteasePlayableCount++;
+    }
+
+    const durationSec = parseDurationSec(item.duration, snap && snap.durationMs);
+    const artistRaw = String(item.artist || (snap && snap.artist) || '').trim();
+    const artist = artistRaw === '未填写' ? '' : artistRaw;
+
+    return {
+      playable,
+      id: String(item.id),
+      title: String(item.title || (snap && snap.title) || item.id).trim(),
+      artist,
+      album: String(item.album || (snap && snap.album) || ''),
+      duration: formatDuration(durationSec),
+      durationSec,
+      cover: String(item.cover || (snap && snap.cover) || ''),
+      lyrics,
+      src,
+      sourceType,
+      netease: sourceType === 'netease' ? nid : '',
+      bytes,
+      thoughts: String(item.thoughts || ''),
+      date: normDate(item.date) || '',
+      test: item.test === true,
+    };
+  }
+
+  const works = [];
+  const playableById = new Map();
+
+  for (const w of rawTracks) {
+    if (!w || !w.id || w.excluded === true) { hiddenWorkCount++; continue; }
+    const tags = Array.isArray(w.tags) ? w.tags.map((x) => String(x).trim()).filter(Boolean) : [];
+    const artistRaw = String(w.artist || '').trim();
+    const workArtist = artistRaw === '未填写' ? '' : artistRaw;
+
+    if (Array.isArray(w.movements) && w.movements.length > 0) {
+      const sortedRaw = [...w.movements].sort((a, b) => Number(a.movement || 0) - Number(b.movement || 0));
+      const resolvedMovements = [];
+      for (const mv of sortedRaw) {
+        const res = await resolveLeaf(mv);
+        if (!res.playable) continue;
+        resolvedMovements.push({
+          movement: Number(mv.movement || resolvedMovements.length + 1),
+          id: res.id,
+          title: res.title,
+          artist: res.artist || workArtist,
+          album: res.album,
+          duration: res.duration,
+          durationSec: res.durationSec,
+          cover: res.cover,
+          lyrics: res.lyrics,
+          src: res.src,
+          sourceType: res.sourceType,
+          netease: res.netease,
+          bytes: res.bytes,
+          thoughts: res.thoughts,
+        });
+      }
+      if (!resolvedMovements.length) { hiddenWorkCount++; continue; }
+      const totalSec = resolvedMovements.reduce((sum, mv) => sum + mv.durationSec, 0);
+      const workObj = {
+        id: String(w.id),
+        title: String(w.title || w.id).trim(),
+        artist: workArtist || resolvedMovements[0].artist || '',
+        album: resolvedMovements[0].album || '',
+        duration: formatDuration(totalSec),
+        durationSec: totalSec,
+        heart: Boolean(w.heart),
+        tags,
+        cover: String(w.cover || resolvedMovements[0].cover || ''),
+        thoughts: String(w.thoughts || ''),
+        date: normDate(w.date) || '',
+        test: w.test === true,
+        movements: resolvedMovements,
+      };
+      works.push(workObj);
+      playableById.set(workObj.id, workObj);
+    } else {
+      const res = await resolveLeaf(w);
+      if (!res.playable) { hiddenWorkCount++; continue; }
+      const workObj = {
+        id: res.id,
+        title: res.title,
+        artist: res.artist,
+        album: res.album,
+        duration: res.duration,
+        durationSec: res.durationSec,
+        heart: Boolean(w.heart),
+        tags,
+        cover: res.cover,
+        lyrics: res.lyrics,
+        src: res.src,
+        sourceType: res.sourceType,
+        netease: res.netease,
+        bytes: res.bytes,
+        thoughts: res.thoughts,
+        date: res.date,
+        test: res.test,
+      };
+      works.push(workObj);
+      playableById.set(workObj.id, workObj);
+    }
+  }
+
+  // 音乐万年历：按 ID 引用统一曲库，自动过滤当前不可播放条目，按年月倒序排列
+  const calendar = rawCalendar
+    .map((entry, idx) => ({
+      month: String(entry.month || '').trim(),
+      id: String(entry.id || '').trim(),
+      label: String(entry.label || '').trim(),
+      _idx: idx,
+    }))
+    .filter((entry) => entry.month && entry.id && playableById.has(entry.id))
+    .sort((a, b) => b.month.localeCompare(a.month) || a._idx - b._idx)
+    .map(({ month, id, label }) => ({ month, id, label }));
+
+  const tags = rawTags.map((t) => ({
+    name: String(t.name || '').trim(),
+    parent: t.parent == null || t.parent === '' ? null : String(t.parent).trim(),
+    visible: Boolean(t.visible),
+  })).filter((t) => t.name);
+
+  log(`🎵 音乐曲库：展示 ${works.length}/${rawTracks.length} 个作品（本地 ${localPlayableCount} · 网易云 ${neteasePlayableCount} · 自动隐藏 ${hiddenWorkCount} · 万年历 ${calendar.length}/${rawCalendar.length}）`);
+  return { tags, calendar, works };
+}
+
+async function collectMusicLegacy(dir) {
   const files = (await walk(dir)).filter((f) => AUDIO_EXT.has(path.extname(f).toLowerCase()));
   const rows = [];
   const seen = new Set();
@@ -241,19 +466,14 @@ async function collectMusic(dir) {
   return rows;
 }
 
-/* ------------------------------------------------- 网易云曲目（只写 ID，不用下载音频）
-   放进 assets/music/ 的 .md/.json，只要 front matter 里有 `netease: <歌曲ID>` 且**没有同名音频文件**，
-   就当成一首站外曲目：元数据 / 歌词 / 能不能直链由 tools/fetch-netease.mjs 在构建期抓一次（缓存进仓库），
-   播放时浏览器直接走网易云公开外链（<audio> 不需要 CORS，302 的 http 目标浏览器会自动升级成 https）。
-   想换成自己的音频：把 .mp3 放进来、删掉 netease 那行即可。 */
-async function collectNetease(dir, taken) {
+async function collectNeteaseLegacy(dir, taken) {
   let files = [];
   try { files = (await walk(dir)).filter((f) => /\.(md|markdown|json|txt)$/i.test(f)); } catch { return []; }
   const entries = [];
   for (const file of files.sort()) {
     const ext = path.extname(file);
     const stem = file.slice(0, -ext.length);
-    if ([...AUDIO_EXT].some((a) => existsSync(stem + a))) continue;   // 这是某首歌的 sidecar，交给 collectMusic
+    if ([...AUDIO_EXT].some((a) => existsSync(stem + a))) continue;
     const raw = await readFile(file, 'utf8');
     const meta = ext.toLowerCase() === '.json' ? await readJson(file, {}) : parseFrontMatter(raw).data;
     const neteaseId = String(meta.netease || '').trim();
@@ -272,7 +492,6 @@ async function collectNetease(dir, taken) {
     let n = 2;
     while (taken.has(id)) id = `${slugify(name)}-${n++}`;
     taken.add(id);
-    // 直链是构建期探测的；front matter 里写 playable: true/false 可以手动覆盖
     const playable = typeof meta.playable === 'boolean' ? meta.playable : snap.playable !== false;
     rows.push({
       id,
@@ -292,8 +511,6 @@ async function collectNetease(dir, taken) {
       bytes: 0,
     });
   }
-  const blocked = rows.filter((r) => r.playable === false).length;
-  if (blocked) log(`   ↳ 其中 ${blocked} 首网易云不给直链（VIP / 独家 / 无版权），页面上标成「无直链」`);
   return rows;
 }
 
@@ -318,9 +535,18 @@ const assertions = await collectText('assertions', path.join(ROOT, 'content/asse
 const papers = await collectText('papers', path.join(ROOT, 'content/papers'), seenIds);
 const notes = await collectText('notes', path.join(ROOT, 'content/notes'), seenIds);
 const friendsFile = await collectText('friends', path.join(ROOT, 'content/friends'), seenIds);
-const localTracks = await collectMusic(path.join(ROOT, 'assets/music'));
-const remoteTracks = await collectNetease(path.join(ROOT, 'assets/music'), new Set(localTracks.map((t) => t.id)));
-const tracks = [...localTracks, ...remoteTracks].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const musicCatalog = await collectMusicCatalog();
+let music;
+let tracks;
+if (musicCatalog) {
+  music = musicCatalog;
+  tracks = musicCatalog.works;
+} else {
+  const localTracks = await collectMusicLegacy(path.join(ROOT, 'assets/music'));
+  const remoteTracks = await collectNeteaseLegacy(path.join(ROOT, 'assets/music'), new Set(localTracks.map((t) => t.id)));
+  tracks = [...localTracks, ...remoteTracks].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  music = { tags: [], calendar: [], works: tracks };
+}
 
 let about = '';
 const aboutFile = path.join(ROOT, 'content/about.md');
@@ -402,7 +628,7 @@ const AUTO = {
   recent: allDates.at(-1) || new Date().toISOString().slice(0, 10),
   site: siteCfg,
   github,
-  articles, assertions, papers, notes, photos, tracks, friends, about, aboutEn,
+  articles, assertions, papers, notes, photos, tracks, music, friends, about, aboutEn,
   stats: {
     articles: articles.length, assertions: assertions.length, papers: papers.length, notes: notes.length,
     photos: photos.length, tracks: tracks.length, friends: friends.length,

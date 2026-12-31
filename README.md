@@ -16,12 +16,12 @@ robots.txt sitemap.xml  给爬虫的（sitemap 由构建生成，列出首页 + 
 articles/ assertions/ academic/   预渲染产物：每篇文字一个真实路径的静态页（构建生成，别手改）
 stats.json         访客快照：日序列（关于页那张图）+ 按页总量（文章热度）
 github.json        GitHub 公开仓库数快照（关于页计数卡片；tools/fetch-repos.mjs 生成）
-content/           文字投递箱：articles/ assertions/ papers/ friends/ + about.md
+content/           文字投递箱：articles/ assertions/ papers/ friends/ + about.md + music.json（统一音乐曲库）
 inbox/photos/      照片投递箱（gitignore，原始大图不进仓库，可建相册子目录）
 assets/photos/     照片产物：压缩后的 WebP + manifest.json（提交）
-assets/music/      音乐：音频 + 同名 .lrc 歌词 + 同名 .md/.json 元数据；只写 netease: <歌曲ID> 的 .md = 网易云外链曲目（见下文「音乐」）
+assets/music/      音乐媒体资源：本地音频文件（.mp3 等）与可选同名 .lrc 歌词（曲库元数据统一维护在 content/music.json）
 assets/og-cover.jpg  分享卡片封面（1200×630，别改比例）
-.github/workflows/  stats.yml：每天定时刷新 stats.json 与 github.json
+.github/workflows/  stats.yml：每天定时刷新 stats.json、github.json 与网易云可用性缓存 tools/netease-cache.json
 tools/             serve / build-content / build-photos / check / fetch-stats / fetch-repos + 运维脚本（详见 tools/README.md）
 ```
 
@@ -47,8 +47,8 @@ npm run check:site   # 顺带给导航页仓库做上线前体检（工具全在
 # 1) 丢文件（工作区 → 仓库文件夹，拖进去就行）
 #    content/articles|assertions|papers|friends/*.md|.html|.tex|.txt
 #    inbox/photos/*.jpg        ← 原图不入库，压缩后的 WebP 进 assets/photos/
-#    assets/music/*.mp3        ← 同名 .lrc 自动当歌词
-#    assets/music/*.md         ← 只写 netease: <歌曲ID>（没有同名音频）就是一首网易云外链曲目
+#    assets/music/*.mp3        ← 本地音频（可选同名 .lrc 当歌词），并在 content/music.json 登记
+#    content/music.json        ← 统一曲库、标签树、红心、万年历、多乐章与个人思考（thoughts）
 # 2) 重建
 npm run build                  # = content.auto.js + feed/atom + sitemap + 预渲染页 + 照片流水线
 # 3) 提交并推送（GitHub Pages 一分钟内自动刷新）
@@ -93,57 +93,126 @@ git add -A && git commit -m "更新内容" && git push
 
 底栏的月亮 / 太阳按钮切换主题；`theme` 切换、`theme dark` / `theme light` 指定主题，`theme system` 跟随系统。主题会自动记忆。暗色首页使用 @STAR素材(CC0) 星空与低饱和蓝色雪山合成，来源见 [图片说明](assets/milky-way-source.md)。
 
-## 音乐（本地文件 + 网易云外链）
+## 音乐（统一曲库 + 每日可用性自动同步）
 
-两种加法，想用哪种就用哪种：
+音乐系统采用**人工维护与自动状态分离**的纯静态架构：
 
-**① 自己的音频**（最省心、最稳）：音频丢进 `assets/music/`，同名 `.lrc` 自动当歌词、同名 `.md`/`.json` 提供标题与作者。
+- **人工维护入口（自动化永不覆写）**：`content/music.json`，统一保存曲目登记、分类标签树、红心标记、音乐万年历、多乐章结构、本地音频路径与个人思考（`thoughts`）。日常维护只需编辑该 JSON（以及向 `assets/music/` 放入本地音频/同名 `.lrc`），无需修改前端代码。
+- **自动更新状态缓存**：`tools/netease-cache.json`，由 `tools/fetch-netease.mjs` 和每日工作流（`.github/workflows/stats.yml`）更新网易云 VIP 状态、外链可播放性、试听片段识别、封面与歌词快照。
+- **构建产物**：运行 `npm run text` / `npm run build` 时，`tools/build-content.mjs` 合并 `content/music.json` 与 `tools/netease-cache.json` 生成 `content.auto.js`，仅向访客展示当前可完整播放的作品；VIP、无版权、失效、仅试听或未配本地文件的纯云盘曲目会自动隐藏，恢复免费后自动重新展示。
 
-**② 网易云曲目**（不用下载文件，加歌 = 写一行 ID）：
-在 `assets/music/` 里放一个**没有同名音频**的 `.md`，front matter 里写歌曲 ID 就行：
+### 常见维护操作指南
 
-```yaml
----
-netease: 1809646618          # 歌曲链接里 song?id= 后面那串数字
-date: 2026-10-12             # 可选；不写就用文件修改时间
-tags: [音乐]                 # 可选
-# title: / artist: / cover: / lyrics: 都可以手写，写了就盖掉抓来的值
-# playable: false            # 想强制标成「无直链」时用
----
+#### 1. 添加一首歌曲
+在 `content/music.json` 的 `tracks` 数组中新增一条记录（顺序即页面展示顺序）：
+
+```json
+{
+  "id": "1809646618",
+  "neteaseId": "1809646618",
+  "title": "曲名",
+  "artist": "歌手",
+  "duration": "3:45",
+  "sourceLists": ["我喜欢的音乐"],
+  "heart": true,
+  "tags": ["日文"],
+  "localFile": null,
+  "thoughts": ""
+}
 ```
 
-然后 `npm run build`（或 `npm run serve`）→ 构建期会自动抓标题 / 歌手 / 专辑 / 封面 / LRC 歌词，
-缓存进 `tools/netease-cache.json`（**进仓库**，所以离线、以及在海外机器上跑的 GitHub Actions 也能重建出一样的结果）。
-重新探测直链 / 刷新缓存：`npm run netease`。整站**仍然是纯静态**：没有任何接口、没有任何代理服务器。
+- **网易云曲目**：填好网易云歌曲 ID（链接 `song?id=` 后的数字）作为 `id` 与 `neteaseId`，`localFile` 填 `null`。保存后运行 `npm run text` 会自动抓元数据、歌词并探测是否可播（即使当前是 VIP 也可以先登记，未来转免会自动出现）。
+- **本地音频**：把 `.mp3`（及可选同名 `.lrc` 歌词）放进 `assets/music/`，`localFile` 填文件名（如 `"my-song.mp3"`）。若是纯本地自传、没有网易云公开曲库条目，加 `"cloudOnly": true` 并把 `neteaseId` 设为 `null`（或保留云盘 ID）。如需临时隐藏某首本地音频，可加 `"localPublic": false` 或 `"excluded": true`。
 
-**③ 批量导入**（手上有一份歌单清单时）：
-`node tools/import-netease-list.mjs "<清单.md>" --playlist <歌单ID> --dry` —— 清单就是 `- [x] 歌名 歌手` 那种表
-（`- [ ]` 视为不要、标了「本地」的跳过）。给了歌单 ID 就**先拉一次歌单**拿到每首歌的 ID/歌名/歌手，
-再在本地跟清单逐行比对（比按名字搜准得多，也不吃搜索接口的限流）；不给歌单 ID 就退回搜索匹配。
-确认无误去掉 `--dry` 真写，加 `--extra` 还能把歌单里清单没写到的可播曲目一并导进来。
+#### 2. 添加或隐藏标签
+编辑 `content/music.json` 顶部的 `tags` 数组：
 
-### 网易云接入的实测结论（2026-10-12 复核，推翻第 5 轮的旧结论）
+```json
+{ "name": "新标签", "parent": null, "visible": true }
+```
 
-第 5 轮记的「音频直链已失效」是**误判**：当时大概拿到的是周杰伦这类没有版权的歌（`song?id=186016` 正好 302 到
-`music.163.com/404`，返回 107 KB 的 HTML 错误页），于是把"这首歌没直链"当成了"这个接口坏了"。
+- `visible: false` 会隐藏前端「分歌单」中的该标签入口，但**不会隐藏歌曲本身**。
+- 当某标签下当前可播放曲目数为 0 时，前端也会自动隐藏该入口。
+- 隐藏 `音乐万年历` 标签（`visible: false`）会隐藏整个「音乐万年历」页签。
 
-| 能力 | 结论 | 怎么用 |
+#### 3. 建立嵌套歌单
+通过标签对象的 `parent` 字段指定父标签名，支持任意层级嵌套：
+
+```json
+{ "name": "神椿", "parent": "日文", "visible": false },
+{ "name": "花谱", "parent": "神椿", "visible": true }
+```
+
+- 点击父标签时，前端会自动汇总该标签及其全部后代标签下的歌曲并按作品 ID 去重。
+- 若中间父标签设为 `visible: false`（如上例的 `神椿`），其可见子标签（`花谱`）会自动归到最近的可见祖先（`日文`）下方展示。
+- 歌曲可同时挂多个标签（`"tags": ["日文", "原声带", "动画"]`），父标签也允许直接挂歌曲。
+
+#### 4. 设置红心
+将 `tracks` 中对应作品（含多乐章作品）的 `"heart"` 设为 `true`（取消则改为 `false`）。音乐页默认打开「♥ 红心歌单」。
+
+#### 5. 添加音乐万年历条目
+在 `content/music.json` 的 `calendar` 数组中追加一条引用（无需重复抄写歌手/音频信息）：
+
+```json
+{ "month": "2026-12", "id": "作品ID", "label": "展示名称（可选）" }
+```
+
+- `month` 使用 `YYYY-MM` 格式，前端按年月倒序展示并支持同月多首歌曲。
+- `id` 必须对应 `tracks` 中的某个作品 ID；万年历同样遵循统一可播放性过滤，不可播曲目会自动隐藏。
+
+#### 6. 添加个人评论（`thoughts`）
+每首单曲、每个多乐章作品以及每个子乐章都预留了 `"thoughts": ""` 字段：
+- 留空时页面不渲染任何额外区域；
+- 填入文字（支持 `\n` 换行）后会以安全转义的纯文本展示在对应条目下方，长文本自动折叠并提供展开/收起按钮。
+
+#### 7. 注册多乐章作品
+在 `tracks` 中使用 `movements` 数组将同一演绎版本的多个乐章合并为一个作品条目：
+
+```json
+{
+  "id": "dvorak-op95-karajan",
+  "title": "德沃夏克第九交响曲《自新大陆》",
+  "artist": "Herbert von Karajan / Berliner Philharmoniker",
+  "duration": "41:54",
+  "heart": true,
+  "tags": ["古典、交响"],
+  "thoughts": "",
+  "movements": [
+    { "movement": 1, "id": "33638483", "neteaseId": "33638483", "title": "I. Adagio - Allegro molto", "artist": "...", "duration": "9:21", "localFile": null, "thoughts": "" },
+    { "movement": 2, "id": "33638484", "neteaseId": "33638484", "title": "II. Largo", "artist": "...", "duration": "13:10", "localFile": null, "thoughts": "" }
+  ]
+}
+```
+
+- `movement` 决定播放与展示顺序；不可播放的乐章会被自动跳过，时长显示为当前可播放乐章之和，全部乐章不可播时整部作品自动隐藏。
+- 播放时（含随机播放与单曲循环）作品内部始终按乐章顺序连播。
+
+#### 8. 手动运行歌曲可用性检测
+```sh
+npm run music:check     # 仅探测并打印新增可播放 / 失效 / 失败日志，不写缓存（--dry）
+npm run netease         # 全量检测所有非云盘网易云曲目并更新 tools/netease-cache.json
+npm run text            # 合并曲库与缓存重建 content.auto.js
+npm run check           # 校验曲库结构、标签树、本地音频文件及全站完整性
+```
+
+离线重建（跳过所有网易云网络请求，只用现有缓存）：`NETEASE_SKIP=1 npm run text`。
+
+#### 9. 排查自动更新失败
+每日定时任务由 `.github/workflows/stats.yml` 在每天 `03:17 UTC`（及手动触发 `workflow_dispatch`）执行 `node tools/fetch-netease.mjs --sync` 与 `node tools/build-content.mjs`。排查步骤：
+1. **查看 Actions 运行摘要（Job Summary）与日志**：重点看 `新增可播放`、`新增失效/变VIP`、`检测失败（已保留旧状态）` 及是否触发了**熔断保护**（超过 50% 曲目失败时脚本会自动放弃覆写缓存，避免海外 runner 遇网络故障导致大面积误隐藏）。
+2. **海外机房连不上网易云或限流（HTTP 405/406/429 / 超时）**：可在本地电脑执行 `npm run netease && npm run text && npm run check` 后提交 `tools/netease-cache.json`、`content.auto.js` 与 `index.html`。
+3. **单曲状态异常或试听误判**：运行 `node tools/fetch-netease.mjs <歌曲ID> --refresh` 单独查看该曲目的 `fee`、外链跳转及 `HEAD` 校验结果；确认无误后重跑 `npm run text`。
+4. **工作流长时间未触发**：GitHub 会在仓库连续 60 天无新提交时暂停定时任务，在仓库 Actions 页面点击 Enable workflow 或推送一次提交即可恢复。
+
+### 网易云接入机制说明
+
+| 能力 | 机制 | 用途 |
 | --- | --- | --- |
-| 歌曲元数据 | ✅ 公开接口、不用登录：`music.163.com/api/song/detail/?id=<ID>&ids=[<ID>]` 返回 200 JSON（歌名 / 歌手 / 专辑 / 封面 picUrl）；**没有 CORS 头**，浏览器里 fetch 会被拦 | 构建期抓，`tools/fetch-netease.mjs` |
-| 歌词 | ✅ `music.163.com/api/song/lyric?id=<ID>&lv=-1&kv=-1&tv=-1` 返回 200 LRC；同样**没有 CORS 头** | 构建期抓，同上 |
-| 音频直链播放 | ✅ **能用**（前提是这首歌网易云自己有版权）：`music.163.com/song/media/outer/url?id=<ID>.mp3` → 302 → CDN `m7xx.music.126.net/...mp3`，支持 Range（可拖动进度）。VIP / 独家 / 无版权曲目才会 302 到 `/404` | `<audio src="…outer/url…">` 直接用；播放不需要 CORS |
-| http 跳转会不会被拦 | ✅ 不会：302 的目标虽然是 `http://`，但浏览器会把 https 页面里的这类"被动混合内容"**自动升级成 https** 再请求（本机在 https 页面上实测：`REQ -> https://m801.music.126.net/…`，`206`，正常出声）。构建期探测与运行时都不需要特殊处理 | — |
-| 歌单元数据 | ✅ `music.163.com/api/v6/playlist/detail?id=<歌单ID>` 返回 200 JSON，无需登录，可做构建时快照 | 暂时没做，需要就说 |
-| 官方外链播放器 | ⚠️ 可用但不理想：`music.163.com/outchain/player?type=2&id=<ID>&auto=0&height=66` 能 iframe 嵌入，但播放发生在网易云自己的 iframe 里，**拿不到进度**，自己的进度条 / 歌词同步 / 切歌都用不了 | 不用 |
+| 歌曲元数据与 VIP 判断 | 公开接口、无需登录：`music.163.com/api/song/detail/?ids=[...]`（批量拉取 `fee` / `status` / 封面 / 时长） | `tools/fetch-netease.mjs` |
+| 歌词 | `music.163.com/api/song/lyric?id=<ID>&lv=-1&kv=-1&tv=-1`（仅对可播放且未缓存歌词的曲目按需抓取） | 同上 |
+| 音频直链与试听校验 | `music.163.com/song/media/outer/url?id=<ID>.mp3`（302 到 CDN；构建期探测跳转与 CDN `HEAD` 长度，排除 404 与 30s 试听片段） | `<audio>` 直接播放，浏览器自动升级 https |
 
-已知限制（写在这里免得以后当成 bug）：
-
-- **只有非 VIP 曲目有直链**。VIP / 独家 / 无版权（例如周杰伦整条线）网易云不签发直链，构建期会标记，
-  列表里显示「网易云 · 无直链（VIP / 独家 / 无版权）」，点它不会假装能播。
-- 直链的签名参数（`vuutv=`）每次请求都会变、**可能会过期**，所以站点**不缓存直链**，每次播放都重新走一次外链接口拿新的。
-- **本地音频仍要联网**：浏览器在播放时从 GitHub Pages 加载本地音频，播放器会自动重试 2 次。曲目数量以构建后的 `npm run check` 为准。
-- 封面图是网易云 CDN 上的原图（可能 1 MB 上下），只在播放器里按需加载当前这一首。
-- 海外访客、以及网易云改接口都可能让外链失效；真要"永远能听"，还是把音频文件放进 `assets/music/`。
+已知限制：网易云只对非 VIP / 非独家 / 有版权曲目签发完整直链；直链签名每次动态获取不缓存；海外访客或接口变动可能影响外链稳定性，若需长期稳定播放请将音频放入 `assets/music/` 并在 `content/music.json` 填写 `localFile`。
 
 ## 测试样例
 

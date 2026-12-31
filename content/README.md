@@ -10,6 +10,7 @@
 | `content/papers/` | 学术（论文 / 研究记录） | 同上 |
 | `content/friends/` | 友链（写文件即显示） | `.md` 为主 |
 | `content/about.md` | 关于页正文 | `.md` |
+| `content/music.json` | 统一音乐曲库、嵌套标签树与音乐万年历（详见根目录 `README.md`「音乐」一节） | `.json` |
 
 ## 文件头（可选，但很有用）
 

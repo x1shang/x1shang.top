@@ -17,7 +17,7 @@
 | `check.mjs` | 个人站自检：语法 / 内容包 / 页面引用 / 订阅源 / 纯静态性 / OG / robots / sitemap / stats | `npm run check` |
 | `fetch-stats.mjs` | 抓访客量写 `stats.json`（关于页最下方那张图的数据源） | `npm run stats`（需 `GOATCOUNTER_SITE`，见脚本头注释） |
 | `fetch-repos.mjs` | 抓 GitHub 公开仓库数写 `github.json`（关于页计数卡片；数字不变时不动文件） | `npm run repos`（可选 `GITHUB_TOKEN` 提高 API 配额） |
-| `fetch-netease.mjs` | 网易云曲目：把 `assets/music/` 里 `netease: <歌曲ID>` 的条目抓成快照（标题/歌手/专辑/封面/LRC/有没有直链），缓存进 `tools/netease-cache.json`；`build-content.mjs` 会自动调用它 | `npm run netease`（= `--all --refresh`）或 `node tools/fetch-netease.mjs <ID>` |
+| `fetch-netease.mjs` | 网易云可用性每日同步与缓存：读取 `content/music.json`，公开无登录批量检测 VIP / 版权 / 外链直链 / 试听截断，按需补抓歌词与封面并写入 `tools/netease-cache.json`（绝不修改 `content/music.json`）；网络异常或半数失败时保留旧状态 | `npm run netease`（全量同步）、`npm run music:check`（`--dry` 仅检查不落盘）、或 `node tools/fetch-netease.mjs <ID>` |
 | `import-netease-list.mjs` | 批量导入：把一份 `- [x] 歌名 歌手` 的 markdown 歌单清单，逐行匹配网易云 → 探测有没有直链 → 生成 `assets/music/*.md`（先 `--dry` 看匹配结果）。**推荐配 `--playlist <歌单ID>`**：先拉歌单再本地比对，精确且不受限流；不带则退回逐行搜索（网易云限流很凶）。带断点缓存 | `node tools/import-netease-list.mjs "<清单.md>" --playlist 6804342424 --dry` |
 | `check-site.mjs` | 导航站静态检查：全部 Git 可见页面、本地资源和脚本语法 | `npm run check:site`，或传 `--root <站点>` 与单页路径 |
 | `check-layout.mjs` | 导航页磁贴排版校验（无重叠 / 不越界 / 铺满），支持 DOM 文件或标准输入 | `node tools/check-layout.mjs dump.html` |

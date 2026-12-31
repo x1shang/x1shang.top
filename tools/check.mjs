@@ -22,7 +22,7 @@ const warn = (m) => console.log(`  ! ${m}`);
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 
 console.log('\n■ 脚本语法');
-for (const f of ['app.js', 'language.js', 'translations.js', 'theme.js', 'terminal.js', 'tips.js', 'render.js', 'content.js', 'content.auto.js', 'tools/build-content.mjs', 'tools/serve.mjs', 'tools/fetch-stats.mjs', 'tools/fetch-repos.mjs', 'tools/build-index.mjs', 'tools/check-site.mjs', 'tools/check-layout.mjs']) {
+for (const f of ['app.js', 'language.js', 'translations.js', 'theme.js', 'terminal.js', 'tips.js', 'render.js', 'content.js', 'content.auto.js', 'tools/build-content.mjs', 'tools/serve.mjs', 'tools/fetch-stats.mjs', 'tools/fetch-repos.mjs', 'tools/fetch-netease.mjs', 'tools/build-index.mjs', 'tools/check-site.mjs', 'tools/check-layout.mjs']) {
   const file = path.join(ROOT, f);
   if (!existsSync(file)) { no(`${f} 不存在`); continue; }
   const r = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
@@ -57,6 +57,56 @@ console.log('\n■ 内容包');
       }
       const photoFiles = [...auto.photos.map((p) => p.src), ...auto.photos.map((p) => p.thumb)];
       for (const f of photoFiles) if (f && !existsSync(path.join(ROOT, f))) no(`照片产物缺失：${f}`);
+      /* 音乐曲库校验（content/music.json + auto.music） */
+      const catalogFile = path.join(ROOT, 'content/music.json');
+      if (existsSync(catalogFile)) {
+        try {
+          const cat = JSON.parse(readFileSync(catalogFile, 'utf8'));
+          const tagMap = new Map();
+          for (const tg of cat.tags || []) {
+            if (!tg || !tg.name) { no('content/music.json 存在缺少 name 的标签'); continue; }
+            if (tagMap.has(tg.name)) no(`content/music.json 标签重名：${tg.name}`);
+            tagMap.set(tg.name, tg);
+          }
+          for (const tg of tagMap.values()) {
+            if (tg.parent && !tagMap.has(tg.parent)) no(`content/music.json 标签「${tg.name}」的父标签不存在：${tg.parent}`);
+            const seenAnc = new Set([tg.name]);
+            let cur = tg.parent;
+            while (cur && tagMap.has(cur)) {
+              if (seenAnc.has(cur)) { no(`content/music.json 标签树存在循环引用：${tg.name}`); break; }
+              seenAnc.add(cur);
+              cur = tagMap.get(cur).parent;
+            }
+          }
+          const workIds = new Set();
+          const audioIds = new Set();
+          for (const w of cat.tracks || []) {
+            if (!w || !w.id) { no('content/music.json 存在缺少 id 的作品'); continue; }
+            if (workIds.has(w.id)) no(`content/music.json 作品 id 重复：${w.id}`);
+            workIds.add(w.id);
+            for (const tg of w.tags || []) if (!tagMap.has(tg)) no(`content/music.json 作品 ${w.id} 引用了未定义标签：${tg}`);
+            const items = Array.isArray(w.movements) && w.movements.length ? w.movements : [w];
+            for (const it of items) {
+              if (!it.id) no(`content/music.json 作品 ${w.id} 存在缺少 id 的音频`);
+              else if (audioIds.has(it.id)) no(`content/music.json 音频 id 重复：${it.id}`);
+              else audioIds.add(it.id);
+              if (it.localFile) {
+                const relAudio = it.localFile.startsWith('assets/music/') ? it.localFile : `assets/music/${it.localFile}`;
+                if (!existsSync(path.join(ROOT, relAudio))) no(`content/music.json 引用的本地音频缺失：${relAudio}`);
+              }
+            }
+          }
+          for (const c of cat.calendar || []) {
+            if (!c.month || !/^\d{4}-\d{2}$/.test(c.month)) no(`content/music.json 万年历月份格式异常：${c.month}`);
+            if (!workIds.has(c.id)) no(`content/music.json 万年历引用了不存在的作品 id：${c.id}`);
+          }
+          if (!auto.music || !Array.isArray(auto.music.works) || !Array.isArray(auto.music.tags) || !Array.isArray(auto.music.calendar)) {
+            no('content.auto.js 缺少有效的 music 结构（请运行 npm run text）');
+          } else {
+            ok(`统一音乐曲库校验通过：登记 ${workIds.size} 作品（${audioIds.size} 音频），当前可播放展示 ${auto.music.works.length} 作品，万年历 ${auto.music.calendar.length} 条`);
+          }
+        } catch (e) { no(`content/music.json 解析失败：${e.message}`); }
+      }
       /* 笔记是公开投稿：必填字段缺一个就会在列表页露出破绽，构建期直接拦住 */
       for (const n of auto.notes || []) {
         for (const k of ['title', 'nickname']) if (!n[k]) no(`note:${n.id} 缺 ${k}`);

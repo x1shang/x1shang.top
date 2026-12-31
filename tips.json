@@ -84,5 +84,6 @@
   {"id": "desires", "text": "人类有三大欲望：食欲、睡眠欲...🎵"},
   {"id": "zero-based", "text": "老规矩，Tips是从0开始编号的。"},
   {"id": "blue-fish", "text": "梁文峰，梁文谷，梁武锋，吃白饭的蓝色大肥鱼。"},
-  {"id": "quit-vim", "text": "omg，你终于终于学会了退出Vim", "trigger": ":q!", "random": false}
+  {"id": "quit-vim", "text": "omg，你终于终于学会了退出Vim", "trigger": ":q!", "random": false},
+  {"id": "from-2027", "text": "这是一条来自2027年的tip!"}
 ]

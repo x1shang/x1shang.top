@@ -579,7 +579,7 @@
     const cat = (title, rows, opts = {}) => ui`<section class="idx-cat${opts.short ? ' short' : ''}"><h3>${esc(title)}</h3><p class="idx-run">${rows}</p>${opts.note ? ui`<p class="idx-sub">${opts.note}</p>` : ''}${opts.more ? ui`<p class="idx-more">${opts.more}</p>` : ''}</section>`;
 
     const shortcuts = [
-      ['#articles', tr('文章')], ['#assertions', tr('断言')], ['#notes', tr('笔记')], ['#academic', tr('学术')],
+      ['#academic', tr('学术')], ['#articles', tr('文章')], ['#assertions', tr('断言')], ['#notes', tr('笔记')],
       ['#photography', tr('摄影')], ['#music', tr('音乐')], ['#friends', tr('友链')], ['#about', tr('关于')],
     ].map(([h, l]) => runLink(h, l));
     shortcuts.splice(4, 0, ui`<a href="${WORKS_URL}" target="_blank" rel="noopener noreferrer">作品</a>`);
@@ -609,21 +609,19 @@
         { short: true, note: updates.length ? tr('最近三条 · 不含测试样例') : '' }),
       cat(tr('学术'), joinRun(papers.slice(0, limit).map((p) => runLink(ui`#academic/${encodeURIComponent(p.id)}`, p.title)), tr('论文列表还是空的：把 .md/.tex 丢进 content/papers/ 就行')),
         { note: papers.length ? ui`${papers.length} 篇` : '' }),
-      cat(tr('摄影'), joinRun(photos.slice(0, limit).map((p) => runLink(ui`#photography/${encodeURIComponent(p.id)}`, p.title || p.location || tr('照片'))), tr('还没有照片：丢进 inbox/photos/')),
-        { note: photos.length ? ui`${photos.length} 张 / 自动压缩为 WebP` : '' }),
-      cat(tr('音乐'), joinRun(tracks.slice(0, limit).map((t) => runLink(ui`#music/${encodeURIComponent(t.id)}`, t.title)), tr('还没有音乐：把音频放进 assets/music/'))),
-
       cat(tr('文章'), joinRun(articles.slice(0, limit).map((a) => runLink(ui`#articles/${encodeURIComponent(a.id)}`, a.title)), tr('还没有文章：把 .md 丢进 content/articles/')),
         { note: articles.length ? ui`${articles.length} 篇` : '', more: articles.length ? tr('<a href="#articles">全部文章 →</a>') : '' }),
       cat(tr('断言'), joinRun(assertions.slice(0, limit).map((a) => runLink(ui`#assertions/${encodeURIComponent(a.id)}`, assertionLabel(a, 26), titleAttr(a))), tr('还没有断言：把短句丢进 content/assertions/')),
         { note: assertions.length ? ui`${assertions.length} 则` : '', more: assertions.length ? tr('<a href="#assertions">全部断言 →</a>') : '' }),
       cat(tr('笔记'), joinRun(notes.slice(0, limit).map((n) => runLink(ui`#notes/${encodeURIComponent(n.id)}`, n.title)), tr('笔记库还空着：去 submit.x1shang.top 投第一篇')),
         { note: notes.length ? ui`${notes.length} 篇 · 公开投稿` : '', more: notes.length ? tr('<a href="#notes">全部笔记 →</a>') : '' }),
-      cat(tr('友链'), joinRun(friends.slice(0, limit).map((f) => ui`<a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`), tr('还没有友链：写进 content/friends/')),
-        { more: tr('<a href="#friends">友链 →</a>') }),
-
       cat(tr('作品'), ui`<a href="${WORKS_URL}" target="_blank" rel="noopener noreferrer">导航页</a>`,
         { note: tr('作品与磁贴入口都在站外的导航页') }),
+      cat(tr('摄影'), joinRun(photos.slice(0, limit).map((p) => runLink(ui`#photography/${encodeURIComponent(p.id)}`, p.title || p.location || tr('照片'))), tr('还没有照片：丢进 inbox/photos/')),
+        { note: photos.length ? ui`${photos.length} 张 / 自动压缩为 WebP` : '' }),
+      cat(tr('音乐'), joinRun(tracks.slice(0, limit).map((t) => runLink(ui`#music/${encodeURIComponent(t.id)}`, t.title)), tr('还没有音乐：把音频放进 assets/music/'))),
+      cat(tr('友链'), joinRun(friends.slice(0, limit).map((f) => ui`<a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`), tr('还没有友链：写进 content/friends/')),
+        { more: tr('<a href="#friends">友链 →</a>') }),
       cat(tr('索引与元信息'), joinRun([runLink('#about', tr('关于本站')), ui`<a href="#search/%E7%89%A9%E7%90%86">检索「物理」</a>`], '—'),
         { short: true, note: tr('按 / 进入命令模式，输入 help 查看帮助') }),
       cat(tr('关于'), ui`<span class="meta">${esc(tr(S.intro || ''))}</span>`, { short: true }),

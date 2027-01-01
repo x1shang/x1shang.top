@@ -865,7 +865,7 @@
     let count = 0;
 
     if (musicView.tab === 'almanac') {
-      introHtml = `<div class="music-almanac-intro">${ALMANAC_INTRO.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
+      introHtml = `<div class="music-almanac-intro">${ALMANAC_INTRO.map((p) => `<p>${esc(tr(p))}</p>`).join('')}</div>`;
       summaryLabel = tr('按月份倒序');
       count = M.calendar.length;
       const latestMonth = M.calendar[0]?.month || '';
@@ -924,8 +924,8 @@
     return null;
   }
 
-  function musicPage(detail) {
-    applyMusicRoute(detail);
+  function musicPage(detail, options = {}) {
+    if (!options.languageOnly) applyMusicRoute(detail);
     return head('music', tr('音乐')) + ui`<div id="music-root">${renderMusicInner()}</div>`;
   }
 
@@ -1097,7 +1097,7 @@
     else if (currentPage === 'assertions') body = detail ? assertionDetail(detail) : assertionsList();
     else if (currentPage === 'notes') body = detail ? noteDetail(detail) : notesList();
     else if (currentPage === 'photography') body = photographyPage(detail);
-    else if (currentPage === 'music') body = musicPage(detail);
+    else if (currentPage === 'music') body = musicPage(detail, options);
     else if (currentPage === 'friends') body = friendsPage();
     else if (currentPage === 'about') body = aboutPage();
     else body = home();

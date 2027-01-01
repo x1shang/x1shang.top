@@ -1,4 +1,5 @@
 ---
+number: 4
 title: AI GLOBAL WARMING PERIOD
 date: 2026-10-21
 tags: [AI, 技术]

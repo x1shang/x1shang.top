@@ -1,4 +1,5 @@
 ---
+number: 3
 title: 关于AI能力衡量标准的讨论
 date: 2026-10-14
 tags: [AI, 技术]

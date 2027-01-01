@@ -165,6 +165,22 @@ body.reading .site-name{font-size:19px}
 .reading-head{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:34px}
 .reading-head h1{font-size:clamp(26px,3.4vw,36px);font-weight:600;letter-spacing:-1px;line-height:1.35;margin:12px 0 12px}
 .reading-meta{font-size:11px;color:var(--faint);font-family:var(--mono);display:flex;gap:14px;flex-wrap:wrap}
+.idx-item.assertion{display:block;padding:22px 0}
+.assertion h2{font-size:17px;line-height:1.55;margin:9px 0 5px;font-weight:600}
+.assertion .prose>:last-child{margin-bottom:0}
+.assertion-meta{align-items:center;gap:5px 12px;font-size:12px;color:light-dark(#606c78,#a9b6c5)}
+.assertion-meta strong{color:var(--ink);font-size:14px}
+.assertion-meta time{white-space:nowrap}
+.prose>.assertion-meta{margin-bottom:1em}
+.assertion-status{font-weight:700;letter-spacing:.04em;line-height:1.65;padding:0 6px;border-radius:4px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.assertion-status[data-status="PASS"]{color:light-dark(#126745,#79dfad)}
+.assertion-status[data-status="ONHOLD"]{color:light-dark(#8a5003,#ffc16f)}
+.assertion-status[data-status="EXPIRED"]{color:light-dark(#515c6a,#bdc6d4)}
+.assertion-status[data-status="FAILED"]{color:light-dark(#ac2938,#ff949c)}
+.assertion-status[data-status="PENDING"]{color:light-dark(#205ea8,#87bdff)}
+.assertion-status[data-status="REVISED"]{color:light-dark(#7241a6,#c6a3ff)}
+.assertion-revision{display:inline-block;margin-top:8px;font:13px/1.7 var(--mono)}
+.assertion-red,.dock-hit .tt.assertion-red,[data-theme="dark"] .dock-hit .assertion-red mark{color:light-dark(#c01e2b,#ff797f)}
 .backlink{font-size:11px;color:var(--muted)}
 /* 笔记：投稿署名 + 纯文本正文（不高亮，只保证换行与缩进） */
 .byline{font-size:11px;color:var(--faint);font-family:var(--mono);margin:-4px 0 6px}

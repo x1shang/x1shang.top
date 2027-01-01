@@ -1512,11 +1512,29 @@
     });
   }
 
+  // 断言列表、详情与无脚本预渲染页共用的编号、状态和版本链接。
+  const assertionNumber = a => '#' + String(a.number).padStart(3, '0');
+  function assertionMeta(a) {
+    const status = escape(a.status || 'PASS');
+    const date = String(a.date || '').slice(0, 10);
+    const stamp = date.replace(/-/g, '.') + (a.time ? ' ' + a.time : '');
+    return `<div class="reading-meta assertion-meta">
+      ${a.number ? `<strong>${escape(assertionNumber(a))}</strong>` : ''}
+      <span class="assertion-status" data-status="${status}">${status}</span>
+      <time datetime="${escape(date + (a.time ? 'T' + a.time : ''))}">${escape(stamp)}</time>${(a.tags || []).map(t => `<span>#${escape(t)}</span>`).join('')}
+    </div>`;
+  }
+  function assertionRevision(next, href) {
+    return `<a class="assertion-revision" href="${escape(href)}">↳ Superseded by ${escape(assertionNumber(next))}</a>`;
+  }
+
   /* ========================= 8. 导出 ========================= */
 
   root.Render = {
     version: '1.0.0',
     escape: escape,
+    assertionMeta,
+    assertionRevision,
     md: md,
     math: math,
     sanitizeHtml: sanitizeHtml,

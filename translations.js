@@ -18,7 +18,7 @@ window.SITE_TRANSLATIONS = {
   "论文、研究，与尚未解答的问题。": "Papers, research, and questions still open.",
   "学术联系：": "Academic contact: ",
   "给值得展开的想法，留一整页的空间。": "A whole page for an idea worth exploring.",
-  "短一点的文字，未必轻一点。": "Fewer words, just as much to say.",
+  "断言可能失效，可能出错": "Things I have held to be true.",
   "快门落下时，留住片刻的光。": "A moment of light, caught by the shutter.",
   "让旋律继续，让思绪慢下来。": "Let the music play. Let your thoughts slow down.",
   "互联网很大，很高兴与你相遇。": "It's a big web. I'm glad our paths crossed.",

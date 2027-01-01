@@ -22,7 +22,7 @@ window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate, tips
     show(hits, query = '') {
       dock.hits = hits; dock.cursor = hits.length ? 0 : -1;
       dock.results.setAttribute('role', 'listbox');
-      dock.results.innerHTML = hits.length ? ui`<div class="dock-hits">${hits.map((h, i) => ui`<button type="button" id="dock-hit-${i}" class="dock-hit" role="option" data-hit="${i}" aria-selected="${i === 0}"><span class="n">${i + 1}</span><span class="kind">${esc(h.label || tr('内容'))}</span><span class="tt">${markTerms(h.title, query)}</span><span class="snip">${markTerms(h.snip || h.text || h.route || '', query)}</span></button>`).join('')}</div>` : tr('<p class="dock-empty">没有匹配的内容。</p>');
+      dock.results.innerHTML = hits.length ? ui`<div class="dock-hits">${hits.map((h, i) => ui`<button type="button" id="dock-hit-${i}" class="dock-hit" role="option" data-hit="${i}" aria-selected="${i === 0}"><span class="n">${i + 1}</span><span class="kind">${esc(h.label || tr('内容'))}</span><span class="tt${h.titleColor === 'red' ? ' assertion-red' : ''}">${markTerms(h.title, query)}</span><span class="snip">${markTerms(h.snip || h.text || h.route || '', query)}</span></button>`).join('')}</div>` : tr('<p class="dock-empty">没有匹配的内容。</p>');
       dock.expand(true);
       dock.select(0);
     },

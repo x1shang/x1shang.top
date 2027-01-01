@@ -160,7 +160,22 @@ async function collectText(kind, dir, seen) {
     if (kind === 'articles') {
       rows.push({ ...common, summary: String(data.summary || data.description || firstLine(body)) });
     } else if (kind === 'assertions') {
-      rows.push(common);
+      const status = String(data.status ?? '').trim().toUpperCase() || 'PASS';
+      if (!['PASS', 'ONHOLD', 'EXPIRED', 'FAILED', 'PENDING', 'REVISED'].includes(status)) {
+        throw new Error(`${rel(file)} 断言状态无效：${status}`);
+      }
+      if ((status === 'REVISED') !== Boolean(data.supersededby)) {
+        throw new Error(`${rel(file)} 仅 REVISED 断言需要填写 supersededBy，值为新版断言的 id`);
+      }
+      if (data.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(data.time)) {
+        throw new Error(`${rel(file)} 断言时间应写作 HH:mm`);
+      }
+      rows.push({
+        ...common, number: data.number, status,
+        ...(data.time && { time: data.time }),
+        ...(data.supersededby && { supersededBy: String(data.supersededby) }),
+        ...(data.titlecolor === 'red' && { titleColor: 'red' }),
+      });
     } else if (kind === 'papers') {
       rows.push({
         ...common,
@@ -568,6 +583,25 @@ function runPhotos() {
 const seenIds = new Set();
 const articles = await collectText('articles', path.join(ROOT, 'content/articles'), seenIds);
 const assertions = await collectText('assertions', path.join(ROOT, 'content/assertions'), seenIds);
+const assertionsById = new Map(assertions.map(a => [a.id, a]));
+const numbers = new Set();
+for (const a of assertions) {
+  if (a.number != null) {
+    if (!Number.isSafeInteger(a.number) || a.number < 1 || numbers.has(a.number)) {
+      throw new Error(`断言 ${a.id} 的编号无效或重复：${a.number}`);
+    }
+    numbers.add(a.number);
+  }
+  const seen = new Set();
+  for (let item = a; item.supersededBy; item = assertionsById.get(item.supersededBy)) {
+    if (seen.has(item.id)) throw new Error(`断言修订链接形成循环：${item.id}`);
+    if (!assertionsById.has(item.supersededBy)) throw new Error(`断言 ${item.id} 指向不存在的新版：${item.supersededBy}`);
+    seen.add(item.id);
+  }
+}
+// 未指定编号时，按时间从最早的断言开始补号，独立于前端热度排序。
+let lastNumber = Math.max(0, ...numbers);
+for (const a of [...assertions].reverse()) a.number ??= ++lastNumber;
 const papers = await collectText('papers', path.join(ROOT, 'content/papers'), seenIds);
 const notes = await collectText('notes', path.join(ROOT, 'content/notes'), seenIds);
 const friendsFile = await collectText('friends', path.join(ROOT, 'content/friends'), seenIds);
@@ -689,7 +723,7 @@ if (prevAuto && stripGen(prevAuto) === stripGen(nextAuto)) {
 /* 订阅源 */
 const feedItems = [
   ...articles.map((a) => ({ title: a.title, date: a.date, summary: a.summary, link: siteCfg.url + pathOf('articles', a.id) })),
-  ...assertions.map((a) => ({ title: firstLine(a.body) || a.date, date: a.date, summary: a.body.slice(0, 200), link: siteCfg.url + pathOf('assertions', a.id) })),
+  ...assertions.map((a) => ({ title: a.title || firstLine(a.body) || a.date, date: a.date, summary: a.body.slice(0, 200), link: siteCfg.url + pathOf('assertions', a.id) })),
   ...papers.map((p) => ({ title: p.title, date: p.date, summary: p.abstract, link: siteCfg.url + pathOf('papers', p.id) })),
 ].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 40);
 const xml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
@@ -793,7 +827,12 @@ async function writeShell(kindKey, it) {
   const byline = kindKey === 'notes' && it.nickname
     ? `<p class="byline">投稿：${xml(it.nickname)}${it.owner ? ' · <span class="badge owner" title="站长发布">站长</span>' : ''}${it.updated ? ` · 更新于 ${xml(it.updated)}` : ''}${it.ext ? ` · ${xml(String(it.ext).toUpperCase())}` : ''}</p>`
     : '';
-  const main = `<article class="prose" data-prerendered="${xml(urlPath)}">${it.title ? `<h1>${xml(it.title)}</h1>` : ''}${byline}${bodyHtml}</article>`;
+  const isAssertion = kindKey === 'assertions' && Render;
+  const meta = isAssertion ? Render.assertionMeta(it) : '';
+  const next = isAssertion && assertionsById.get(it.supersededBy);
+  const revision = next ? Render.assertionRevision(next, `assertions/${encodeURIComponent(next.id)}/`) : '';
+  const titleAttr = it.titleColor === 'red' ? ' class="assertion-red"' : '';
+  const main = `<article class="prose" data-prerendered="${xml(urlPath)}">${it.title ? `<h1${titleAttr}>${xml(it.title)}</h1>` : ''}${byline}${meta}${bodyHtml}${revision}</article>`;
   // 内容可能包含 $& 等字符，让 replace 按字面插入生成的 HTML。
   let html = template.replace(HEAD_BLOCK, () => head);
   html = html.replace('<body>', '<body class="reading">');

@@ -1,6 +1,6 @@
 /* app.js — 纯静态站点：视图、检索、播放器
    内容 = content.auto.js（自动扫描 content/ 与 assets/）+ content.js（手工条目，同 id 优先）
-   排序 = 文章、断言、学术兼顾新作、常读内容和主题分布
+   排序 = 断言按编号倒序，文章和学术兼顾新作、常读内容和主题分布
    检索 = 底部常驻命令行（全站含正文）
    阅读页 = 简约版式；索引页 = 仿 okmij.org Index 的自适应均衡分栏链接
    没有留言、点赞、友链申请：整站静态，互动层已移除。 */
@@ -15,6 +15,8 @@
     sanitizeHtml: (s) => String(s ?? ''),
     renderFile: (f) => ui`<p>${String(f.body ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}</p>`,
     math: () => {},
+    assertionMeta: (a) => `<div class="reading-meta">${esc(a.status || 'PASS')} · ${esc(a.date)}</div>`,
+    assertionRevision: (next, href) => `<a href="${esc(href)}">↳ Superseded by ${esc(next.title || next.id)}</a>`,
   };
 
   /* ------------------------------------------------------------------ 工具 */
@@ -81,7 +83,7 @@
   ];
   const descriptions = {
     academic: '论文、研究，与尚未解答的问题。', articles: '给值得展开的想法，留一整页的空间。',
-    assertions: '短一点的文字，未必轻一点。',
+    assertions: '断言可能失效，可能出错',
     notes: '任何人可以投稿，任何人可以指正。',
     photography: '快门落下时，留住片刻的光。', music: '让旋律继续，让思绪慢下来。',
     friends: '互联网很大，很高兴与你相遇。', about: '这座小站的记录与刻度。',
@@ -344,10 +346,12 @@
     return ranked.concat(pool.map(row => row.it), samples);
   }
 
+  const assertionsById = new Map(C.assertions.map(a => [String(a.id), a]));
+
   // 首页、栏目和命令行共用同一顺序，动态仍从原始内容按日期取最新三条。
   const lists = {
     articles: rankWriting(C.articles),
-    assertions: rankWriting(C.assertions),
+    assertions: [...C.assertions].sort((a, b) => Number(!!a.test) - Number(!!b.test) || b.number - a.number || byDate(a, b)),
     papers: rankWriting(C.papers),
     notes: [...C.notes].sort(byHeatThenTime),
     photos: [...C.photos].sort(byHeatThenTime),
@@ -363,6 +367,7 @@
       searchIndex.push({
         kind, label, route,
         title: item.title || item.name || '',
+        titleColor: item.titleColor,
         date: fmt(item.date),
         text: plain([item.summary, item.abstract, item.description, item.body, item.caption, item.location, (item.tags || []).join(' '), item.authors, item.venue, extra].filter(Boolean).join(' \n ')),
       });
@@ -370,7 +375,7 @@
     searchIndex = [];
     for (const [id, label] of sections) searchIndex.push({ kind: 'page', label: tr('页面'), route: ui`#${id}`, title: tr(label), date: '', text: tr(descriptions[id] || '') });
     for (const a of lists.articles) push('article', tr('文章'), a, ui`#articles/${encodeURIComponent(a.id)}`);
-    for (const a of lists.assertions) push('assertion', tr('断言'), { ...a, title: assertionLabel(a, 42) }, ui`#assertions/${encodeURIComponent(a.id)}`);
+    for (const a of lists.assertions) push('assertion', tr('断言'), { ...a, title: assertionLabel(a, 42) }, ui`#assertions/${encodeURIComponent(a.id)}`, a.status || 'PASS');
     for (const p of lists.papers) push('paper', tr('学术'), p, ui`#academic/${encodeURIComponent(p.id)}`);
     for (const n of lists.notes) push('note', tr('笔记'), n, ui`#notes/${encodeURIComponent(n.id)}`, n.nickname || '');
     for (const p of lists.photos) push('photo', tr('摄影'), p, ui`#photography/${encodeURIComponent(p.id)}`);
@@ -470,6 +475,7 @@
   const head = (id, title) => ui`<div class="eyebrow"><span>PERSONAL INDEX / ${(sections.find((x) => x[0] === id) || [, , 'READING'])[2].toUpperCase()}</span><span>x1shang / ${new Date().getFullYear()}</span></div><h1 class="page-title">${esc(tr(title))}</h1><p class="lead">${tr(descriptions[id] || '')}</p>`;
   const empty = (title, text = tr('新的内容会慢慢出现在这里。')) => ui`<div class="empty"><b>${title}</b>${text}</div>`;
   const runLink = (href, label, extra = '') => ui`<a href="${safe(href)}"${extra}>${esc(label)}</a>`;
+  const titleAttr = a => a.titleColor === 'red' ? ' class="assertion-red"' : '';
   const joinRun = (rows, fallback) => rows.length ? rows.join('<span class="dot">·</span>') : ui`<span class="meta">${fallback}</span>`;
 
   /* 分享：国内社媒（微信/QQ/小红书/微博正文）基本不读 OG 卡片，所以不走"分享到 X"那套，
@@ -547,7 +553,7 @@
       .sort((a, b) => fmt(b[1].date).localeCompare(fmt(a[1].date)))
       .slice(0, 3);
     const updateRow = ([kind, it, href]) =>
-      ui`${runLink(href, it.title || it.location || assertionLabel(it, 24) || tr('未命名'))}<span class="meta">${UPD_KIND[kind]} · ${esc(fmt(it.date))}</span>`;
+      ui`${runLink(href, it.title || it.location || assertionLabel(it, 24) || tr('未命名'), titleAttr(it))}<span class="meta">${UPD_KIND[kind]} · ${esc(fmt(it.date))}</span>`;
 
     const categories = [
       cat(tr('快捷入口'), joinRun(shortcuts, '—'), { short: true }),
@@ -563,7 +569,7 @@
 
       cat(tr('文章'), joinRun(articles.slice(0, limit).map((a) => runLink(ui`#articles/${encodeURIComponent(a.id)}`, a.title)), tr('还没有文章：把 .md 丢进 content/articles/')),
         { note: articles.length ? ui`${articles.length} 篇` : '', more: articles.length ? tr('<a href="#articles">全部文章 →</a>') : '' }),
-      cat(tr('断言'), joinRun(assertions.slice(0, limit).map((a) => runLink(ui`#assertions/${encodeURIComponent(a.id)}`, assertionLabel(a, 26))), tr('还没有断言：把短句丢进 content/assertions/')),
+      cat(tr('断言'), joinRun(assertions.slice(0, limit).map((a) => runLink(ui`#assertions/${encodeURIComponent(a.id)}`, assertionLabel(a, 26), titleAttr(a))), tr('还没有断言：把短句丢进 content/assertions/')),
         { note: assertions.length ? ui`${assertions.length} 则` : '', more: assertions.length ? tr('<a href="#assertions">全部断言 →</a>') : '' }),
       cat(tr('笔记'), joinRun(notes.slice(0, limit).map((n) => runLink(ui`#notes/${encodeURIComponent(n.id)}`, n.title)), tr('笔记库还空着：去 submit.x1shang.top 投第一篇')),
         { note: notes.length ? ui`${notes.length} 篇 · 公开投稿` : '', more: notes.length ? tr('<a href="#notes">全部笔记 →</a>') : '' }),
@@ -631,22 +637,29 @@
       <article class="prose" data-format="${esc(a.format || 'md')}">${R.renderFile({ format: a.format, body: a.body })}</article>`;
   }
 
+  function assertionRevision(a) {
+    const next = assertionsById.get(a.supersededBy);
+    return next ? R.assertionRevision(next, `#assertions/${encodeURIComponent(next.id)}`) : '';
+  }
+
   function assertionsList() {
     const list = lists.assertions;
     if (!list.length) return head('assertions', tr('断言')) + empty(tr('等待下一个念头'), tr('把短句丢进 content/assertions/，一个文件一则。'));
-    return head('assertions', tr('断言')) + list.map((a) => ui`<article class="idx-item${a.test ? ' is-test' : ''}" style="display:block">
-        <div class="reading-meta"><span>${esc(fmt(a.date))}</span>${(a.tags || []).map((t) => ui`<span>#${esc(t)}</span>`).join('')}${a.test ? testBadge(a) : ''}</div>
-        <div class="prose" style="margin:10px 0 0">${R.renderFile({ format: a.format, body: a.body })}</div>
+    return head('assertions', tr('断言')) + list.map((a) => ui`<article class="idx-item assertion${a.test ? ' is-test' : ''}">
+        ${R.assertionMeta(a)}${testBadge(a)}
+        ${a.title ? ui`<h2>${runLink(`#assertions/${encodeURIComponent(a.id)}`, a.title, titleAttr(a))}</h2>` : ''}
+        <div class="prose">${R.renderFile(a)}</div>
+        ${assertionRevision(a)}
       </article>`).join('');
   }
 
   function assertionDetail(id) {
-    const a = C.assertions.find((x) => String(x.id) === id);
+    const a = assertionsById.get(id);
     if (!a) return empty(tr('断言未找到'), tr('<a href="#assertions">返回断言列表</a>'));
     return ui`<a class="backlink" href="#assertions">← 断言</a>
-      <div class="reading-head"><h1>${esc(assertionLabel(a, 46) || tr('断言'))}</h1>${testBadge(a)}
-      <div class="reading-meta"><span>${esc(fmt(a.date))}</span>${(a.tags || []).map((t) => ui`<span>#${esc(t)}</span>`).join('')}</div></div>
-      <article class="prose" data-format="${esc(a.format || 'md')}">${R.renderFile({ format: a.format, body: a.body })}</article>`;
+      <div class="reading-head"><h1${titleAttr(a)}>${esc(a.title || assertionLabel(a, 46) || tr('断言'))}</h1>${testBadge(a)}
+      ${R.assertionMeta(a)}</div>
+      <article class="prose" data-format="${esc(a.format || 'md')}">${R.renderFile(a)}${assertionRevision(a)}</article>`;
   }
 
   /* 笔记：公开投稿的条目。热度全是 0（不按访客排），于是 byHeatThenTime 退化成按日期倒序，

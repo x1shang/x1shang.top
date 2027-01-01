@@ -58,11 +58,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/fetch-repos.mjs
 
-      - name: 每日检查网易云曲目可用性（VIP / 直链快照，失败保留上次有效状态，不修改 content/music.json）
+      - name: 每日仅隐藏明确转为 VIP 的网易云曲目
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *'
-        run: node tools/fetch-netease.mjs --sync
+        run: node tools/fetch-netease.mjs --vip-only
 
       - name: 重建内容包（文章热度 + 音乐可用性快照）+ 预渲染页 + sitemap
+        env:
+          NETEASE_SKIP: '1'
         run: node tools/build-content.mjs
 
       - name: 有变化就提交

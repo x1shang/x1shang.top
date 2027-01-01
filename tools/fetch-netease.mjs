@@ -5,17 +5,19 @@
  * 设计要点：
  *   1. 数据分离：绝不修改人工维护的 content/music.json，所有自动更新的 VIP / 可播放状态、
  *      专辑、封面、歌词均保存在 tools/netease-cache.json。
- *   2. 公开无登录检测：不依赖账号登录或私人 Cookie，不绕过付费与版权限制。
+ *   2. 每日 --vip-only 只读歌曲详情，仅隐藏明确转为 VIP 的在播网易云曲目。
+ *   3. 手动全量检测与本地首次建档：不依赖账号登录或私人 Cookie，不绕过付费与版权限制。
  *      - 批量调用 music.163.com/api/song/detail/?ids=[...] 获取 fee / status / copyright / 封面 / 时长
  *      - 对非 VIP、有版权曲目探测 music.163.com/song/media/outer/url?id=<ID>.mp3（redirect: manual）
  *        并对跳转后的 CDN 地址做 HEAD 校验，识别 404 失效、非音频响应及仅能试听的短片段。
  *      - 歌词仅对可播放且尚未缓存歌词的曲目按需抓取，避免每日重复请求。
- *   3. 容错与限流保护：
+ *   4. 手动全量检测的容错与限流保护：
  *      - 分批请求 + 节流间隔 + 遇到 405/406/429/5xx 指数退避重试。
  *      - 单曲检测因网络或接口故障失败时，严格保留上一次有效状态（不误隐藏）。
  *      - 若半数以上曲目检测失败（熔断保护），放弃覆写缓存并输出告警日志。
  *
  * 用法：
+ *   node tools/fetch-netease.mjs --vip-only [--dry]
  *   node tools/fetch-netease.mjs --sync [--dry] [--refresh-lyrics] [--min-interval 18]
  *   node tools/fetch-netease.mjs 1809646618 3361076230 [--refresh]
  *   node tools/fetch-netease.mjs --all --refresh
@@ -79,7 +81,7 @@ export function flattenCatalogItems(catalog) {
 }
 
 /** 扫描曲库（优先 content/music.json，兼容旧 assets/music/*.md），返回需检测的网易云 ID 及本地音频统计 */
-export async function scanCatalogMusic({ catalogFile = CATALOG_FILE, root = ROOT } = {}) {
+export async function scanCatalogMusic({ catalogFile = CATALOG_FILE, root = ROOT, remoteOnly = false } = {}) {
   if (existsSync(catalogFile)) {
     const catalog = JSON.parse(await readFile(catalogFile, 'utf8'));
     const items = flattenCatalogItems(catalog);
@@ -90,6 +92,7 @@ export async function scanCatalogMusic({ catalogFile = CATALOG_FILE, root = ROOT
     let cloudOnlySkipped = 0;
 
     for (const item of items) {
+      if (remoteOnly && (item.excluded === true || item.localFile)) continue;
       const nid = String(item.neteaseId ?? (isSongId(item.id) ? item.id : '')).trim();
       if (item.localFile) {
         localStats.total++;
@@ -259,6 +262,54 @@ export async function probePlayable(id, opts = {}) {
   return res.ok ? res.playable : null;
 }
 
+const detailUrl = (ids) => `https://music.163.com/api/song/detail/?ids=[${ids.join(',')}]`;
+
+/** 每日任务仅允许已可播的外链曲目转为 VIP。未知、缺失和失败均不写入缓存。 */
+export async function hideNewVipTracks({
+  catalogFile = CATALOG_FILE, cacheFile = CACHE_FILE, fetchFn = globalThis.fetch,
+  batchDelayMs = 750, timeout = DEFAULT_TIMEOUT, write = true,
+} = {}) {
+  if (process.env.NETEASE_SKIP) return [];
+  const { neteaseIds } = await scanCatalogMusic({ catalogFile, remoteOnly: true });
+  const cache = await readCache(cacheFile);
+  const ids = neteaseIds.filter((id) => {
+    const s = cache.songs[id];
+    return s?.playable === true && !s.vip && !s.trialOnly && (s.fee === 0 || s.fee === 8);
+  });
+  const hidden = [];
+  const now = new Date().toISOString();
+  for (let i = 0; i < ids.length; i += 30) {
+    if (i && batchDelayMs > 0) await sleep(batchDelayMs);
+    const batch = ids.slice(i, i + 30);
+    let data;
+    try {
+      const res = await fetchFn(detailUrl(batch), {
+        headers: HEADERS, redirect: 'error', signal: AbortSignal.timeout(timeout),
+      });
+      if (res.status !== 200) continue;
+      data = await res.json();
+    } catch {
+      continue;
+    }
+    if (data?.code !== 200 || !Array.isArray(data.songs)) continue;
+    for (const id of batch) {
+      const matches = data.songs.filter((s) =>
+        s?.id === id || (Number.isSafeInteger(s?.id) && String(s.id) === id));
+      if (matches.length !== 1 || matches[0].fee !== 1) continue;
+      cache.songs[id] = {
+        ...cache.songs[id], fee: 1, vip: true, playable: false, reason: 'vip',
+        checkedAt: now, lastSuccessAt: now, lastError: '',
+      };
+      hidden.push(id);
+    }
+  }
+  if (write && hidden.length) {
+    cache.updatedAt = now;
+    await writeFile(cacheFile, JSON.stringify(cache, null, 1) + '\n', 'utf8');
+  }
+  return hidden;
+}
+
 /** 批量拉取网易云公开歌曲详情（每次最多 batchSize 首），单批失败自动降级或记录失败 */
 export async function fetchSongDetailsBatch(ids, { fetchFn = globalThis.fetch, batchSize = 30, batchDelayMs = 750, timeout = DEFAULT_TIMEOUT } = {}) {
   const songsById = new Map();
@@ -268,7 +319,7 @@ export async function fetchSongDetailsBatch(ids, { fetchFn = globalThis.fetch, b
   for (let i = 0; i < ids.length; i += batchSize) {
     if (i > 0 && batchDelayMs > 0) await sleep(batchDelayMs);
     const batch = ids.slice(i, i + batchSize);
-    const url = `https://music.163.com/api/song/detail/?ids=[${batch.join(',')}]`;
+    const url = detailUrl(batch);
     try {
       const res = await fetchWithRetry(url, { headers: HEADERS }, { fetchFn, tries: 3, baseDelay: 1500, timeout });
       if (!res.ok) throw new Error(`song/detail HTTP ${res.status}`);
@@ -630,7 +681,11 @@ export function formatReportMarkdown(report) {
 
 /* ------------------------------------------------------------------ CLI */
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
-if (isMain) {
+if (isMain && process.argv.includes('--vip-only')) {
+  const dry = process.argv.includes('--dry');
+  const hidden = await hideNewVipTracks({ write: !dry });
+  if (dry) console.log('将隐藏的 VIP 曲目 ID', hidden);
+} else if (isMain) {
   const argv = process.argv.slice(2);
   const flag = (n) => argv.includes(n);
   const opt = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };

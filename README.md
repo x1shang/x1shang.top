@@ -93,13 +93,13 @@ git add -A && git commit -m "更新内容" && git push
 
 底栏的月亮 / 太阳按钮切换主题；`theme` 切换、`theme dark` / `theme light` 指定主题，`theme system` 跟随系统。主题会自动记忆。暗色首页使用 @STAR素材(CC0) 星空与低饱和蓝色雪山合成，来源见 [图片说明](assets/milky-way-source.md)。
 
-## 音乐（统一曲库 + 每日可用性自动同步）
+## 音乐（统一曲库与每日 VIP 检查）
 
 音乐系统采用**人工维护与自动状态分离**的纯静态架构：
 
 - **人工维护入口（自动化永不覆写）**：`content/music.json`，统一保存曲目登记、分类标签树、红心标记、音乐万年历、多乐章结构、本地音频路径与个人思考（`thoughts`）。日常维护只需编辑该 JSON（以及向 `assets/music/` 放入本地音频/同名 `.lrc`），无需修改前端代码。
-- **自动更新状态缓存**：`tools/netease-cache.json`，由 `tools/fetch-netease.mjs` 和每日工作流（`.github/workflows/stats.yml`）更新网易云 VIP 状态、外链可播放性、试听片段识别、封面与歌词快照。
-- **构建产物**：运行 `npm run text` / `npm run build` 时，`tools/build-content.mjs` 合并 `content/music.json` 与 `tools/netease-cache.json` 生成 `content.auto.js`，仅向访客展示当前可完整播放的作品；VIP、无版权、失效、仅试听或未配本地文件的纯云盘曲目会自动隐藏，恢复免费后自动重新展示。
+- **自动更新状态缓存**：`tools/netease-cache.json`，每日任务只隐藏明确转为 VIP 的网易云曲目。本地新增曲目及手动全量检查时才探测外链并按需补充封面和歌词。
+- **构建产物**：运行 `npm run text` / `npm run build` 时，`tools/build-content.mjs` 合并 `content/music.json` 与 `tools/netease-cache.json` 生成 `content.auto.js`，按缓存状态与本地音频配置生成歌单。已隐藏的 VIP 曲目转免后，需要手动复核再恢复。
 
 ### 常见维护操作指南
 
@@ -121,7 +121,7 @@ git add -A && git commit -m "更新内容" && git push
 }
 ```
 
-- **网易云曲目**：填好网易云歌曲 ID（链接 `song?id=` 后的数字）作为 `id` 与 `neteaseId`，`localFile` 填 `null`。保存后运行 `npm run text` 会自动抓元数据、歌词并探测是否可播（即使当前是 VIP 也可以先登记，未来转免会自动出现）。
+- **网易云曲目**：填好网易云歌曲 ID（链接 `song?id=` 后的数字）作为 `id` 与 `neteaseId`，`localFile` 填 `null`。保存后运行 `npm run text` 会自动抓元数据、歌词并探测是否可播（当前是 VIP 也可先登记，转免后可手动复核）。
 - **本地音频**：把 `.mp3`（及可选同名 `.lrc` 歌词）放进 `assets/music/`，`localFile` 填文件名（如 `"my-song.mp3"`）。若是纯本地自传、没有网易云公开曲库条目，加 `"cloudOnly": true` 并把 `neteaseId` 设为 `null`（或保留云盘 ID）。如需临时隐藏某首本地音频，可加 `"localPublic": false` 或 `"excluded": true`。
 
 #### 2. 添加或隐藏标签
@@ -197,12 +197,13 @@ npm run check           # 校验曲库结构、标签树、本地音频文件及
 
 离线重建（跳过所有网易云网络请求，只用现有缓存）：`NETEASE_SKIP=1 npm run text`。
 
-#### 9. 排查自动更新失败
-每日定时任务由 `.github/workflows/stats.yml` 在每天 `03:17 UTC`（及手动触发 `workflow_dispatch`）执行 `node tools/fetch-netease.mjs --sync` 与 `node tools/build-content.mjs`。排查步骤：
-1. **查看 Actions 运行摘要（Job Summary）与日志**：重点看 `新增可播放`、`新增失效/变VIP`、`检测失败（已保留旧状态）` 及是否触发了**熔断保护**（超过 50% 曲目失败时脚本会自动放弃覆写缓存，避免海外 runner 遇网络故障导致大面积误隐藏）。
-2. **海外机房连不上网易云或限流（HTTP 405/406/429 / 超时）**：可在本地电脑执行 `npm run netease && npm run text && npm run check` 后提交 `tools/netease-cache.json`、`content.auto.js` 与 `index.html`。
-3. **单曲状态异常或试听误判**：运行 `node tools/fetch-netease.mjs <歌曲ID> --refresh` 单独查看该曲目的 `fee`、外链跳转及 `HEAD` 校验结果；确认无误后重跑 `npm run text`。
-4. **工作流长时间未触发**：GitHub 会在仓库连续 60 天无新提交时暂停定时任务，在仓库 Actions 页面点击 Enable workflow 或推送一次提交即可恢复。
+#### 9. 每日 VIP 检查
+
+`.github/workflows/stats.yml` 每天 03:17 UTC（北京时间 11:17）及手动触发时运行 `node tools/fetch-netease.mjs --vip-only`。只查询已可播放的网易云外链曲目。详情接口成功返回、ID 唯一匹配且 `fee` 从 0 或 8 变为数字 1 时，才将该曲目标为 VIP 并隐藏。没有符合条件的变化时不写缓存。
+
+任务不探测外链，不自动恢复已隐藏的曲目。超时、请求失败、返回缺失或字段含糊时静默跳过。自动重建使用 `NETEASE_SKIP=1`，避免再次联网。手动全量检查仍会根据外链结果更新缓存，请先用 `npm run music:check` 预览。
+
+可运行 `node --test tools/test-netease-vip.mjs` 离线验证每日规则。
 
 ### 网易云接入机制说明
 

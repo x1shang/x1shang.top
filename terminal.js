@@ -122,7 +122,7 @@ find -i "quantum" / Select-String -Pattern "quantum"
 j / k                           Scroll down / up, or move through results
 gg / G                          Top / bottom; also works outside the input
 g h / g a / g t / g p / g m / g f / g w
-                                Home / Articles / Thoughts / Photography / Music / Friends / Projects
+                                Home / Articles / Assertions / Photography / Music / Friends / Projects
 random [section]                Open a random entry
 theme [light|dark|system]        Toggle theme, or choose light / dark / system
 back / forward                  Browser back / forward

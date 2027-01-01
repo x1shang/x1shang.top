@@ -72,7 +72,7 @@
 
   const sections = [
     ['home', '主页', 'Home'], ['academic', '学术', 'Academic'], ['articles', '文章', 'Articles'],
-    ['assertions', '断言', 'Thoughts'], ['notes', '笔记', 'Notes'], ['photography', '摄影', 'Photography'],
+    ['assertions', '断言', 'Assertions'], ['notes', '笔记', 'Notes'], ['photography', '摄影', 'Photography'],
     ['music', '音乐', 'Music'], ['friends', '友链', 'Friends'], ['about', '关于', 'About'],
   ];
   /** 作品不再由本站承载：侧栏「作品」直接外链到导航页（磁贴 + 作品区都在那边） */
@@ -637,20 +637,39 @@
       <article class="prose" data-format="${esc(a.format || 'md')}">${R.renderFile({ format: a.format, body: a.body })}</article>`;
   }
 
+  let assertionsPassOnly = false;
+  const isPassAssertion = (a) => String(a.status || 'PASS').trim().toUpperCase() === 'PASS';
+
   function assertionRevision(a) {
     const next = assertionsById.get(a.supersededBy);
     return next ? R.assertionRevision(next, `#assertions/${encodeURIComponent(next.id)}`) : '';
   }
 
+  function renderAssertionsInner() {
+    const shown = assertionsPassOnly ? lists.assertions.filter(isPassAssertion) : lists.assertions;
+    const filterBar = ui`<div class="assertion-filter-bar"><button type="button" class="assertion-filter" data-assertion-filter aria-pressed="${assertionsPassOnly}">${assertionsPassOnly ? tr('全部显示') : tr('只显示 PASS')}</button></div>`;
+    const body = shown.length
+      ? shown.map((a) => ui`<article class="idx-item assertion${a.test ? ' is-test' : ''}">
+          ${R.assertionMeta(a)}${testBadge(a)}
+          ${a.title ? ui`<h2>${runLink(`#assertions/${encodeURIComponent(a.id)}`, a.title, titleAttr(a))}</h2>` : ''}
+          <div class="prose">${R.renderFile(a)}</div>
+          ${assertionRevision(a)}
+        </article>`).join('')
+      : empty(tr('暂无 PASS 断言'), '');
+    return filterBar + body;
+  }
+
   function assertionsList() {
-    const list = lists.assertions;
-    if (!list.length) return head('assertions', tr('断言')) + empty(tr('等待下一个念头'), tr('把短句丢进 content/assertions/，一个文件一则。'));
-    return head('assertions', tr('断言')) + list.map((a) => ui`<article class="idx-item assertion${a.test ? ' is-test' : ''}">
-        ${R.assertionMeta(a)}${testBadge(a)}
-        ${a.title ? ui`<h2>${runLink(`#assertions/${encodeURIComponent(a.id)}`, a.title, titleAttr(a))}</h2>` : ''}
-        <div class="prose">${R.renderFile(a)}</div>
-        ${assertionRevision(a)}
-      </article>`).join('');
+    if (!lists.assertions.length) return head('assertions', tr('断言')) + empty(tr('等待下一个念头'), tr('把短句丢进 content/assertions/，一个文件一则。'));
+    return head('assertions', tr('断言')) + ui`<div id="assertions-root">${renderAssertionsInner()}</div>`;
+  }
+
+  function refreshAssertionsView() {
+    const root = $('#assertions-root');
+    if (!root) return;
+    root.innerHTML = renderAssertionsInner();
+    fixRelativeUrls(root, relativePrefix());
+    if (R.math) { try { R.math(root); } catch { /* 公式渲染失败不影响阅读 */ } }
   }
 
   function assertionDetail(id) {
@@ -1149,6 +1168,14 @@
     if (shareBox) { onShareClick(shareBox); return; }
     const shot = e.target.closest('[data-photo]');
     if (shot && !shot.closest('dialog')) { openPhoto(shot.dataset.photo); return; }
+
+    const assertionFilter = e.target.closest('[data-assertion-filter]');
+    if (assertionFilter) {
+      assertionsPassOnly = !assertionsPassOnly;
+      refreshAssertionsView();
+      $('#assertions-root [data-assertion-filter]')?.focus({ preventScroll: true });
+      return;
+    }
 
     const tabBtn = e.target.closest('[data-music-tab]');
     if (tabBtn) {

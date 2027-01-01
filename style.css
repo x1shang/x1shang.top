@@ -415,6 +415,7 @@ dialog figcaption{text-align:center;font-size:12px;color:var(--muted);margin-top
 .dock-hit mark{background:rgba(200,205,212,.72);color:inherit;border-radius:3px}
 .dock-hit .date{color:#a8aeb4}
 .dock-empty{padding:10px 16px;font-family:var(--mono);font-size:12px;color:var(--muted);max-width:1270px;margin:0 auto}
+.dock-more{padding:8px 16px 4px;margin:4px 0 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
 /* ---------------------------------------------------------- 页脚 / 光效 */
 /* 页脚宽度跟版心的内容盒对齐（1440 − 55×2 = 1330），换了版心就要跟着换，否则宽屏上左右对不上 */

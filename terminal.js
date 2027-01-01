@@ -1,10 +1,10 @@
 /* 页面内的导航命令解释器；所有命令只操作本站 UI。 */
-window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate, tips, siteDays }) => {
+window.createSiteDock = ({ search, esc, markTerms, entries, hasRoute, path, navigate, tips, siteDays }) => {
   const { t: tr, ui } = window.SiteLanguage;
   const form = document.querySelector('#dock');
   const toggle = document.querySelector('#command-toggle');
   const searchPlaceholder = () => tr('全站检索：标题 / 正文 / 标签 / 照片 / 音乐 / 友链…');
-  const aliases = { h: 'home', home: 'home', index: 'home', 主页: 'home', a: 'articles', articles: 'articles', 文章: 'articles', academic: 'academic', papers: 'academic', 学术: 'academic', t: 'assertions', thoughts: 'assertions', assertions: 'assertions', 断言: 'assertions', p: 'photography', photos: 'photography', photography: 'photography', 摄影: 'photography', m: 'music', music: 'music', 音乐: 'music', f: 'friends', friends: 'friends', 友链: 'friends', about: 'about', 关于: 'about', w: 'works', works: 'works', 作品: 'works' };
+  const aliases = { h: 'home', home: 'home', index: 'home', 主页: 'home', a: 'articles', articles: 'articles', 文章: 'articles', academic: 'academic', papers: 'academic', 学术: 'academic', t: 'assertions', thoughts: 'assertions', assertions: 'assertions', 断言: 'assertions', n: 'notes', notes: 'notes', 笔记: 'notes', p: 'photography', photos: 'photography', photography: 'photography', 摄影: 'photography', m: 'music', music: 'music', 音乐: 'music', f: 'friends', friends: 'friends', 友链: 'friends', about: 'about', 关于: 'about', w: 'works', works: 'works', 作品: 'works' };
   const commands = ['help', 'man x1shang', 'ls', 'dir', 'Get-ChildItem', 'cd', 'Set-Location', 'pwd', 'Get-Location', 'open', 'start', 'Invoke-Item', 'goto', 'find', 'grep', 'Select-String', 'random', 'theme', 'j', 'k', 'gg', 'G', 'g h', 'g a', 'back', 'forward', 'clear', 'cls', 'exit', ':q', ':q!', 'sudo', 'date'];
   let timer = 0, historyIndex = 0, draft = '', chord = '', chordAt = 0;
   let history = [];
@@ -13,25 +13,30 @@ window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate, tips
   historyIndex = history.length;
   const dock = {
     input: document.querySelector('#dock-input'), results: document.querySelector('#dock-results'),
-    command: false, hits: [], cursor: -1, baseHash: '',
+    command: false, hits: [], total: 0, query: '', lastMessage: null, cursor: -1, baseHash: '',
     expand(value) {
       dock.results.hidden = !value;
       dock.input.setAttribute('aria-expanded', String(value));
       if (!value) dock.input.removeAttribute('aria-activedescendant');
     },
-    show(hits, query = '') {
-      dock.hits = hits; dock.cursor = hits.length ? 0 : -1;
+    show(hits, query = '', total = hits.total ?? hits.length) {
+      dock.hits = hits; dock.total = total; dock.query = query; dock.lastMessage = null; dock.cursor = hits.length ? 0 : -1;
       dock.results.setAttribute('role', 'listbox');
-      dock.results.innerHTML = hits.length ? ui`<div class="dock-hits">${hits.map((h, i) => ui`<button type="button" id="dock-hit-${i}" class="dock-hit" role="option" data-hit="${i}" aria-selected="${i === 0}"><span class="n">${i + 1}</span><span class="kind">${esc(h.label || tr('内容'))}</span><span class="tt${h.titleColor === 'red' ? ' assertion-red' : ''}">${markTerms(h.title, query)}</span><span class="snip">${markTerms(h.snip || h.text || h.route || '', query)}</span></button>`).join('')}</div>` : tr('<p class="dock-empty">没有匹配的内容。</p>');
+      const more = total > hits.length
+        ? ui`<p class="dock-more">仅显示前 ${hits.length} 条结果（共 ${total} 条匹配），可补充关键词或用「文章:」「音乐:」缩小范围。</p>`
+        : '';
+      dock.results.innerHTML = hits.length ? ui`<div class="dock-hits">${hits.map((h, i) => ui`<button type="button" id="dock-hit-${i}" class="dock-hit" role="option" data-hit="${i}" aria-selected="${i === 0}"><span class="n">${i + 1}</span><span class="kind">${esc(h.label || tr('内容'))}</span><span class="tt${h.titleColor === 'red' ? ' assertion-red' : ''}">${markTerms(h.title, query)}</span><span class="snip">${markTerms(h.snip || h.text || h.route || '', query)}</span></button>`).join('')}${more}</div>` : tr('<p class="dock-empty">没有匹配的内容。</p>');
       dock.expand(true);
       dock.select(0);
     },
     render(query) {
       if (!query.trim()) { dock.close(true); return; }
-      dock.show(search(query), query.replace(/^[^:：]+[:：]\s*/, ''));
+      const hits = search(query);
+      dock.show(hits, query.replace(/^[^:：]+[:：]\s*/, ''), hits.total ?? hits.length);
     },
-    message(text) {
-      dock.hits = []; dock.cursor = -1;
+    message(content) {
+      dock.hits = []; dock.total = 0; dock.query = ''; dock.lastMessage = content; dock.cursor = -1;
+      const text = typeof content === 'function' ? content() : content;
       dock.input.removeAttribute('aria-activedescendant');
       dock.results.setAttribute('role', 'region');
       dock.results.innerHTML = ui`<pre class="command-output" tabindex="0">${esc(text)}</pre>`;
@@ -47,7 +52,7 @@ window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate, tips
     },
     open(i = dock.cursor) {
       const hit = dock.hits[i];
-      if (!hit) { dock.message(tr('没有这个编号。先输入 ls 或 find 关键词，再 open 3。')); return; }
+      if (!hit) { dock.message(() => tr('没有这个编号。先输入 ls 或 find 关键词，再 open 3。')); return; }
       clearTimeout(timer);
       dock.input.value = ''; dock.close(true);
       if (hit.action) hit.action();
@@ -56,7 +61,7 @@ window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate, tips
       else dock.input.blur();
     },
     close(keepHash) {
-      clearTimeout(timer); dock.expand(false); dock.hits = []; dock.cursor = -1;
+      clearTimeout(timer); dock.expand(false); dock.hits = []; dock.total = 0; dock.query = ''; dock.lastMessage = null; dock.cursor = -1;
       if (!keepHash && location.hash.startsWith('#search/')) navigate(dock.baseHash || '#home');
     },
     mode(active) {
@@ -92,11 +97,11 @@ window.createSiteDock = ({ search, esc, markTerms, entries, path, navigate, tips
     }
     let [section, ...rest] = (raw || 'home').split('/');
     section = aliases[section.toLowerCase()];
-    if (!section) { dock.message(tr('未知页面。输入 ls / 查看所有入口，或 help 查看路径别名。')); return; }
+    if (!section) { dock.message(() => tr('未知页面。输入 ls / 查看所有入口，或 help 查看路径别名。')); return; }
     if (section === 'works') { navigate('https://navi.x1shang.top/'); return; }
-    try { rest = rest.filter(Boolean).map(x => encodeURIComponent(decodeURIComponent(x))); } catch { dock.message(tr('路径编码无效。')); return; }
+    try { rest = rest.filter(Boolean).map(x => encodeURIComponent(decodeURIComponent(x))); } catch { dock.message(() => tr('路径编码无效。')); return; }
     const route = ui`#${[section, ...rest].join('/')}`;
-    if (rest.length && !entries('all').some(x => x.route === route)) { dock.message(tr('这个内容路径不存在。输入 ls 或 find 查找。')); return; }
+    if (rest.length && !entries('all').some(x => x.route === route) && !(hasRoute && hasRoute(route))) { dock.message(() => tr('这个内容路径不存在。输入 ls 或 find 查找。')); return; }
     dock.close(true); navigate(route);
   }
   const help = () => window.SiteLanguage.get() === 'en' ? `Command mode: click > or press / to enter; Esc or exit to leave. Type directly in normal mode to search.
@@ -121,8 +126,8 @@ find article: physics           Filter by type (Chinese queries work too)
 find -i "quantum" / Select-String -Pattern "quantum"
 j / k                           Scroll down / up, or move through results
 gg / G                          Top / bottom; also works outside the input
-g h / g a / g t / g p / g m / g f / g w
-                                Home / Articles / Assertions / Photography / Music / Friends / Projects
+g h / g a / g t / g n / g p / g m / g f / g w
+                                Home / Articles / Assertions / Notes / Photography / Music / Friends / Projects
 random [section]                Open a random entry
 theme [light|dark|system]        Toggle theme, or choose light / dark / system
 back / forward                  Browser back / forward
@@ -132,7 +137,7 @@ clear / cls                     Clear output; exit / quit returns to search
 Tab: complete a command or page path.
 Esc: close photo → close output → leave command mode.
 Tab also reaches links, photos, music, theme, and language controls.
-Page aliases: home, articles, academic, assertions/thoughts, photography/photos, music, friends, about, works. Chinese aliases also work.
+Page aliases: home, articles, academic, assertions/thoughts, notes, photography/photos, music, friends, about, works. Chinese aliases also work.
 These are in-page navigation commands with familiar Bash / PowerShell aliases. They do not run system commands.` : ui`命令模式：点击 > 或按 / 进入；Esc / exit 退出；普通模式直接输入即可搜索。
 输入命令后按 Enter；命令不区分大小写（G 到底部，gg 到顶部）。
 
@@ -153,7 +158,7 @@ find 关键词 / grep 关键词 / Select-String 关键词  全站搜索（含正
 find -i "量子" / grep -i "量子" / Select-String -Pattern "量子"  同一搜索功能
 j / k                          下 / 上滚动；列表中选择下一 / 上一项
 gg / G                         页首 / 页尾；焦点离开输入框时也可直接按键
-g h / g a / g t / g p / g m / g f / g w  主页 / 文章 / 断言 / 摄影 / 音乐 / 友链 / 作品
+g h / g a / g t / g n / g p / g m / g f / g w  主页 / 文章 / 断言 / 笔记 / 摄影 / 音乐 / 友链 / 作品
 random [栏目]                  随机打开内容
 theme [light|dark|system]       切换主题 / 浅色 / 暗色 / 跟随系统
 back / forward                 浏览器后退 / 前进
@@ -161,7 +166,7 @@ clear / cls                    清空输出；exit / quit 返回普通搜索
 
 ↑↓：输入非空命令时调出历史；空输入时选择结果。Tab：补全命令或页面路径。
 Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链接、照片、音乐与主题按钮。
-页面别名：home/主页，articles/文章，academic/学术，assertions/断言，photography/摄影，music/音乐，friends/友链，about/关于，works/作品。
+页面别名：home/主页，articles/文章，academic/学术，assertions/断言，notes/笔记，photography/摄影，music/音乐，friends/友链，about/关于，works/作品。
 此处兼容 Bash / PowerShell 常用导航别名，不执行系统命令。`;
   function execute(line) {
     const raw = line.trim();
@@ -174,12 +179,16 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
     const arg = tokens.join(' ');
     if (raw === 'G') window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
     else if (cmd === 'man' && arg.toLowerCase() === 'x1shang') go('about');
-    else if (['help', '?', 'man'].includes(cmd)) dock.message(help());
-    else if (cmd === 'sudo') dock.message(tr('你确定你是站长吗？'));
+    else if (['help', '?', 'man'].includes(cmd)) dock.message(help);
+    else if (cmd === 'sudo') dock.message(() => tr('你确定你是站长吗？'));
     else if (cmd === 'date') {
-      const en = window.SiteLanguage.get() === 'en';
-      const now = new Date().toLocaleString(en ? 'en-US' : 'zh-CN', { hour12: false, timeZoneName: 'short' });
-      dock.message(en ? `Local time: ${now}\nSite age: day ${siteDays()}` : `当地时间：${now}\n网站年龄：建站第 ${siteDays()} 天`);
+      const at = new Date();
+      const days = siteDays();
+      dock.message(() => {
+        const en = window.SiteLanguage.get() === 'en';
+        const now = at.toLocaleString(en ? 'en-US' : 'zh-CN', { hour12: false, timeZoneName: 'short' });
+        return en ? `Local time: ${now}\nSite age: day ${days}` : `当地时间：${now}\n网站年龄：建站第 ${days} 天`;
+      });
     }
     else if (['ls', 'dir', 'get-childitem', 'gci'].includes(cmd)) dock.show(entries(arg || path().split('/')[0]));
     else if (['cd', 'set-location', 'sl', 'chdir', 'goto'].includes(cmd)) {
@@ -187,7 +196,10 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
       else go(arg === '~' ? 'home' : arg);
     }
     else if (cmd === 'cd..') go('..');
-    else if (['pwd', 'get-location', 'gl'].includes(cmd)) dock.message(ui`/${path().replace(/^home$/, '')}`);
+    else if (['pwd', 'get-location', 'gl'].includes(cmd)) {
+      const cur = `/${path().replace(/^home$/, '')}`;
+      dock.message(() => cur);
+    }
     else if (['open', 'start', 'invoke-item', 'ii'].includes(cmd)) {
       if (!arg || /^\d+$/.test(arg)) dock.open(arg ? Number(arg) - 1 : dock.cursor);
       else {
@@ -197,7 +209,7 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
     }
     else if (['find', 'grep', 'select-string', 'sls', 'search'].includes(cmd)) {
       const query = tokens.filter(t => !['-i', '-n', '-r', '-pattern', '-simplematch'].includes(t.toLowerCase())).join(' ');
-      if (query) dock.render(query); else dock.message(tr('用法：find 关键词 / grep 关键词 / Select-String -Pattern "关键词"'));
+      if (query) dock.render(query); else dock.message(() => tr('用法：find 关键词 / grep 关键词 / Select-String -Pattern "关键词"'));
     }
     else if (['j', 'k'].includes(cmd)) {
       if (!dock.results.hidden && dock.hits.length) dock.select(dock.cursor + (cmd === 'j' ? 1 : -1));
@@ -208,12 +220,15 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
     else if (cmd === 'random') {
       const pool = entries(arg || 'all').filter(h => !['page', 'action'].includes(h.kind));
       if (pool.length) { dock.show(pool); dock.open(Math.floor(Math.random() * pool.length)); }
-      else dock.message(tr('这个范围没有内容。用 random articles 或 random。'));
+      else dock.message(() => tr('这个范围没有内容。用 random articles 或 random。'));
     }
     else if (cmd === 'theme') {
       const value = arg.toLowerCase();
-      if (value && !['light', 'dark', 'system'].includes(value)) dock.message(tr('用法：theme [light|dark|system]'));
-      else dock.message(ui`主题：${window.SiteTheme.set(value)}${value === 'system' ? tr('（跟随系统）') : ''}`);
+      if (value && !['light', 'dark', 'system'].includes(value)) dock.message(() => tr('用法：theme [light|dark|system]'));
+      else {
+        const nextTheme = window.SiteTheme.set(value);
+        dock.message(() => ui`主题：${nextTheme}${value === 'system' ? tr('（跟随系统）') : ''}`);
+      }
     }
     else if (cmd === 'back') { dock.close(true); window.history.back(); }
     else if (cmd === 'forward') { dock.close(true); window.history.forward(); }
@@ -223,7 +238,7 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
       dock.input.focus();
       if (cmd === ':q!') tips.quitVim();
     }
-    else dock.message(ui`未知命令：${raw}\n输入 help 查看帮助；搜索内容请用 find 或 grep。`);
+    else dock.message(() => ui`未知命令：${raw}\n输入 help 查看帮助；搜索内容请用 find 或 grep。`);
   }
   function sync() {
     clearTimeout(timer);
@@ -257,7 +272,7 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
       const choices = m ? Object.keys(aliases) : commands;
       const prefix = m ? m[2] : value;
       const matches = choices.filter(c => c.toLowerCase().startsWith(prefix.toLowerCase()));
-      if (matches.length) { e.preventDefault(); if (matches.length === 1) dock.input.value = (m ? ui`${m[1]} ` : '') + matches[0] + ' '; else dock.message(ui`可补全：${matches.join(' · ')}`); }
+      if (matches.length) { e.preventDefault(); if (matches.length === 1) dock.input.value = (m ? ui`${m[1]} ` : '') + matches[0] + ' '; else dock.message(() => ui`可补全：${matches.join(' · ')}`); }
     }
   });
   function escape() {
@@ -290,8 +305,8 @@ Esc：关闭照片 → 收起输出 → 退出命令模式。Tab 也可访问链
     dock.input.placeholder = dock.command ? tr('help 查看命令 · ls 列出内容 · find 关键词') : searchPlaceholder();
     if (!dock.results.hidden) {
       if (!dock.command) dock.render(dock.input.value);
-      else if (dock.hits.length) dock.show(dock.hits.map(hit => hit.kind === 'page' ? entries('all').find(x => x.route === hit.route) || hit : { ...hit, label: tr(window.SiteLanguage.source(hit.label)) }));
-      else dock.message(help());
+      else if (dock.hits.length) dock.show(dock.hits.map(hit => hit.kind === 'page' ? entries('all').find(x => x.route === hit.route) || hit : { ...hit, label: tr(window.SiteLanguage.source(hit.label)) }), dock.query, dock.total);
+      else if (dock.lastMessage) dock.message(dock.lastMessage);
     }
   };
   dock.refreshLanguage();

@@ -15,7 +15,13 @@ const assert = require('node:assert/strict');
   const originalAbout = await page.locator('#main .prose').textContent();
   assert.match(originalAbout, /七次进藏/);
   const originalTip = await page.locator('#dock-hint').textContent();
-  assert.ok(await page.evaluate(tip => window.AUTO.tips.some(t => t.text === tip), originalTip));
+  assert.ok(await page.evaluate(tip => {
+    const year = new Date().getFullYear();
+    return window.AUTO.tips.some(t => {
+      const expanded = t.text.replaceAll('{yearsLeft}', 2126 - year).replaceAll('{year}', year).replaceAll('{nextMillennium}', year + 1000);
+      return expanded === tip || (t.format === 'markdown' && expanded.replace(/[*$`\\{}^]/g, '') === tip.replace(/[*$`\\{}^]/g, ''));
+    });
+  }, originalTip));
   await page.locator('#language-toggle').click();
   assert.equal(await page.locator('#dock-hint').textContent(), originalTip);
   assert.equal(await page.locator('#dock-hint').getAttribute('title'), originalTip);
@@ -56,12 +62,12 @@ const assert = require('node:assert/strict');
   await page.waitForSelector('.dock-empty');
   assert.equal(await page.locator('.dock-empty').textContent(), 'No matches found.');
   await go('#home');
-  for (const hash of ['#home', '#academic', '#articles', '#assertions', '#photography', '#music', '#friends', '#about']) {
+  for (const hash of ['#home', '#academic', '#articles', '#assertions', '#notes', '#photography', '#music', '#music/playlists', '#music/almanac', '#friends', '#about']) {
     await go(hash);
     await page.waitForTimeout(100);
     // Print remaining Chinese outside author content for review.
     const remaining = await page.evaluate(() => {
-      const excluded = '.prose,.reading-head,.reading-meta,.idx-run a,.idx-run .meta,.idx-list .tt,.idx-list .sub,.photo-grid,.track strong,.track small,.lyric,.sky-credit,#dock-hint';
+      const excluded = '.prose,.reading-head,.reading-meta,.idx-run a,.idx-run .meta,.idx-list .tt,.idx-list .sub,.assertion h2,.photo-grid,.track strong,.track small,.music-tag-btn,.lyric,.sky-credit,#dock-hint';
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), rows = [];
       while (walker.nextNode()) {
         const n=walker.currentNode, p=n.parentElement;

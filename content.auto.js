@@ -508,7 +508,7 @@ window.AUTO = {
   },
   {
    "id": "up-arrows",
-   "text": "🡅🡅🡅🡅🡅!🡅🡅🡅🡅🡅!🡅🡅🡅🡅🡅!🡅🡅🡅🡅🡅!"
+   "text": "⬆⬆⬆⬆⬆!⬆⬆⬆⬆⬆!⬆⬆⬆⬆⬆!⬆⬆⬆⬆⬆!"
   },
   {
    "id": "night-city",
@@ -532,7 +532,7 @@ window.AUTO = {
    "random": false
   }
  ],
- "generated": "2027-01-01T10:46:42.598Z",
+ "generated": "2027-01-01T11:48:45.112Z",
  "recent": "2026-12-30",
  "site": {
   "name": "x1shang",
@@ -1082,7 +1082,7 @@ window.AUTO = {
    "tags": [],
    "test": false,
    "heat": 0,
-   "body": "[MIT + NO CLAUDE License](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE?utm_source=chatgpt.com)\n\n2026年12月18日，A/ 宣布，将限制公开发行的Claude模型协助用户进行大语言模型预训练研究，并主动控制其在AI研发领域的能力增长，以降低AI加速发展可能带来的安全风险。\n\n当然，A/ 自己的内部研究模型不受上述限制。\n\n于是有人给MIT协议打了个补丁——“MIT + NO CLAUDE”。\n\n任何人都可以在相应条款下自由使用、复制、修改、分发乃至出售这些作品，Anthropic除外。**既然你有权决定哪些知识不再向我们开放，我们自然也有权决定哪些知识不再向你开放。**",
+   "body": "[MIT + NO CLAUDE License](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)\n\n2026年12月18日，A/ 宣布，将限制公开发行的Claude模型协助用户进行大语言模型预训练研究，并主动控制其在AI研发领域的能力增长，以降低AI加速发展可能带来的安全风险。\n\n当然，A/ 自己的内部研究模型不受上述限制。\n\n于是有人给MIT协议打了个补丁——“MIT + NO CLAUDE”。\n\n任何人都可以在相应条款下自由使用、复制、修改、分发乃至出售这些作品，Anthropic除外。**既然你有权决定哪些知识不再向我们开放，我们自然也有权决定哪些知识不再向你开放。**",
    "number": 14,
    "status": "PASS",
    "visits": 0

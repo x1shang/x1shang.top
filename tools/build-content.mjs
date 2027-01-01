@@ -278,10 +278,11 @@ async function collectMusicCatalog() {
     else collectNid(w);
   }
 
-  let cache = await readCache(NETEASE_CACHE_FILE);
+  const cacheFile = path.join(ROOT, 'tools/netease-cache.json');
+  let cache = await readCache(cacheFile);
   const missingFromCache = neededNeteaseIds.filter((id) => !cache.songs[id] || typeof cache.songs[id].playable !== 'boolean');
   if (missingFromCache.length) {
-    const resolved = await resolveNetease(missingFromCache, { refresh: false, cacheFile: NETEASE_CACHE_FILE, log });
+    const resolved = await resolveNetease(missingFromCache, { refresh: false, cacheFile, log });
     cache = resolved.cache;
   }
 

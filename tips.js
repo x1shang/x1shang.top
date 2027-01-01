@@ -156,6 +156,7 @@ window.createSiteTips = photos => {
   // 用时间戳判断倒流，切换时区不会误触。只在打开、离开和时钟事件时写入。
   const morning = rule('morning');
   const rollback = rule('rollback');
+  const rollbackMs = 60000;
   const clockKey = 'x1-tips-clock';
   let lastTime = 0, inMorning = false;
   function rememberTime() {
@@ -163,7 +164,7 @@ window.createSiteTips = photos => {
   }
   function clockEvent() {
     const now = new Date();
-    const backwards = now.getTime() < lastTime;
+    const backwards = lastTime - now.getTime() >= rollbackMs;
     const inside = morning && now.getFullYear() === morning.year
       && now.getHours() >= morning.hours[0] && now.getHours() < morning.hours[1];
     const event = backwards && rollback ? rollback : inside && !inMorning ? morning : null;

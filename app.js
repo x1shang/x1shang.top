@@ -52,12 +52,13 @@
   const testBadge = (it) => (it && it.test ? tr('<span class="badge" title="测试样例：检查完可以删掉对应文件">测试样例</span>') : '');
   /** 站长标识：与「测试样例」同一种胶囊，蓝一点 */
   const ownerBadge = (it) => (it && it.owner ? tr('<span class="badge owner" title="站长发布">站长</span>') : '');
-  /** 搜索 / 摘要用的可读纯文本：剥掉 HTML 标签与 Markdown、LaTeX 记号 */
+  /** 搜索 / 摘要用的可读纯文本：剥掉 HTML 标签与 Markdown、LaTeX 记号（保留行内 # 以便检索 #019、#AI 等） */
   const plain = (s) => String(s ?? '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/\\(begin|end)\{[^}]*\}/g, ' ')
     .replace(/\\[a-zA-Z]+\*?/g, ' ')
-    .replace(/[#*`_>~|{}[\]$\\]/g, ' ')
+    .replace(/(?:^|\n)\s*#{1,6}(?=\s|$)/g, ' ')
+    .replace(/[*`_>~|{}[\]$\\]/g, ' ')
     .replace(/&[a-z]+;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -360,28 +361,48 @@
   };
 
   /* ------------------------------------------------------------------ 检索索引 */
+  const SEARCH_LIMIT = 60;
   let searchIndex = [];
   function buildSearchIndex() {
     const push = (kind, label, item, route, extra = '') => {
       if (!item) return;
+      const tags = (item.tags || []).map((t) => `#${t}`).join(' ');
       searchIndex.push({
         kind, label, route,
         title: item.title || item.name || '',
         titleColor: item.titleColor,
         date: fmt(item.date),
-        text: plain([item.summary, item.abstract, item.description, item.body, item.caption, item.location, (item.tags || []).join(' '), item.authors, item.venue, extra].filter(Boolean).join(' \n ')),
+        text: plain([item.summary, item.abstract, item.description, item.body, item.caption, item.location, tags, item.authors, item.venue, extra].filter(Boolean).join(' \n ')),
       });
     };
     searchIndex = [];
     for (const [id, label] of sections) searchIndex.push({ kind: 'page', label: tr('页面'), route: ui`#${id}`, title: tr(label), date: '', text: tr(descriptions[id] || '') });
+    searchIndex.push(
+      { kind: 'page', subpage: true, label: tr('音乐'), route: '#music/heart', title: tr('红心歌单'), date: '', text: tr('音乐 红心歌单') },
+      { kind: 'page', subpage: true, label: tr('音乐'), route: '#music/playlists', title: tr('分歌单'), date: '', text: tr('音乐 分歌单 全部曲目') },
+    );
+    if (almanacTagVisible()) {
+      searchIndex.push({ kind: 'page', subpage: true, label: tr('音乐'), route: '#music/almanac', title: tr('音乐万年历'), date: '', text: [tr('音乐 音乐万年历'), ...ALMANAC_INTRO.map(tr)].join(' ') });
+    }
     for (const a of lists.articles) push('article', tr('文章'), a, ui`#articles/${encodeURIComponent(a.id)}`);
-    for (const a of lists.assertions) push('assertion', tr('断言'), { ...a, title: assertionLabel(a, 42) }, ui`#assertions/${encodeURIComponent(a.id)}`, a.status || 'PASS');
+    for (const a of lists.assertions) {
+      const num = a.number ? String(a.number).padStart(3, '0') : '';
+      const next = a.supersededBy ? assertionsById.get(a.supersededBy) : null;
+      const nextNum = next && next.number ? String(next.number).padStart(3, '0') : '';
+      const extra = [
+        num && `#${num}`,
+        a.status || 'PASS',
+        nextNum && `Superseded by #${nextNum}`,
+        a.id,
+      ].filter(Boolean).join(' ');
+      push('assertion', tr('断言'), { ...a, title: assertionLabel(a, 42) }, ui`#assertions/${encodeURIComponent(a.id)}`, extra);
+    }
     for (const p of lists.papers) push('paper', tr('学术'), p, ui`#academic/${encodeURIComponent(p.id)}`);
     for (const n of lists.notes) push('note', tr('笔记'), n, ui`#notes/${encodeURIComponent(n.id)}`, n.nickname || '');
     for (const p of lists.photos) push('photo', tr('摄影'), p, ui`#photography/${encodeURIComponent(p.id)}`);
     const calLabelById = new Map();
     for (const c of M.calendar) {
-      if (c.playable && c.label) calLabelById.set(c.id, [calLabelById.get(c.id), c.label, c.month].filter(Boolean).join(' '));
+      if (c.playable && (c.label || c.month)) calLabelById.set(c.id, [calLabelById.get(c.id), c.label, c.month].filter(Boolean).join(' '));
     }
     for (const t of M.works) {
       const tagSet = new Set(t.tags || []);
@@ -394,15 +415,24 @@
     searchIndex.push({ kind: 'page', label: tr('作品'), route: WORKS_URL, title: tr('作品导航'), date: '', text: tr('作品 导航 磁贴') });
   }
 
-  const KIND_PREFIX = { article: '文章', assertion: '断言', paper: '学术', note: '笔记', photo: '摄影', track: '音乐', friend: '友链', page: '页面' };
+  const KIND_FILTER = {
+    article: 'article', articles: 'article', 文章: 'article',
+    assertion: 'assertion', assertions: 'assertion', thought: 'assertion', thoughts: 'assertion', 断言: 'assertion',
+    paper: 'paper', papers: 'paper', academic: 'paper', 学术: 'paper', 论文: 'paper',
+    note: 'note', notes: 'note', 笔记: 'note',
+    photo: 'photo', photos: 'photo', photography: 'photo', 摄影: 'photo', 照片: 'photo',
+    track: 'track', tracks: 'track', music: 'track', 音乐: 'track',
+    friend: 'friend', friends: 'friend', 友链: 'friend',
+    page: 'page', pages: 'page', 页面: 'page',
+  };
   function search(raw) {
     let q = String(raw || '').trim(), filter = '';
-    const m = q.match(/^(?:([a-z]+)|(文章|断言|学术|论文|笔记|摄影|照片|音乐|友链|页面))[:：]\s*(.*)$/);
+    const m = q.match(/^(?:([a-z]+)|(文章|断言|学术|论文|笔记|摄影|照片|音乐|友链|页面))[:：]\s*(.*)$/i);
     if (m) {
-      const key = m[1] || Object.keys(KIND_PREFIX).find((k) => KIND_PREFIX[k] === m[2]);
-      if (KIND_PREFIX[key]) { filter = key; q = m[3].trim(); }
+      const key = KIND_FILTER[(m[1] || m[2]).toLowerCase()];
+      if (key) { filter = key; q = m[3].trim(); }
     }
-    if (!q) return [];
+    if (!q) { const emptyHits = []; emptyHits.total = 0; return emptyHits; }
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     const hits = [];
     for (const entry of searchIndex) {
@@ -423,7 +453,10 @@
       } else snip = entry.text.replace(/\s+/g, ' ').slice(0, 76);
       hits.push({ ...entry, score, snip });
     }
-    return hits.sort((a, b) => b.score - a.score || String(b.date).localeCompare(String(a.date))).slice(0, 60);
+    const sorted = hits.sort((a, b) => b.score - a.score || String(b.date).localeCompare(String(a.date)));
+    const out = sorted.slice(0, SEARCH_LIMIT);
+    out.total = sorted.length;
+    return out;
   }
 
   function markTerms(text, q) {
@@ -435,31 +468,44 @@
   }
 
   /* ------------------------------------------------------------------ 搜索与导航命令 */
-  const ENTRY_ALIASES = { '/': 'pages', home: 'pages', index: 'pages', 主页: 'pages', a: 'articles', 文章: 'articles', papers: 'academic', 学术: 'academic', t: 'assertions', 断言: 'assertions', n: 'notes', 笔记: 'notes', p: 'photography', photos: 'photography', 摄影: 'photography', m: 'music', 音乐: 'music', f: 'friends', 友链: 'friends', 关于: 'about', w: 'works', 作品: 'works' };
+  const ENTRY_ALIASES = { '/': 'sections', home: 'home', index: 'home', 主页: 'home', a: 'articles', 文章: 'articles', papers: 'academic', 学术: 'academic', t: 'assertions', thoughts: 'assertions', 断言: 'assertions', n: 'notes', 笔记: 'notes', p: 'photography', photos: 'photography', 摄影: 'photography', m: 'music', 音乐: 'music', f: 'friends', 友链: 'friends', 关于: 'about', w: 'works', 作品: 'works' };
   function commandEntries(scope) {
     scope = ENTRY_ALIASES[scope.toLowerCase()] || scope.toLowerCase();
     if (scope === 'all') return [...searchIndex];
+    if (scope === 'sections') return searchIndex.filter(x => x.kind === 'page' && !x.subpage);
     const kinds = { articles: 'article', academic: 'paper', assertions: 'assertion', notes: 'note', photography: 'photo', music: 'track', friends: 'friend' };
     const rows = kinds[scope]
       ? searchIndex.filter(x => x.kind === kinds[scope])
-      : searchIndex.filter(x => x.kind === 'page' && (scope === 'pages' || x.route === ui`#${scope}`));
-    // 当页渲染出的正文链接、播放器及照片操作也能按编号访问。
-    if (scope === currentPage || (scope === 'pages' && currentPage === 'home')) {
+      : searchIndex.filter(x => x.kind === 'page' && !x.subpage && (scope === 'home' || x.route === ui`#${scope}`));
+    // 当页渲染出的正文链接、播放器及照片操作也能按编号访问（跳过已在音乐列表中列出的曲目按钮）。
+    if (scope === currentPage) {
       for (const el of $$('#main a[href], #main button, #player:not([hidden]) button')) {
         const route = el.getAttribute('href');
         const title = el.textContent.trim() || el.getAttribute('aria-label') || el.querySelector('img')?.alt || tr('打开照片');
         if (route && rows.some(x => x.route === route)) continue;
+        if (el.matches('[data-play-work]') && rows.some(x => x.route === ui`#music/${encodeURIComponent(el.dataset.playWork)}`)) continue;
         if (el.matches('button') && (el.hidden || el.disabled)) continue;
         rows.push({ kind: 'action', label: el.matches('button') ? tr('操作') : tr('链接'), title, route: route || '', action: () => el.click() });
       }
     }
     return rows;
   }
+  const hasMusicRoute = (route) => {
+    if (!route.startsWith('#music/')) return false;
+    const sub = route.slice(7);
+    if (sub === 'heart' || sub === 'playlists') return true;
+    if (sub === 'almanac') return almanacTagVisible();
+    if (sub.startsWith('tag/')) {
+      let tg = ''; try { tg = decodeURIComponent(sub.slice(4)); } catch { tg = sub.slice(4); }
+      return musicTagByName.has(tg) && worksForTag(tg, M.works).length > 0;
+    }
+    return false;
+  };
   const tips = window.createSiteTips(C.photos);
   const siteDays = () => Math.max(1, Math.floor((Date.now() - new Date(`${S.since}T00:00:00+08:00`)) / 86400000) + 1);
   const dock = window.createSiteDock({
     tips, siteDays,
-    search, esc, markTerms, entries: commandEntries,
+    search, esc, markTerms, entries: commandEntries, hasRoute: hasMusicRoute,
     path: () => {
       const raw = (location.hash.startsWith('#search/') ? dock.baseHash.slice(1) : location.hash.slice(1)) || routeFromPath() || 'home';
       return raw === 'content' ? 'home' : raw;
@@ -585,7 +631,7 @@
 
     return ui`<div class="idx-head">
         <h1 class="idx-title">Index</h1>
-        <p class="idx-note">除非另有说明，本站的文字、照片与代码均由作者维护。文章、断言和学术栏目都以最新一篇开头，再按日期、访问量和主题交错排列。</p>
+        <p class="idx-note">除非另有说明，本站的文字、照片与代码均由作者维护。文章和学术以最新一篇开头，再按日期、访问量和主题交错排列；断言按编号倒序排列。</p>
         <p class="idx-recent"><b>最近更新：</b> ${esc(fmtCn(newestDate()))}<span class="sep">|</span><a href="${safe(at('feed.xml'))}">RSS</a><span class="sep">|</span><a href="${safe(at('atom.xml'))}">Atom</a></p>
       </div>
       <div class="idx-columns">${categories.join('')}</div>
@@ -697,7 +743,7 @@
       + ui`<p class="note note-submit">投稿入口：<a href="https://submit.x1shang.top/" target="_blank" rel="noopener noreferrer">submit.x1shang.top</a>。同一昵称 + 同一标题再次投稿＝覆盖原文（不删除、可回溯）；标题写 <code>@某篇笔记</code> 就是在那篇末尾追加评论。</p>`
       + idxList(list, (n) => ui`<a href="#notes/${encodeURIComponent(n.id)}">${esc(n.title)}</a>${ownerBadge(n)}${testBadge(n)}`,
         {
-          sub: (n) => [n.nickname ? '投稿：' + n.nickname : '', ...(n.tags || []).map((t) => '#' + t), (n.ext || n.format || '').toUpperCase()]
+          sub: (n) => [n.nickname ? tr('投稿：') + n.nickname : '', ...(n.tags || []).map((t) => '#' + t), (n.ext || n.format || '').toUpperCase()]
             .filter(Boolean).map(esc).join(' · '),
           emptyTitle: tr('笔记库还空着'),
           emptyText: tr('去 submit.x1shang.top 投第一篇；通过每日流水线进入这里。'),
@@ -710,10 +756,10 @@
     if (!n) return empty(tr('笔记未找到'), tr('<a href="#notes">返回笔记列表</a>'));
     const meta = [
       fmt(n.date),
-      n.nickname ? '投稿：' + n.nickname : '',
+      n.nickname ? tr('投稿：') + n.nickname : '',
       ...(n.tags || []).map((t) => '#' + t),
       (n.ext || n.format || '').toUpperCase(),
-      n.updated ? '更新于 ' + fmt(n.updated) : '',
+      n.updated ? tr('更新于 ') + fmt(n.updated) : '',
     ].filter(Boolean);
     return ui`<a class="backlink" href="#notes">← 笔记</a>
       <div class="reading-head"><h1>${esc(n.title)}</h1>${ownerBadge(n)}${testBadge(n)}
@@ -782,7 +828,10 @@
         ${renderThoughtBlock(mv.thoughts, `mv:${w.id}:${mv.id}`)}
       </div>`;
     }).join('')}</div>` : '';
-    return ui`<button type="button" class="music-mv-toggle" data-toggle-movements="${esc(w.id)}" aria-expanded="${open ? 'true' : 'false'}">${open ? tr('收起乐章') : tr('展开乐章')} (${w.movements.length}) ${open ? '▴' : '▾'}</button>${mvRows}`;
+    const mvBtnLabel = window.SiteLanguage.get() === 'en'
+      ? (open ? (w.movements.length === 1 ? 'Hide movement' : 'Hide movements') : (w.movements.length === 1 ? 'Movement' : 'Movements'))
+      : (open ? '收起乐章' : '展开乐章');
+    return ui`<button type="button" class="music-mv-toggle" data-toggle-movements="${esc(w.id)}" aria-expanded="${open ? 'true' : 'false'}">${mvBtnLabel} (${w.movements.length}) ${open ? '▴' : '▾'}</button>${mvRows}`;
   }
 
   function renderMusicTrackRow(w, index, opts = {}) {
@@ -790,7 +839,11 @@
     const displayTitle = opts.label || w.title;
     const metaParts = [];
     if (w.artist) metaParts.push(w.artist);
-    if (w.movements && w.movements.length) metaParts.push(ui`${w.movements.length} 个乐章`);
+    if (w.movements && w.movements.length) {
+      metaParts.push(window.SiteLanguage.get() === 'en'
+        ? `${w.movements.length} ${w.movements.length === 1 ? 'movement' : 'movements'}`
+        : ui`${w.movements.length} 个乐章`);
+    }
     const sub = metaParts.join(' · ');
     const showHeart = opts.showHeart && w.heart;
     const monthBadge = opts.month ? opts.month.replace('-', '.') : '';
@@ -842,7 +895,7 @@
 
   function renderMusicInner() {
     if (!M.works.length) {
-      return empty(tr('歌单，正在酝酿'), tr('把音频放进 <code>assets/music/</code>，并在 <code>content/music.json</code> 中登记曲目。'));
+      return empty(tr('歌单，正在酝酿'), ui`把音频放进 <code>assets/music/</code>，并在 <code>content/music.json</code> 中登记曲目。`);
     }
 
     const showAlmanac = almanacTagVisible();
@@ -915,8 +968,11 @@
         : empty(tr('该分类下暂无可播放曲目。'), '');
     }
 
+    const countLabel = window.SiteLanguage.get() === 'en'
+      ? `${count} ${count === 1 ? 'track' : 'tracks'}`
+      : ui`${count} 首`;
     return ui`${tabsHtml}${indexHtml}${introHtml}
-      <div class="music-summary"><strong>${esc(summaryLabel)}</strong><span class="music-count">${count}${tr(' 首')}</span></div>
+      <div class="music-summary"><strong>${esc(summaryLabel)}</strong><span class="music-count">${countLabel}</span></div>
       ${listHtml}`;
   }
 

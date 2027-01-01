@@ -532,7 +532,7 @@ window.AUTO = {
    "random": false
   }
  ],
- "generated": "2027-01-01T11:48:45.112Z",
+ "generated": "2027-01-01T12:12:45.171Z",
  "recent": "2026-12-30",
  "site": {
   "name": "x1shang",
@@ -9962,6 +9962,18 @@ window.AUTO = {
  },
  "friends": [
   {
+   "id": "yelisiqi",
+   "date": "2027-01-01",
+   "name": "Lisiqi Ye 叶礼思齐",
+   "url": "https://yelisiqi.com/",
+   "description": "我的同班同学，如今已成长为一名世界级自然摄影师",
+   "avatar": "",
+   "status": "approved",
+   "source": "file",
+   "test": false,
+   "tags": []
+  },
+  {
    "id": "digital-oracle",
    "date": "2026-12-30",
    "name": "数字神谕",
@@ -10115,6 +10127,6 @@ window.AUTO = {
   "notes": 3,
   "photos": 71,
   "tracks": 162,
-  "friends": 12
+  "friends": 13
  }
 };

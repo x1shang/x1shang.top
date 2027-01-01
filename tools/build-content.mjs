@@ -22,7 +22,7 @@
  *   content.auto.js   浏览器直接加载的内容包（window.AUTO）
  *   feed.xml atom.xml 订阅源
  *
- * 排序用的"热度"来自 front matter 的 heat:（旧字段 likes: 兼容）与作品的星数快照，纯静态、不联网。
+ * 文字的访问量来自本地 stats.json，具体展示顺序由 app.js 决定。
  */
 import { readdir, readFile, stat, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -611,7 +611,7 @@ try {
   siteCfg = { name: pick('name') || siteCfg.name, url: (pick('url') || siteCfg.url).replace(/\/$/, ''), github: pick('github') || siteCfg.github, since: pick('since') || siteCfg.since };
 } catch { /* 用默认值 */ }
 
-/* 热度：文章 / 断言 / 论文 = 该页「访客总量」；照片 / 音乐 / 友链仍用 front matter 的 heat。
+/* 文章、断言和论文保留原始访问量，列表排序不影响订阅源。
    访客数据由 tools/fetch-stats.mjs 抓进 stats.json 的 pages 表（键 = 预渲染的真实路径）。 */
 const URL_KIND = { articles: 'articles', assertions: 'assertions', papers: 'academic', notes: 'notes' };
 const stats = await readJson(path.join(ROOT, 'stats.json'), {});
@@ -636,7 +636,7 @@ const visitsOf = (kindKey, id) => {
 for (const [kindKey, list] of [['articles', articles], ['assertions', assertions], ['papers', papers]]) {
   for (const it of list) {
     it.visits = visitsOf(kindKey, it.id);
-    it.heat = it.visits;   // 热度只认访客总量；没有数据时是 0，于是退化成按时间排
+    it.heat = it.visits;   // 保留旧版内容包的 heat 字段
   }
 }
 if (!Object.keys(pageVisits).length) {

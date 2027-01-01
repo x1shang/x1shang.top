@@ -1,6 +1,6 @@
 /* app.js — 纯静态站点：视图、检索、播放器
    内容 = content.auto.js（自动扫描 content/ 与 assets/）+ content.js（手工条目，同 id 优先）
-   排序 = 先热度（front matter 的热力值 / 作品用 GitHub 星数快照）后时间
+   排序 = 文章、断言、学术兼顾新作、常读内容和主题分布
    检索 = 底部常驻命令行（全站含正文）
    阅读页 = 简约版式；索引页 = 仿 okmij.org Index 的自适应均衡分栏链接
    没有留言、点赞、友链申请：整站静态，互动层已移除。 */
@@ -310,19 +310,50 @@
   const newestDate = () => [C.articles, C.assertions, C.papers, C.photos, C.tracks].flat()
     .map((x) => fmt(x.date)).filter(Boolean).sort().pop() || fmt(A.recent) || fmt(new Date());
 
-  /**
-   * 排序：① 测试样例（front matter `test: true`）**永远置底**；② 再按热度；③ 同热度按时间倒序；④ 再按标题。
-   * 热度：文章 / 断言 / 论文用「访客总量」（构建期由 tools/fetch-stats.mjs 抓进 stats.json，
-   * 再由 tools/build-content.mjs 写进内容包的 heat 字段，不联网）；照片 / 友链仍用 front matter 的 heat。
-   */
-  const heatOf = (it) => Number(it.heat) || 0;
-  const byHeatThenTime = (a, b) => (Number(!!a.test) - Number(!!b.test))
-    || (heatOf(b) - heatOf(a))
-    || String(b.date || '').localeCompare(String(a.date || ''))
+  const INDEX_LIMIT = 100;
+  const MOBILE_INDEX_LIMIT = 10;
+  const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''))
     || String(a.title || a.name || '').localeCompare(String(b.title || b.name || ''), 'zh');
+  const byHeatThenTime = (a, b) => Number(!!a.test) - Number(!!b.test)
+    || b.heat - a.heat || byDate(a, b);
 
-  /** 音乐列表（保持统一曲库的人工维护顺序，仅含当前可播放作品） */
-  const musicList = () => [...M.works];
+  function rankWriting(items) {
+    const posts = items.filter(it => !it.test).sort(byDate);
+    const samples = items.filter(it => it.test).sort(byDate);
+    const extraVisits = it => Math.max(0, (Number(it.visits ?? it.heat) || 0) - 2);
+    if (posts.length < 2 || !posts.some(extraVisits)) return posts.concat(samples);
+
+    // 最新一篇先展示。以栏目最新日期为基准，停更时名次不会随日历漂移。
+    const latest = Date.parse(posts[0].date);
+    const ranked = [posts[0]];
+    const pool = posts.slice(1).map(it => {
+      const days = (latest - Date.parse(it.date)) / 86400000;
+      const freshness = Number.isFinite(days) ? 90 / (90 + Math.max(0, days)) : 0;
+      const v = extraVisits(it);
+      return { it, score: freshness + 0.8 * v / (v + 6) };
+    }).sort((a, b) => b.score - a.score);
+
+    // 前十条里，主标签与前两条重复时，本轮只计原分的 2/3。
+    while (pool.length && ranked.length < MOBILE_INDEX_LIMIT) {
+      const recent = ranked.slice(-2).map(it => it.tags[0]).filter(Boolean);
+      const best = pool.findIndex(row => !recent.includes(row.it.tags[0]));
+      // 已按原分排好，只需比较队首和首个未降权的候选。
+      const pick = best > 0 && pool[best].score > pool[0].score * 2 / 3 ? best : 0;
+      ranked.push(pool.splice(pick, 1)[0].it);
+    }
+    return ranked.concat(pool.map(row => row.it), samples);
+  }
+
+  // 首页、栏目和命令行共用同一顺序，动态仍从原始内容按日期取最新三条。
+  const lists = {
+    articles: rankWriting(C.articles),
+    assertions: rankWriting(C.assertions),
+    papers: rankWriting(C.papers),
+    notes: [...C.notes].sort(byHeatThenTime),
+    photos: [...C.photos].sort(byHeatThenTime),
+    friends: [...C.friends].sort(byHeatThenTime),
+    tracks: M.works,
+  };
 
   /* ------------------------------------------------------------------ 检索索引 */
   let searchIndex = [];
@@ -333,17 +364,16 @@
         kind, label, route,
         title: item.title || item.name || '',
         date: fmt(item.date),
-        heat: heatOf(item), test: !!item.test,
         text: plain([item.summary, item.abstract, item.description, item.body, item.caption, item.location, (item.tags || []).join(' '), item.authors, item.venue, extra].filter(Boolean).join(' \n ')),
       });
     };
     searchIndex = [];
     for (const [id, label] of sections) searchIndex.push({ kind: 'page', label: tr('页面'), route: ui`#${id}`, title: tr(label), date: '', text: tr(descriptions[id] || '') });
-    for (const a of C.articles) push('article', tr('文章'), a, ui`#articles/${encodeURIComponent(a.id)}`);
-    for (const a of C.assertions) push('assertion', tr('断言'), { ...a, title: assertionLabel(a, 42) }, ui`#assertions/${encodeURIComponent(a.id)}`);
-    for (const p of C.papers) push('paper', tr('学术'), p, ui`#academic/${encodeURIComponent(p.id)}`);
-    for (const n of C.notes) push('note', tr('笔记'), n, ui`#notes/${encodeURIComponent(n.id)}`, n.nickname || '');
-    for (const p of C.photos) push('photo', tr('摄影'), p, ui`#photography/${encodeURIComponent(p.id)}`);
+    for (const a of lists.articles) push('article', tr('文章'), a, ui`#articles/${encodeURIComponent(a.id)}`);
+    for (const a of lists.assertions) push('assertion', tr('断言'), { ...a, title: assertionLabel(a, 42) }, ui`#assertions/${encodeURIComponent(a.id)}`);
+    for (const p of lists.papers) push('paper', tr('学术'), p, ui`#academic/${encodeURIComponent(p.id)}`);
+    for (const n of lists.notes) push('note', tr('笔记'), n, ui`#notes/${encodeURIComponent(n.id)}`, n.nickname || '');
+    for (const p of lists.photos) push('photo', tr('摄影'), p, ui`#photography/${encodeURIComponent(p.id)}`);
     const calLabelById = new Map();
     for (const c of M.calendar) {
       if (c.playable && c.label) calLabelById.set(c.id, [calLabelById.get(c.id), c.label, c.month].filter(Boolean).join(' '));
@@ -355,7 +385,7 @@
       const extra = [t.artist, t.album, [...tagSet].join(' '), calLabelById.get(t.id), mvText, t.thoughts].filter(Boolean).join(' ');
       push('track', tr('音乐'), t, ui`#music/${encodeURIComponent(t.id)}`, extra);
     }
-    for (const f of C.friends) push('friend', tr('友链'), f, f.url || '#friends', f.url || '');
+    for (const f of lists.friends) push('friend', tr('友链'), f, f.url || '#friends', f.url || '');
     searchIndex.push({ kind: 'page', label: tr('作品'), route: WORKS_URL, title: tr('作品导航'), date: '', text: tr('作品 导航 磁贴') });
   }
 
@@ -405,11 +435,9 @@
     scope = ENTRY_ALIASES[scope.toLowerCase()] || scope.toLowerCase();
     if (scope === 'all') return [...searchIndex];
     const kinds = { articles: 'article', academic: 'paper', assertions: 'assertion', notes: 'note', photography: 'photo', music: 'track', friends: 'friend' };
-    const rows = scope === 'pages'
-      ? searchIndex.filter(x => x.kind === 'page')
-      : scope === 'music'
-        ? searchIndex.filter(x => x.kind === 'track')
-        : kinds[scope] ? searchIndex.filter(x => x.kind === kinds[scope]).sort(byHeatThenTime) : searchIndex.filter(x => x.kind === 'page' && x.route === ui`#${scope}`);
+    const rows = kinds[scope]
+      ? searchIndex.filter(x => x.kind === kinds[scope])
+      : searchIndex.filter(x => x.kind === 'page' && (scope === 'pages' || x.route === ui`#${scope}`));
     // 当页渲染出的正文链接、播放器及照片操作也能按编号访问。
     if (scope === currentPage || (scope === 'pages' && currentPage === 'home')) {
       for (const el of $$('#main a[href], #main button, #player:not([hidden]) button')) {
@@ -491,19 +519,11 @@
   }
 
   /* 首页：仿 okmij.org Index —— 自适应均衡分栏链接 */
-  const INDEX_LIMIT = 100;
-  const MOBILE_INDEX_LIMIT = 10;
   /** 手机态每个板块只列 10 条，桌面仍是最多 100 条；以本次渲染时的视口宽度为准。 */
   const indexLimit = () => (matchMedia('(max-width:760px)').matches ? MOBILE_INDEX_LIMIT : INDEX_LIMIT);
   function home() {
     const limit = indexLimit();
-    const articles = [...C.articles].sort(byHeatThenTime);
-    const papers = [...C.papers].sort(byHeatThenTime);
-    const assertions = [...C.assertions].sort(byHeatThenTime);
-    const notes = [...C.notes].sort(byHeatThenTime);
-    const photos = [...C.photos].sort(byHeatThenTime);
-    const tracks = musicList();
-    const friends = [...C.friends].sort(byHeatThenTime);
+    const { articles, papers, assertions, notes, photos, tracks, friends } = lists;
     const cat = (title, rows, opts = {}) => ui`<section class="idx-cat${opts.short ? ' short' : ''}"><h3>${esc(title)}</h3><p class="idx-run">${rows}</p>${opts.note ? ui`<p class="idx-sub">${opts.note}</p>` : ''}${opts.more ? ui`<p class="idx-more">${opts.more}</p>` : ''}</section>`;
 
     const shortcuts = [
@@ -559,7 +579,7 @@
 
     return ui`<div class="idx-head">
         <h1 class="idx-title">Index</h1>
-        <p class="idx-note">除非另有说明，本站的文字、照片与代码均由作者维护。内容按<b>热度</b>在前、<b>时间</b>在后排列。</p>
+        <p class="idx-note">除非另有说明，本站的文字、照片与代码均由作者维护。文章、断言和学术栏目都以最新一篇开头，再按日期、访问量和主题交错排列。</p>
         <p class="idx-recent"><b>最近更新：</b> ${esc(fmtCn(newestDate()))}<span class="sep">|</span><a href="${safe(at('feed.xml'))}">RSS</a><span class="sep">|</span><a href="${safe(at('atom.xml'))}">Atom</a></p>
       </div>
       <div class="idx-columns">${categories.join('')}</div>
@@ -577,7 +597,7 @@
   }
 
   function academicList() {
-    const papers = [...C.papers].sort(byHeatThenTime);
+    const papers = lists.papers;
     /* 学术页的机构邮箱（todo.md §2.2）：投稿 / 竞赛 / 暑研表格常点名要机构邮箱，
        而 ciallo@ 回信进 @sjtu.edu.cn 会被 SJTU 的 rspamd 灰名单拦进垃圾箱（§2.3），所以这里留 SJTU 这一封。 */
     return head('academic', tr('学术'))
@@ -597,7 +617,7 @@
   }
 
   function articlesList() {
-    const list = [...C.articles].sort(byHeatThenTime);
+    const list = lists.articles;
     return head('articles', tr('文章')) + idxList(list, (a) => ui`<a href="#articles/${encodeURIComponent(a.id)}">${esc(a.title)}</a>${testBadge(a)}`,
       { sub: (a) => [...(a.tags || []).map((t) => '#' + t), a.summary].filter(Boolean).join(' '), emptyTitle: tr('还没有文章'), emptyText: tr('把 .md / .html / .tex / .txt 丢进 content/articles/，刷新即可。') });
   }
@@ -612,7 +632,7 @@
   }
 
   function assertionsList() {
-    const list = [...C.assertions].sort(byHeatThenTime);
+    const list = lists.assertions;
     if (!list.length) return head('assertions', tr('断言')) + empty(tr('等待下一个念头'), tr('把短句丢进 content/assertions/，一个文件一则。'));
     return head('assertions', tr('断言')) + list.map((a) => ui`<article class="idx-item${a.test ? ' is-test' : ''}" style="display:block">
         <div class="reading-meta"><span>${esc(fmt(a.date))}</span>${(a.tags || []).map((t) => ui`<span>#${esc(t)}</span>`).join('')}${a.test ? testBadge(a) : ''}</div>
@@ -640,7 +660,7 @@
   const submitFab = () => ui`<a class="fab" href="${safe(submitHref())}" target="_blank" rel="noopener noreferrer" aria-label="投稿笔记" title="投稿笔记"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>`;
 
   function notesList() {
-    const list = [...C.notes].sort(byHeatThenTime);
+    const list = lists.notes;
     return head('notes', tr('笔记'))
       + ui`<p class="note note-submit">投稿入口：<a href="https://submit.x1shang.top/" target="_blank" rel="noopener noreferrer">submit.x1shang.top</a>。同一昵称 + 同一标题再次投稿＝覆盖原文（不删除、可回溯）；标题写 <code>@某篇笔记</code> 就是在那篇末尾追加评论。</p>`
       + idxList(list, (n) => ui`<a href="#notes/${encodeURIComponent(n.id)}">${esc(n.title)}</a>${ownerBadge(n)}${testBadge(n)}`,
@@ -679,7 +699,7 @@
 
   function photographyPage(detail) {
     if (!C.photos.length) return head('photography', tr('摄影')) + empty(tr('留一个位置，给下一束光'), tr('把照片拖进 <code>inbox/photos/</code>，流水线会自动压缩成 WebP（该目录已 gitignore）。'));
-    const list = [...C.photos].sort(byHeatThenTime);
+    const list = lists.photos;
     return head('photography', tr('摄影')) + ui`<div class="photo-grid">${list.map((p) => ui`<figure class="photo" id="photo-${esc(p.id)}" style="margin:0">
         <button class="shot" data-photo="${esc(p.id)}" aria-label="放大：${esc(p.title || tr('照片'))}"><img loading="lazy" src="${safe(at(p.thumb || p.src))}" alt="${esc(p.title || '')}"></button>
         <figcaption class="cap"><span>${esc(p.title || '')}${testBadge(p)}</span><span class="meta">${esc(p.location || '')}</span><span class="date">${esc(fmt(p.date))}</span></figcaption>
@@ -904,7 +924,7 @@
   }
 
   function friendsPage() {
-    const list = [...C.friends].sort(byHeatThenTime);
+    const list = lists.friends;
     const rows = list.length ? idxList(list, (f) => ui`<a href="${safe(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.name)} ↗</a>${testBadge(f)}`,
       { sub: (f) => esc(f.description || host(f.url)) })
       : empty(tr('期待在这里，遇见同路人'));

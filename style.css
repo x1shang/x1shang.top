@@ -147,7 +147,7 @@ main:focus,main:focus-visible{outline:none}
 .idx-more{font-size:11px;margin:8px 0 0}
 .idx-foot{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:11px;color:#98a0a7}
 
-/* 板块列表：密集索引行（热度在前，时间在后） */
+/* 板块列表：密集索引行 */
 .idx-list{list-style:none;margin:0;padding:0}
 .idx-item{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .idx-item .rank{font-family:var(--mono);font-size:10.5px;color:var(--faint);min-width:26px}

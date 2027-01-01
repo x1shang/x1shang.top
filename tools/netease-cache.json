@@ -51,11 +51,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "135627": {
    "title": "懂你",
@@ -123,11 +123,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "396841": {
    "title": "拉德斯基进行曲",
@@ -141,11 +141,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "442760": {
    "title": "月光の雲海",
@@ -159,11 +159,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "480353": {
    "title": "いつも何度でも",
@@ -177,11 +177,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "594187": {
    "title": "キミに贈る歌",
@@ -267,11 +267,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1458558": {
    "title": "An der schönen blauen Donau, Op.314",
@@ -393,11 +393,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2865586": {
    "title": "Cello Concerto in E minor, Op. 85 I. Adagio - Moderato",
@@ -429,11 +429,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3405868": {
    "title": "Scarborough Fair",
@@ -519,11 +519,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "17177209": {
    "title": "Viva La Vida",
@@ -591,11 +591,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "25657526": {
    "title": "Catch My Breath",
@@ -627,11 +627,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "25842623": {
    "title": "Sonata No. 8 in C Minor, Op. 13, \"Pathétique\": III. Rondo: Allegro",
@@ -645,11 +645,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "25901790": {
    "title": "Mozart Serenade No.13 in G, K.525 'Eine kleine Nachtmusik':I. Allegro",
@@ -663,11 +663,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "26096272": {
    "title": "千本桜",
@@ -699,11 +699,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "26209670": {
    "title": "今、歩き出す君へ。",
@@ -717,11 +717,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "26484066": {
    "title": "Experience",
@@ -771,11 +771,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "28151022": {
    "title": "鳥の詩",
@@ -951,11 +951,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "30967154": {
    "title": "愛唄~since 2007~",
@@ -1005,11 +1005,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "33051312": {
    "title": "Wake (Studio)",
@@ -1041,11 +1041,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "33367345": {
    "title": "夜明けと蛍",
@@ -1059,11 +1059,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "33638483": {
    "title": "Symphony No.9 in E minor, Op.95 \"From the New World\": I.Adagio - Allegro molto",
@@ -1095,11 +1095,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "33638485": {
    "title": "Symphony No.9 in E minor, Op.95 \"From the New World\": III.Scherzo (Molto vivace)",
@@ -1113,11 +1113,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "33638486": {
    "title": "Symphony No.9 in E minor, Op.95 \"From the New World\": IV.Allegro con fuoco",
@@ -1131,11 +1131,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "34928627": {
    "title": "А зори здесь тихие-тихие",
@@ -1203,11 +1203,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "39224650": {
    "title": "Fallen Down (Reprise)",
@@ -1221,11 +1221,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "39224659": {
    "title": "MEGALOVANIA",
@@ -1239,11 +1239,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "39227620": {
    "title": "Death By Glamour",
@@ -1257,11 +1257,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "39227624": {
    "title": "Undertale",
@@ -1275,11 +1275,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "39227637": {
    "title": "Battle Against A True Hero",
@@ -1293,11 +1293,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "39443782": {
    "title": "君色に染まる",
@@ -1311,11 +1311,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "41630480": {
    "title": "Liberators",
@@ -1329,11 +1329,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "402073046": {
    "title": "Last Reunion",
@@ -1347,11 +1347,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "405485737": {
    "title": "Try Everything",
@@ -1383,11 +1383,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "418602088": {
    "title": "Nevada",
@@ -1491,11 +1491,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "441566936": {
    "title": "The Show Must Go On",
@@ -1563,11 +1563,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "488388942": {
    "title": "願い～あの頃のキミへ～",
@@ -1599,11 +1599,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "496869523": {
    "title": "Without You",
@@ -1635,11 +1635,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "506092035": {
    "title": "The Spectre",
@@ -1671,11 +1671,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "532776373": {
    "title": "only my railgun",
@@ -1707,11 +1707,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "536622304": {
    "title": "Lemon",
@@ -1797,11 +1797,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "557581314": {
    "title": "負け犬にアンコールはいらない",
@@ -1815,11 +1815,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "557581315": {
    "title": "ヒッチコック",
@@ -1833,11 +1833,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "557581317": {
    "title": "準透明少年",
@@ -1851,11 +1851,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "557581318": {
    "title": "夏、バス停、君を待つ",
@@ -1869,11 +1869,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "557583335": {
    "title": "爆弾魔",
@@ -1887,11 +1887,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "557583336": {
    "title": "冬眠",
@@ -1905,11 +1905,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "557584330": {
    "title": "前世",
@@ -1923,11 +1923,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "559566236": {
    "title": "Danzon No. 2",
@@ -1941,11 +1941,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1296150836": {
    "title": "【大提琴】权力的游戏主题",
@@ -2031,11 +2031,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1329358995": {
    "title": "hectopascal",
@@ -2049,11 +2049,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1336689103": {
    "title": "S.A.T.E.L.L.I.T.E.",
@@ -2067,11 +2067,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1342950406": {
    "title": "カワキヲアメク",
@@ -2157,11 +2157,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1387559099": {
    "title": "Play",
@@ -2175,11 +2175,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1394601255": {
    "title": "浮光 (The History)",
@@ -2229,11 +2229,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1400256289": {
    "title": "你的答案",
@@ -2301,11 +2301,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1428153831": {
    "title": "夜行",
@@ -2355,11 +2355,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1442466883": {
    "title": "花に亡霊",
@@ -2445,11 +2445,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1472480890": {
    "title": "群青",
@@ -2481,11 +2481,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1496089152": {
    "title": "I Really Want to Stay at Your House",
@@ -2535,11 +2535,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1818731472": {
    "title": "贝多芬第六交响曲 (余隆指挥上海交响乐团)",
@@ -2679,11 +2679,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1856722728": {
    "title": "好きだから。",
@@ -2751,11 +2751,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1903401484": {
    "title": "Timber Hearth",
@@ -2841,11 +2841,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1907751320": {
    "title": "シリウスの心臓",
@@ -2913,11 +2913,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1934213146": {
    "title": "独角",
@@ -2967,11 +2967,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1951665069": {
    "title": "17さいのうた。",
@@ -3057,11 +3057,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1972641406": {
    "title": "忘れじの言の葉 (feat. 安次嶺希和子) [2022]",
@@ -3075,11 +3075,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "1984758339": {
    "title": "すずめ feat.十明",
@@ -3147,11 +3147,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2000845246": {
    "title": "归零",
@@ -3201,11 +3201,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2026787178": {
    "title": "それを世界と言うんだね",
@@ -3255,11 +3255,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2042620643": {
    "title": "新世界へ(前往新世界)",
@@ -3273,11 +3273,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2043164658": {
    "title": "Singularity at 2.64e+6 BPM",
@@ -3291,11 +3291,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2043976339": {
    "title": "春めく",
@@ -3309,11 +3309,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2048604694": {
    "title": "花 feat. 花譜",
@@ -3345,11 +3345,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2065281614": {
    "title": "風のたより",
@@ -3399,11 +3399,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2091087128": {
    "title": "そらごと",
@@ -3417,11 +3417,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2112974332": {
    "title": "Fine Day",
@@ -3435,11 +3435,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2116719047": {
    "title": "夢遊",
@@ -3507,11 +3507,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2161934816": {
    "title": "向阳而生",
@@ -3525,11 +3525,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2617286665": {
    "title": "消えない温度",
@@ -3543,11 +3543,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2621105420": {
    "title": "アルビレオ",
@@ -3597,11 +3597,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2656567752": {
    "title": "サイエンス (feat. 重音テト)",
@@ -3615,11 +3615,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2659686277": {
    "title": "明日の私に幸あれ",
@@ -3651,11 +3651,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2663190280": {
    "title": "维瓦尔第《四季》 “冬” 第一乐章 -   I. Allegro non molto",
@@ -3669,11 +3669,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2663369190": {
    "title": "12 Etudes, Op. 10:No. 5 in G-Flat Major \"Black Keys\"",
@@ -3759,11 +3759,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2679308057": {
    "title": "いのちの名前",
@@ -3777,11 +3777,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2697656415": {
    "title": "亲爱的你啊",
@@ -3795,11 +3795,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2700788167": {
    "title": "臙脂 ft. 重音テト",
@@ -3831,11 +3831,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2733685504": {
    "title": "刹那、夏が終わっていく",
@@ -3849,11 +3849,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2737921729": {
    "title": "Town of Windmill",
@@ -3903,11 +3903,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "2743659999": {
    "title": "Without You",
@@ -3921,11 +3921,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3327968863": {
    "title": "あのね",
@@ -3939,11 +3939,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3335544260": {
    "title": "トリックハート (feat. 重音テト)",
@@ -3957,11 +3957,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3343242821": {
    "title": "四面楚歌",
@@ -3975,11 +3975,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3352380866": {
    "title": "IRIS OUT",
@@ -4083,11 +4083,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3383668637": {
    "title": "五月猫",
@@ -4101,11 +4101,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3383669224": {
    "title": "エコーノイズ",
@@ -4119,11 +4119,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3393508712": {
    "title": "ミュージック (feat. 可不)",
@@ -4137,11 +4137,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3394786406": {
    "title": "空に免じて (feat. 初音ミク)",
@@ -4155,11 +4155,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3396545503": {
    "title": "Amore",
@@ -4191,11 +4191,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3418408981": {
    "title": "Velune",
@@ -4227,11 +4227,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3421798678": {
    "title": "息 序",
@@ -4281,11 +4281,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   },
   "3447152026": {
    "title": "風の名前 (feat. ヰ世界情緒)",
@@ -4299,11 +4299,11 @@
    "status": 0,
    "vip": false,
    "trialOnly": false,
-   "playable": false,
-   "reason": "outer_404",
+   "playable": true,
+   "reason": "ok",
    "checkedAt": "2026-12-31T10:58:04.707Z",
-   "lastSuccessAt": "2026-12-31T10:58:04.707Z",
-   "lastError": ""
+   "lastSuccessAt": "2026-12-31T03:28:15.172Z",
+   "lastError": "outer_404"
   }
  }
 }

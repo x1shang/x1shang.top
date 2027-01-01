@@ -1,6 +1,7 @@
 /* 提示只在本机记进度。配置中的 id 与文案、数组顺序无关。 */
 window.createSiteTips = photos => {
   const hint = document.querySelector('#dock-hint');
+  const audio = document.querySelector('#audio');
   const tips = window.AUTO?.tips || [];
   const rule = trigger => tips.find(t => t.trigger === trigger);
   const pool = tips.filter(t => t.random !== false);
@@ -58,7 +59,9 @@ window.createSiteTips = photos => {
   reducedMotion.addEventListener('change', updateSlide);
 
   function render(tip) {
-    text.textContent = tip.text;
+    const year = new Date().getFullYear();
+    text.textContent = tip.text.replaceAll('{yearsLeft}', 2126 - year)
+      .replaceAll('{year}', year).replaceAll('{nextMillennium}', year + 1000);
     if (tip.format === 'rainbow') {
       const letters = Array.from(tip.text, char => {
         const span = document.createElement('span');
@@ -90,6 +93,7 @@ window.createSiteTips = photos => {
     const now = new Date();
     const date = [now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
     const choices = pool.filter(t => available(t) && (!first || t.first !== false)
+      && (!t.playing || (audio && !audio.paused && !audio.ended && !audio.error && audio.readyState >= 3))
       && (!t.visit || visits >= t.visit)
       && (!t.date || t.date === date)
       && (!t.hours || (now.getHours() >= t.hours[0] && now.getHours() < t.hours[1])));
@@ -108,11 +112,12 @@ window.createSiteTips = photos => {
   }
   const dialog = document.querySelector('#photo-dialog');
   const visible = () => !document.hidden && !dialog.open;
-  let timer, pending, first = true;
+  let timer, pending, current, first = true;
   function show(tip) {
     if (!available(tip)) return false;
     clearTimeout(timer);
     render(tip);
+    current = tip;
     first = false;
     seen.add(tip.id);
     recent = [...recent, tip.id].slice(-8);
@@ -143,17 +148,59 @@ window.createSiteTips = photos => {
       const now = Date.now();
       const history = reload ? JSON.parse(sessionStorage.getItem('x1-tip-reloads') || '[]') : [];
       if (reload) history.push(now);
-      const times = history.filter(t => now - t <= tip.seconds * 1000).slice(-tip.count);
+      const times = history.filter(t => t <= now && now - t <= tip.seconds * 1000).slice(-tip.count);
       sessionStorage.setItem('x1-tip-reloads', JSON.stringify(times));
       if (times.length >= tip.count && passed(tip)) return tip;
     } catch { /* 无会话存储 */ }
   }
+  // 用时间戳判断倒流，切换时区不会误触。只在打开、离开和时钟事件时写入。
+  const morning = rule('morning');
+  const rollback = rule('rollback');
+  const clockKey = 'x1-tips-clock';
+  let lastTime = 0, inMorning = false;
+  function rememberTime() {
+    try { localStorage.setItem(clockKey, String(lastTime)); } catch {}
+  }
+  function clockEvent() {
+    const now = new Date();
+    const backwards = now.getTime() < lastTime;
+    const inside = morning && now.getFullYear() === morning.year
+      && now.getHours() >= morning.hours[0] && now.getHours() < morning.hours[1];
+    const event = backwards && rollback ? rollback : inside && !inMorning ? morning : null;
+    lastTime = now.getTime();
+    inMorning = inside;
+    return event;
+  }
+  function checkClock() {
+    if (document.hidden) return;
+    const event = clockEvent();
+    if (event) {
+      rememberTime();
+      trigger(event);
+    }
+    if (morning && !inMorning) {
+      if (pending === morning) pending = null;
+      if (current === morning) rotate();
+    }
+  }
   if (tips.length) {
     visits++;
     save();
+    try { lastTime = Number(localStorage.getItem(clockKey)); } catch {}
+    const timed = clockEvent();
+    rememberTime();
     const reload = rapidReload();
-    pending = tips.find(t => t.visit === visits) || reload;
+    const visit = tips.find(t => t.visit === visits);
+    pending = visit || (available(timed) && timed) || reload;
     rotate();
+    if (visit && timed) pending = timed;
+    if (morning || rollback) {
+      setInterval(checkClock, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) rememberTime();
+        else checkClock();
+      });
+    }
     const dwell = rule('dwell');
     if (dwell) setTimeout(() => trigger(dwell), dwell.seconds * 1000);
     function resume() {

@@ -112,6 +112,35 @@ const tips = require('../tips.json');
     await select('from-2026');
     await expect('command-mode');
     random = 0;
+    await select('centenary', '2027-01-01T12:00:00');
+    assert.equal(await hint.textContent(), '本站距离成为百年老站，还有99年');
+    await select('next-millennium', '2027-01-01T12:00:00');
+    assert.equal(await hint.textContent(), '诶，今年是2027年，所以明年是3027年，对吧？');
+    await select('shared-song');
+    await expect('command-mode');
+    await page.evaluate(() => Object.defineProperties(document.querySelector('#audio'), {
+      paused: { value: false }, readyState: { value: 4 }
+    }));
+    await page.clock.fastForward(30000);
+    await expect('shared-song');
+    await select('night-city', '2076-06-01T08:00:00');
+    await expect('command-mode');
+    await select('night-city', '2077-06-01T05:59:59');
+    await expect('command-mode');
+    await page.clock.setFixedTime(new Date('2077-06-01T06:00:00'));
+    await page.clock.fastForward(1000);
+    await expect('night-city');
+    await select('night-city', '2077-12-31T09:59:59');
+    await expect('night-city');
+    await select('night-city', '2077-12-31T10:00:00');
+    await expect('command-mode');
+    await select('time-traveler', '2078-01-01T00:00:00');
+    await expect('command-mode');
+    await page.clock.setFixedTime(new Date('2027-01-01T00:00:00'));
+    await page.clock.fastForward(1000);
+    await expect('time-traveler');
+    await select('time-traveler', '2026-01-01T00:00:00');
+    await expect('time-traveler');
     for (const [id, date] of [['night-owl', '2026-01-01T02:00:00'], ['birthday', '2026-04-15T12:00:00'], ['new-year-eve', '2026-12-31T12:00:00']]) {
       await select(id, date);
       await expect(id);
